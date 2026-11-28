@@ -985,14 +985,14 @@ def make_vuatv(th, out, D):
     en_say = {'cs': f"{ans1}. It means: {q1['en']}.", 'dn': f"{ans1}. It means: {q1['en']}.", 'ng': q1['en'] + '.', 'tn': q1['en'], 'loi': f"The right word means: {q1['en']}."}[q1['t']]
     # --- câu 2: xếp chữ
     lt = ' '.join(q2['letters']); hint = f"Chủ đề: {q2['topic']}  ·  {q2['n_letters']} chữ cái  ·  {q2['n_words']} tiếng"
-    T1, T2 = 8.0, 12.0
+    T1, T2 = 6.0, 8.0
     tr = Track(); tr.put(sfx_pop(), 0.0)
-    intro = say('Vua Tiếng Việt! Hai câu hỏi dành cho bạn.', CAT_VOICES, 'in', '+6%', '+22Hz'); e = tr.put(intro, 0.25, 'cat'); t = e + 0.4
+    intro = say('Vua Tiếng Việt!', CAT_VOICES, 'in', '+6%', '+22Hz'); e = tr.put(intro, 0.25, 'cat'); t = e + 0.4
     k1 = say('Câu một. ' + spoken_q, CAT_VOICES, 'q1', '+4%', '+22Hz'); a1 = say(ans_say, CAT_VOICES, 'a1', '+4%', '+22Hz'); b1 = say(en_say, BOT_VOICES, 'b1', '+0%', '-6Hz', robot=True)
     s1 = dict(t0=t); tr.put(sfx_whoosh(), t); e = tr.put(k1, t + 0.2, 'cat'); s1['cd'] = e + 0.15; tr.put(M.synth_ticks(T1), s1['cd'])
     s1['rv'] = s1['cd'] + T1; tr.put(sfx_ting(), s1['rv']); tr.put(sfx_win(), s1['rv'] + 0.05)
     e = tr.put(a1, s1['rv'] + 0.1, 'cat'); e = tr.put(b1, e + 0.1, 'bot'); s1['t1'] = e + 0.8
-    k2 = say('Câu hai. Sắp xếp lại các chữ cái này thành một từ có nghĩa. ' + f"Chủ đề: {q2['topic']}. Gõ đáp án của bạn vào bình luận!", CAT_VOICES, 'q2', '+4%', '+22Hz')
+    k2 = say('Câu hai. Sắp xếp lại các chữ cái này thành một từ có nghĩa. ' + f"Chủ đề: {q2['topic']}.", CAT_VOICES, 'q2', '+4%', '+22Hz')
     s2 = dict(t0=s1['t1']); tr.put(sfx_whoosh(), s2['t0']); e = tr.put(k2, s2['t0'] + 0.2, 'cat'); s2['cd'] = e + 0.15; tr.put(M.synth_ticks(T2), s2['cd'])
     s2['rv'] = s2['cd'] + T2; tr.put(sfx_ting(), s2['rv'])
     outv = say('Ai giải được, gõ đáp án vào bình luận nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
@@ -1009,7 +1009,7 @@ def make_vuatv(th, out, D):
     def draw(t):
         im = st.base(t); cat = '😺'; over = None
         if t < s1['t0']:
-            paste_c(im, pill('Hai câu hỏi cho bạn!', 52, th[6], '#FFFFFF', '👑'), W / 2, CY, 0.8 + 0.2 * ease_back(t / 0.3))
+            paste_c(im, pill('Vua Tiếng Việt!', 52, th[6], '#FFFFFF', '👑'), W / 2, CY, 0.8 + 0.2 * ease_back(t / 0.3))
         elif t < s2['t0']:
             u = t - s1['t0']; paste_c(im, tag1, W / 2, 330, ease_back(u / 0.3))
             if t < s1['rv']:
