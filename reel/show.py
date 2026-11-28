@@ -44,16 +44,32 @@ ODD_PAIRS = [
 ]
 
 
-SCHEDULE = [(6, 30, 'odd'), (8, 30, 'tienganh'), (11, 45, 'meo'), (14, 0, 'quyluat'), (16, 30, 'dungsai'), (19, 30, 'emoji')]  # giờ VN, khớp CFG.TIMES/KINDS trong Apps Script
-KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai'}
+# Lịch tuần: 30 bài = Thứ 2-6 mỗi ngày 4 bài, Thứ 7 và Chủ nhật mỗi ngày 5 bài. 7 loạt xoay vòng liên tục theo thứ tự bài (không loạt nào lặp trong cùng một ngày).
+# PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
+ROTATION = ['odd', 'tienganh', 'meo', 'quyluat', 'dungsai', 'emoji', 'vuatv']
+WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
+DAY_TIMES = [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(6, 30), (11, 45), (14, 0), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
+KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt'}
+
+
+def slot_kind(day, idx):
+    """Loạt của bài thứ idx (từ 0) trong ngày `day` (số ngày kể từ WEEK_EPOCH)."""
+    wk, wd = divmod(day, 7)
+    return ROTATION[(wk * 30 + (4 * wd if wd < 5 else 20 + 5 * (wd - 5)) + idx) % len(ROTATION)]
+
+
+def _epoch_day():
+    import calendar
+    return calendar.timegm(time.strptime(WEEK_EPOCH, '%Y-%m-%d')) // 86400
 
 
 def teaser():
-    """Hẹn tập kế tiếp theo lịch thật: (giờ, tên loạt)."""
+    """Hẹn bài kế tiếp theo lịch thật: (giờ, tên loạt)."""
     t = time.gmtime(time.time() + 7 * 3600); now = t.tm_hour * 60 + t.tm_min
-    for h, m, k in SCHEDULE:
-        if h * 60 + m > now + 20: return f"{h}:{m:02d}", KIND_VI[k]
-    h, m, k = SCHEDULE[0]; return f"{h}:{m:02d} mai", KIND_VI[k]
+    day = int((time.time() + 7 * 3600) // 86400) - _epoch_day()
+    for i, (h, m) in enumerate(DAY_TIMES[day % 7]):
+        if h * 60 + m > now + 20: return f"{h}:{m:02d}", KIND_VI[slot_kind(day, i)]
+    h, m = DAY_TIMES[(day + 1) % 7][0]; return f"{h}:{m:02d} mai", KIND_VI[slot_kind(day + 1, 0)]
 
 
 def load_v2(): return json.load(open(os.path.join(M.ROOT, 'data', 'content_v2.json'), encoding='utf8'))
@@ -928,6 +944,99 @@ def make_thu(th, out, D):
     return [make_dungsai, make_quyluat, make_tienganh][_vn_days() % 3](th, out, D)
 
 
+# ------------------------------------------------------------------ Vua Tiếng Việt: 2 câu / video (câu 1 có đáp án, câu 2 mời bình luận)
+_VTV = {}
+
+
+def _vtv_data():
+    if not _VTV:
+        d = json.load(open(os.path.join(M.ROOT, 'data', 'vuatv.json'), encoding='utf8'))
+        kt = d['kt']; by = {}
+        for x in kt: by.setdefault(x['t'], []).append(x)
+        for k, v in by.items(): random.Random(31).shuffle(v)
+        # xen kẽ các dạng câu theo tỉ lệ (chính tả, từ dễ nhầm, nghĩa từ, thành ngữ, tìm lỗi sai không đứng cạnh nhau)
+        _VTV['kt'] = [x for *_, x in sorted((round((i + 0.5) / len(v), 6), ['cs', 'dn', 'ng', 'tn', 'loi'].index(k), x['id'], x) for k, v in by.items() for i, x in enumerate(v))]
+        sx = d['sx']; random.Random(53).shuffle(sx); _VTV['sx'] = sx
+    return _VTV
+
+
+def _vtv_pick(kc):
+    d = _vtv_data(); return d['kt'][kc % len(d['kt'])], d['sx'][kc % len(d['sx'])]
+
+
+def _vtv_opts(q, kc):
+    o = list(q['opts']); random.Random(kc * 31 + len(q['id']) + sum(map(ord, q['id']))).shuffle(o); return o
+
+
+def make_vuatv(th, out, D):
+    q1, q2 = _vtv_pick(int(os.environ.get('RID') or KC))
+    o1 = _vtv_opts(q1, KC); L = 'ABC'
+    ans1 = q1['a']
+    letter = L[o1.index(ans1)] if o1 else ''
+    # --- lời Mèo đọc và chữ trên thẻ cho câu 1
+    spoken_q = q1['q'].replace('___', 'chỗ trống')
+    if o1: spoken_q += ' ' + ' Hay '.join(f'{L[i]}, {x}.' for i, x in enumerate(o1)).replace('. Hay', '? Hay')
+    shown_opts = '   |   '.join(f'{L[i]}. {x}' for i, x in enumerate(o1))
+    q_main = q1['q'].replace('Điền từ thích hợp: ', '').replace('Điền từ còn thiếu vào thành ngữ: ', '').replace('Tìm từ viết SAI trong câu: ', '')
+    q_top = {'cs': None, 'dn': 'Điền từ thích hợp', 'ng': None, 'tn': 'Điền từ còn thiếu vào thành ngữ', 'loi': 'Tìm từ viết SAI trong câu'}[q1['t']]
+    q_sub = shown_opts
+    ans_say = (f'Đáp án là {letter}: {ans1}. ' if o1 else f'Đáp án là: {ans1}. ') + q1['ex']
+    ans_card = (f'{letter}. {ans1}' if o1 else ans1)
+    en_say = {'cs': f"{ans1}. It means: {q1['en']}.", 'dn': f"{ans1}. It means: {q1['en']}.", 'ng': q1['en'] + '.', 'tn': q1['en'], 'loi': f"The right word means: {q1['en']}."}[q1['t']]
+    # --- câu 2: xếp chữ
+    lt = ' '.join(q2['letters']); hint = f"Chủ đề: {q2['topic']}  ·  {q2['n_letters']} chữ cái  ·  {q2['n_words']} tiếng"
+    T1, T2 = 8.0, 12.0
+    tr = Track(); tr.put(sfx_pop(), 0.0)
+    intro = say('Vua Tiếng Việt! Hai câu hỏi dành cho bạn.', CAT_VOICES, 'in', '+6%', '+22Hz'); e = tr.put(intro, 0.25, 'cat'); t = e + 0.4
+    k1 = say('Câu một. ' + spoken_q, CAT_VOICES, 'q1', '+4%', '+22Hz'); a1 = say(ans_say, CAT_VOICES, 'a1', '+4%', '+22Hz'); b1 = say(en_say, BOT_VOICES, 'b1', '+0%', '-6Hz', robot=True)
+    s1 = dict(t0=t); tr.put(sfx_whoosh(), t); e = tr.put(k1, t + 0.2, 'cat'); s1['cd'] = e + 0.15; tr.put(M.synth_ticks(T1), s1['cd'])
+    s1['rv'] = s1['cd'] + T1; tr.put(sfx_ting(), s1['rv']); tr.put(sfx_win(), s1['rv'] + 0.05)
+    e = tr.put(a1, s1['rv'] + 0.1, 'cat'); e = tr.put(b1, e + 0.1, 'bot'); s1['t1'] = e + 0.8
+    k2 = say('Câu hai. Sắp xếp lại các chữ cái này thành một từ có nghĩa. ' + f"Chủ đề: {q2['topic']}. Gõ đáp án của bạn vào bình luận!", CAT_VOICES, 'q2', '+4%', '+22Hz')
+    s2 = dict(t0=s1['t1']); tr.put(sfx_whoosh(), s2['t0']); e = tr.put(k2, s2['t0'] + 0.2, 'cat'); s2['cd'] = e + 0.15; tr.put(M.synth_ticks(T2), s2['cd'])
+    s2['rv'] = s2['cd'] + T2; tr.put(sfx_ting(), s2['rv'])
+    outv = say('Ai giải được, gõ đáp án vào bình luận nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
+    e = tr.put(outv, s2['rv'] + 0.2, 'cat'); tr.put(get_laugh(C, 1.6) * 0.8, e, 'cat'); t_end = s2['rv'] + 0.1; total = e + 1.9
+    audio, env = tr.mix(total)
+    st = Stage(th, 'VUA TIẾNG VIỆT', '👑', total, env, tr.speak)
+    c1 = card(q_main, q_sub, th[0], th[1], th[4], th[5], th[6], tail='left', top=q_top, maxh=700, max_size=76)
+    r1 = card(ans_card, q1['ex'], th[0], th[1], '#FFFFFF', '#0B6B3A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', maxh=700, max_size=90, sub_ratio=0.4)
+    c2 = card(lt, hint, th[0], th[1], th[4], th[5], th[6], tail='left', top='Xếp lại các chữ cái thành từ có nghĩa', maxh=700, max_size=96, sub_ratio=0.45)
+    tag1, tag2 = pill('CÂU 1/2', 40, th[6], '#FFFFFF'), pill('CÂU 2/2', 40, th[6], '#FFFFFF')
+    cdl = pill('Gõ đáp án vào bình luận!', 32, '#FFFFFF', th[5]); end_p = pill('Gõ đáp án câu 2 vào bình luận!', 36, th[6], '#FFFFFF', '💬')
+    end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); CY = 700
+
+    def draw(t):
+        im = st.base(t); cat = '😺'; over = None
+        if t < s1['t0']:
+            paste_c(im, pill('Hai câu hỏi cho bạn!', 52, th[6], '#FFFFFF', '👑'), W / 2, CY, 0.8 + 0.2 * ease_back(t / 0.3))
+        elif t < s2['t0']:
+            u = t - s1['t0']; paste_c(im, tag1, W / 2, 330, ease_back(u / 0.3))
+            if t < s1['rv']:
+                paste_c(im, c1, W / 2, CY, 0.93 + 0.07 * ease_back(u / 0.32))
+                if t >= s1['cd']:
+                    v = t - s1['cd']; frac = v - int(v)
+                    paste_c(im, ring(1 - v / T1, max(1, int(math.ceil(T1 - v))), st.th[6], '#FFFFFF'), W / 2, 1330, 1 + 0.16 * max(0, 1 - frac / 0.22)); cat = '😼'; over = '🤔'
+            else:
+                paste_c(im, r1, W / 2, CY, 0.5 + 0.5 * ease_back((t - s1['rv']) / 0.32)); confetti(im, t - s1['rv'], C + 3); cat = '😸'; over = '👏'
+        else:
+            u = t - s2['t0']; paste_c(im, tag2, W / 2, 330, ease_back(u / 0.3)); paste_c(im, c2, W / 2, CY, 0.93 + 0.07 * ease_back(u / 0.32))
+            if t < s2['rv'] and t >= s2['cd']:
+                v = t - s2['cd']; frac = v - int(v)
+                paste_c(im, ring(1 - v / T2, max(1, int(math.ceil(T2 - v))), st.th[6], '#FFFFFF'), W / 2, 1330, 1 + 0.16 * max(0, 1 - frac / 0.22))
+                paste_c(im, cdl, W / 2, 1150); cat = '😼'; over = '🤔'
+            if t >= s2['rv']:
+                w2 = t - s2['rv']; paste_c(im, end_p, W / 2, 1090, ease_back(w2 / 0.3)); paste_c(im, end_e, W / 2, 1175, ease_back((w2 - 0.15) / 0.3)); cat = '😹'
+        st.char(im, 'cat', cat, t, boost=1.5 if t >= s2['rv'] else 1.0); st.char(im, 'bot', '🤖', t, over=over)
+        return im
+
+    encode(draw, total, audio, out, shots=(0.2, s1['cd'] + 2.0, s1['rv'] + 0.8, s2['cd'] + 3.0, s2['rv'] + 0.8))
+    cap = (f"👑 Vua Tiếng Việt: 2 câu hỏi cho bạn!\n\n1️⃣ {q1['q'].replace('___', '_____')}" + (f"\n{shown_opts}" if shown_opts else '') +
+           f"\n\n2️⃣ Sắp xếp lại các chữ cái thành từ có nghĩa:\n🔤 {lt}\n({hint})\n\n💬 Gõ đáp án câu 2 vào bình luận nhé!\n\n"
+           "#SongVuiMoiNgay #VuaTiengViet #TiengViet #ChinhTa #DoVui")
+    return cap, f'vtv-{q1["id"]}-{q2["id"]}'
+
+
 # ------------------------------------------------------------------ Loạt 3: Đuổi hình bắt chữ bằng emoji
 def make_emoji(th, out, D):
     if D.get('emoji'):
@@ -1034,7 +1143,7 @@ def build(kind, c, D):
     th = list(M.THEMES[(C * 5) % len(M.THEMES)])
     if th[0] in ('Pacifico.ttf', 'DancingScript.ttf', 'Lobster.ttf', 'Pattaya.ttf'): th[0], th[1] = 'Baloo2.ttf', 700  # chữ đố cần dễ đọc
     out = f'{WORK}/final.mp4'
-    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'tienganh': make_tienganh, 'thu': make_thu}[kind](th, out, D)
+    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
     if D.get('q_vi'):  # câu nói vui của ngày đưa vào chú thích
         qs = f"😹 Mèo Vui: “{str(D['q_vi']).strip()}”" + (f"\n🤖 Robot Tây: “{str(D['q_en']).strip()}”" if D.get('q_en') else '')
         head, tags = cap.rsplit('\n\n#', 1); cap = f"{head}\n\n{qs}\n\n#{tags}"

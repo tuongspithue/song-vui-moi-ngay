@@ -1,0 +1,2180 @@
+{
+ "kt": [
+  {
+   "id": "CS01",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "bổ sung",
+    "bổ xung"
+   ],
+   "a": "bổ sung",
+   "ex": "“Bổ sung” viết với S: thêm vào cho đủ.",
+   "en": "to supplement"
+  },
+  {
+   "id": "CS02",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "xuất sắc",
+    "suất sắc"
+   ],
+   "a": "xuất sắc",
+   "ex": "“Xuất” là ra, nổi bật hẳn lên: xuất sắc, viết với X.",
+   "en": "outstanding"
+  },
+  {
+   "id": "CS03",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "sơ suất",
+    "sơ xuất"
+   ],
+   "a": "sơ suất",
+   "ex": "“Sơ suất” là thiếu cẩn thận, viết với S.",
+   "en": "a careless mistake"
+  },
+  {
+   "id": "CS04",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "tham quan",
+    "thăm quan"
+   ],
+   "a": "tham quan",
+   "ex": "“Tham quan” gốc Hán Việt, viết là tham, không phải thăm.",
+   "en": "sightseeing"
+  },
+  {
+   "id": "CS05",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "giản dị",
+    "dản dị"
+   ],
+   "a": "giản dị",
+   "ex": "“Giản dị” viết với GI.",
+   "en": "simple and modest"
+  },
+  {
+   "id": "CS06",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "dành dụm",
+    "giành dụm"
+   ],
+   "a": "dành dụm",
+   "ex": "“Dành dụm” là tiết kiệm từng chút một, viết với D.",
+   "en": "to save up"
+  },
+  {
+   "id": "CS07",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "chắt chiu",
+    "trắt chiu"
+   ],
+   "a": "chắt chiu",
+   "ex": "“Chắt chiu” viết với CH.",
+   "en": "to save carefully"
+  },
+  {
+   "id": "CS08",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "xích mích",
+    "sích mích"
+   ],
+   "a": "xích mích",
+   "ex": "“Xích mích” viết với X.",
+   "en": "a quarrel"
+  },
+  {
+   "id": "CS09",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "mâu thuẫn",
+    "mâu thuận"
+   ],
+   "a": "mâu thuẫn",
+   "ex": "“Mâu thuẫn” có dấu ngã ở chữ thuẫn.",
+   "en": "contradiction"
+  },
+  {
+   "id": "CS10",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "lãng mạn",
+    "lãng mạng"
+   ],
+   "a": "lãng mạn",
+   "ex": "“Lãng mạn” kết thúc bằng N.",
+   "en": "romantic"
+  },
+  {
+   "id": "CS11",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "rộng rãi",
+    "rộng dãi"
+   ],
+   "a": "rộng rãi",
+   "ex": "“Rộng rãi” viết với R.",
+   "en": "spacious and generous"
+  },
+  {
+   "id": "CS12",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "trình bày",
+    "trình bầy"
+   ],
+   "a": "trình bày",
+   "ex": "“Trình bày” có dấu huyền ở chữ bày.",
+   "en": "to present"
+  },
+  {
+   "id": "CS13",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "chỉn chu",
+    "chỉnh chu"
+   ],
+   "a": "chỉn chu",
+   "ex": "“Chỉn chu” không có H ở cuối.",
+   "en": "neat and tidy"
+  },
+  {
+   "id": "CS14",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "dễ dàng",
+    "dễ giàng"
+   ],
+   "a": "dễ dàng",
+   "ex": "“Dễ dàng” viết với D.",
+   "en": "easy"
+  },
+  {
+   "id": "CS15",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "sắc sảo",
+    "sắc xảo"
+   ],
+   "a": "sắc sảo",
+   "ex": "“Sắc sảo” viết với S.",
+   "en": "sharp and astute"
+  },
+  {
+   "id": "CS16",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "rạng rỡ",
+    "rạng rở"
+   ],
+   "a": "rạng rỡ",
+   "ex": "“Rạng rỡ” có dấu ngã ở chữ rỡ.",
+   "en": "radiant"
+  },
+  {
+   "id": "CS17",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "giấu giếm",
+    "dấu diếm"
+   ],
+   "a": "giấu giếm",
+   "ex": "“Giấu giếm” viết với GI.",
+   "en": "to conceal"
+  },
+  {
+   "id": "CS18",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "chia sẻ",
+    "chia xẻ"
+   ],
+   "a": "chia sẻ",
+   "ex": "“Chia sẻ” viết với S.",
+   "en": "to share"
+  },
+  {
+   "id": "CS19",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "sửa chữa",
+    "sữa chữa"
+   ],
+   "a": "sửa chữa",
+   "ex": "“Sửa chữa” có dấu hỏi ở chữ sửa.",
+   "en": "to repair"
+  },
+  {
+   "id": "CS20",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "trân trọng",
+    "chân trọng"
+   ],
+   "a": "trân trọng",
+   "ex": "“Trân trọng” viết với TR.",
+   "en": "to value respectfully"
+  },
+  {
+   "id": "CS21",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "xuýt xoa",
+    "suýt soa"
+   ],
+   "a": "xuýt xoa",
+   "ex": "“Xuýt xoa” viết với X.",
+   "en": "to exclaim in sympathy"
+  },
+  {
+   "id": "CS22",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "chững chạc",
+    "chửng chạc"
+   ],
+   "a": "chững chạc",
+   "ex": "“Chững chạc” có dấu ngã ở chữ chững.",
+   "en": "mature and dignified"
+  },
+  {
+   "id": "CS23",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "kiên nhẫn",
+    "kiên nhẩn"
+   ],
+   "a": "kiên nhẫn",
+   "ex": "“Kiên nhẫn” có dấu ngã ở chữ nhẫn.",
+   "en": "patient"
+  },
+  {
+   "id": "CS24",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "nhầm lẫn",
+    "nhầm lẩn"
+   ],
+   "a": "nhầm lẫn",
+   "ex": "“Nhầm lẫn” có dấu ngã ở chữ lẫn.",
+   "en": "to mix up"
+  },
+  {
+   "id": "CS25",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "nghỉ ngơi",
+    "nghĩ ngơi"
+   ],
+   "a": "nghỉ ngơi",
+   "ex": "“Nghỉ ngơi” dùng dấu hỏi.",
+   "en": "to rest"
+  },
+  {
+   "id": "CS26",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "sáng suốt",
+    "sáng xuốt"
+   ],
+   "a": "sáng suốt",
+   "ex": "“Sáng suốt” viết với S: biết nhìn nhận đúng sai.",
+   "en": "wise and clear-sighted"
+  },
+  {
+   "id": "CS27",
+   "t": "cs",
+   "q": "Từ nào viết ĐÚNG chính tả?",
+   "opts": [
+    "ngạc nhiên",
+    "ngạt nhiên"
+   ],
+   "a": "ngạc nhiên",
+   "ex": "“Ngạc nhiên” kết thúc bằng C.",
+   "en": "surprised"
+  },
+  {
+   "id": "DN01",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Cả lớp quyết tâm ___ giải nhất.",
+   "opts": [
+    "giành",
+    "dành"
+   ],
+   "a": "giành",
+   "ex": "“Giành” là cố gắng để đạt được; “dành” là để riêng ra.",
+   "en": "to win"
+  },
+  {
+   "id": "DN02",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Bà ___ chuỗi hạt thành vòng.",
+   "opts": [
+    "xâu",
+    "sâu"
+   ],
+   "a": "xâu",
+   "ex": "“Xâu” là luồn qua một sợi dây.",
+   "en": "to string together"
+  },
+  {
+   "id": "DN03",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Mỗi sáng, bé ___ tóc thật gọn.",
+   "opts": [
+    "chải",
+    "trải"
+   ],
+   "a": "chải",
+   "ex": "“Chải tóc”; còn “trải chiếu”.",
+   "en": "to comb"
+  },
+  {
+   "id": "DN04",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Cô giáo ___ tin vui cho cả lớp.",
+   "opts": [
+    "truyền",
+    "chuyền"
+   ],
+   "a": "truyền",
+   "ex": "“Truyền tin” là đưa tin đi; “chuyền bóng” là đưa qua tay.",
+   "en": "to pass on news"
+  },
+  {
+   "id": "DN05",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Mèo ___ cá vào góc bếp.",
+   "opts": [
+    "giấu",
+    "dấu"
+   ],
+   "a": "giấu",
+   "ex": "“Giấu” là cất kín; “dấu” là kí hiệu.",
+   "en": "to hide"
+  },
+  {
+   "id": "DN06",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Đường về nhà bị ___ vì mưa lớn.",
+   "opts": [
+    "tắc",
+    "tắt"
+   ],
+   "a": "tắc",
+   "ex": "“Tắc” là nghẽn; “tắt” là ngừng.",
+   "en": "blocked"
+  },
+  {
+   "id": "DN07",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Buổi sáng, ___ mù phủ kín cánh đồng.",
+   "opts": [
+    "sương",
+    "xương"
+   ],
+   "a": "sương",
+   "ex": "“Sương” là hơi nước; “xương” là bộ khung cơ thể.",
+   "en": "mist"
+  },
+  {
+   "id": "DN08",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Quả xoài trên cây đã ___ vàng.",
+   "opts": [
+    "chín",
+    "chính"
+   ],
+   "a": "chín",
+   "ex": "“Chín” là quả đã già; “chính” là quan trọng nhất.",
+   "en": "ripe"
+  },
+  {
+   "id": "DN09",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Mẹ mua cho em một ___ truyện mới.",
+   "opts": [
+    "cuốn",
+    "cuống"
+   ],
+   "a": "cuốn",
+   "ex": "“Cuốn” dùng cho sách; “cuống” là phần nối quả với cành.",
+   "en": "a (book) volume"
+  },
+  {
+   "id": "DN10",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Trời đang nắng, ___ nhiên đổ mưa.",
+   "opts": [
+    "bỗng",
+    "bổng"
+   ],
+   "a": "bỗng",
+   "ex": "“Bỗng” nghĩa là đột nhiên.",
+   "en": "suddenly"
+  },
+  {
+   "id": "DN11",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Bé thích uống ly ___ nóng trước khi ngủ.",
+   "opts": [
+    "sữa",
+    "sửa"
+   ],
+   "a": "sữa",
+   "ex": "“Sữa” là thức uống; “sửa” là chữa cho đúng.",
+   "en": "milk"
+  },
+  {
+   "id": "DN12",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Anh ấy thi ___ đại học ngay lần đầu.",
+   "opts": [
+    "đỗ",
+    "đổ"
+   ],
+   "a": "đỗ",
+   "ex": "“Đỗ” là thi đạt; “đổ” là làm rơi, rót ra.",
+   "en": "to pass an exam"
+  },
+  {
+   "id": "DN13",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Bạn nói rất có ___ phải.",
+   "opts": [
+    "lẽ",
+    "lẻ"
+   ],
+   "a": "lẽ",
+   "ex": "“Có lẽ phải” là có lí; “lẻ” là không chẵn.",
+   "en": "reason"
+  },
+  {
+   "id": "DN14",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Ông ___ lưng ra ghế nghỉ một lát.",
+   "opts": [
+    "ngả",
+    "ngã"
+   ],
+   "a": "ngả",
+   "ex": "“Ngả lưng” là nằm xuống nghỉ; “ngã” là bị đổ.",
+   "en": "to lean back"
+  },
+  {
+   "id": "DN15",
+   "t": "dn",
+   "q": "Điền từ thích hợp: Nước ___ ép mát lạnh ngày hè.",
+   "opts": [
+    "mía",
+    "mỉa"
+   ],
+   "a": "mía",
+   "ex": "“Mía” là loại cây ép lấy nước; “mỉa” là nói châm chọc.",
+   "en": "sugarcane"
+  },
+  {
+   "id": "NG01",
+   "t": "ng",
+   "q": "“tri ân” nghĩa là gì?",
+   "opts": [
+    "biết ơn",
+    "trả thù",
+    "xin lỗi"
+   ],
+   "a": "biết ơn",
+   "ex": "“Tri ân” nghĩa là biết ơn.",
+   "en": "tri ân: to be grateful"
+  },
+  {
+   "id": "NG02",
+   "t": "ng",
+   "q": "“hiếu thảo” nghĩa là gì?",
+   "opts": [
+    "kính trọng, chăm sóc cha mẹ",
+    "thích đi chơi xa",
+    "hay giận dỗi"
+   ],
+   "a": "kính trọng, chăm sóc cha mẹ",
+   "ex": "“Hiếu thảo” nghĩa là kính trọng, chăm sóc cha mẹ.",
+   "en": "hiếu thảo: filial"
+  },
+  {
+   "id": "NG03",
+   "t": "ng",
+   "q": "“cần mẫn” nghĩa là gì?",
+   "opts": [
+    "chăm chỉ, siêng năng",
+    "chậm chạp",
+    "hay quên"
+   ],
+   "a": "chăm chỉ, siêng năng",
+   "ex": "“Cần mẫn” nghĩa là chăm chỉ, siêng năng.",
+   "en": "cần mẫn: diligent"
+  },
+  {
+   "id": "NG04",
+   "t": "ng",
+   "q": "“kiên cường” nghĩa là gì?",
+   "opts": [
+    "vững vàng, không chịu khuất phục",
+    "rất dễ nản",
+    "hay khoe khoang"
+   ],
+   "a": "vững vàng, không chịu khuất phục",
+   "ex": "“Kiên cường” nghĩa là vững vàng, không chịu khuất phục.",
+   "en": "kiên cường: resilient"
+  },
+  {
+   "id": "NG05",
+   "t": "ng",
+   "q": "“hào phóng” nghĩa là gì?",
+   "opts": [
+    "rộng rãi, sẵn lòng cho đi",
+    "hay so đo",
+    "khó tính"
+   ],
+   "a": "rộng rãi, sẵn lòng cho đi",
+   "ex": "“Hào phóng” nghĩa là rộng rãi, sẵn lòng cho đi.",
+   "en": "hào phóng: generous"
+  },
+  {
+   "id": "NG06",
+   "t": "ng",
+   "q": "“điềm tĩnh” nghĩa là gì?",
+   "opts": [
+    "bình tĩnh, không nóng vội",
+    "hay cáu gắt",
+    "luôn vội vã"
+   ],
+   "a": "bình tĩnh, không nóng vội",
+   "ex": "“Điềm tĩnh” nghĩa là bình tĩnh, không nóng vội.",
+   "en": "điềm tĩnh: calm"
+  },
+  {
+   "id": "NG07",
+   "t": "ng",
+   "q": "“thao thức” nghĩa là gì?",
+   "opts": [
+    "trằn trọc, không ngủ được",
+    "ngủ rất say",
+    "ngủ gật"
+   ],
+   "a": "trằn trọc, không ngủ được",
+   "ex": "“Thao thức” nghĩa là trằn trọc, không ngủ được.",
+   "en": "thao thức: to lie awake"
+  },
+  {
+   "id": "NG08",
+   "t": "ng",
+   "q": "“nao nức” nghĩa là gì?",
+   "opts": [
+    "háo hức, mong chờ",
+    "buồn bã",
+    "sợ hãi"
+   ],
+   "a": "háo hức, mong chờ",
+   "ex": "“Nao nức” nghĩa là háo hức, mong chờ.",
+   "en": "nao nức: eager"
+  },
+  {
+   "id": "NG09",
+   "t": "ng",
+   "q": "“bồi hồi” nghĩa là gì?",
+   "opts": [
+    "xúc động, bâng khuâng trong lòng",
+    "rất tức giận",
+    "rất mệt"
+   ],
+   "a": "xúc động, bâng khuâng trong lòng",
+   "ex": "“Bồi hồi” nghĩa là xúc động, bâng khuâng trong lòng.",
+   "en": "bồi hồi: stirred with emotion"
+  },
+  {
+   "id": "NG10",
+   "t": "ng",
+   "q": "“đồng cảm” nghĩa là gì?",
+   "opts": [
+    "cùng chung cảm xúc với người khác",
+    "thờ ơ",
+    "ganh tị"
+   ],
+   "a": "cùng chung cảm xúc với người khác",
+   "ex": "“Đồng cảm” nghĩa là cùng chung cảm xúc với người khác.",
+   "en": "đồng cảm: empathy"
+  },
+  {
+   "id": "NG11",
+   "t": "ng",
+   "q": "“tinh tế” nghĩa là gì?",
+   "opts": [
+    "khéo léo, sâu sắc, nhẹ nhàng",
+    "thô thiển",
+    "ồn ào"
+   ],
+   "a": "khéo léo, sâu sắc, nhẹ nhàng",
+   "ex": "“Tinh tế” nghĩa là khéo léo, sâu sắc, nhẹ nhàng.",
+   "en": "tinh tế: subtle and refined"
+  },
+  {
+   "id": "NG12",
+   "t": "ng",
+   "q": "“phồn thịnh” nghĩa là gì?",
+   "opts": [
+    "đông đúc, giàu có, phát triển",
+    "nghèo nàn",
+    "vắng vẻ"
+   ],
+   "a": "đông đúc, giàu có, phát triển",
+   "ex": "“Phồn thịnh” nghĩa là đông đúc, giàu có, phát triển.",
+   "en": "phồn thịnh: prosperous"
+  },
+  {
+   "id": "NG13",
+   "t": "ng",
+   "q": "“lạc quan” nghĩa là gì?",
+   "opts": [
+    "luôn nhìn về mặt tốt đẹp",
+    "hay lo xa",
+    "hay buồn chán"
+   ],
+   "a": "luôn nhìn về mặt tốt đẹp",
+   "ex": "“Lạc quan” nghĩa là luôn nhìn về mặt tốt đẹp.",
+   "en": "lạc quan: optimistic"
+  },
+  {
+   "id": "NG14",
+   "t": "ng",
+   "q": "“tận tuỵ” nghĩa là gì?",
+   "opts": [
+    "hết lòng vì công việc",
+    "làm qua loa",
+    "hay lơ đễnh"
+   ],
+   "a": "hết lòng vì công việc",
+   "ex": "“Tận tuỵ” nghĩa là hết lòng vì công việc.",
+   "en": "tận tuỵ: devoted"
+  },
+  {
+   "id": "NG15",
+   "t": "ng",
+   "q": "“thanh bạch” nghĩa là gì?",
+   "opts": [
+    "trong sạch, giản dị",
+    "giàu sang",
+    "hào nhoáng"
+   ],
+   "a": "trong sạch, giản dị",
+   "ex": "“Thanh bạch” nghĩa là trong sạch, giản dị.",
+   "en": "thanh bạch: honest and simple"
+  },
+  {
+   "id": "NG16",
+   "t": "ng",
+   "q": "“khiêm tốn” nghĩa là gì?",
+   "opts": [
+    "không khoe khoang, biết mình còn thiếu",
+    "luôn tự cao",
+    "hay ba hoa"
+   ],
+   "a": "không khoe khoang, biết mình còn thiếu",
+   "ex": "“Khiêm tốn” nghĩa là không khoe khoang, biết mình còn thiếu.",
+   "en": "khiêm tốn: humble"
+  },
+  {
+   "id": "NG17",
+   "t": "ng",
+   "q": "“kỳ diệu” nghĩa là gì?",
+   "opts": [
+    "đẹp lạ lùng, khó tin",
+    "buồn tẻ",
+    "tầm thường"
+   ],
+   "a": "đẹp lạ lùng, khó tin",
+   "ex": "“Kỳ diệu” nghĩa là đẹp lạ lùng, khó tin.",
+   "en": "kỳ diệu: marvelous"
+  },
+  {
+   "id": "NG18",
+   "t": "ng",
+   "q": "“cưu mang” nghĩa là gì?",
+   "opts": [
+    "đùm bọc, giúp đỡ người khó khăn",
+    "bỏ rơi",
+    "trêu chọc"
+   ],
+   "a": "đùm bọc, giúp đỡ người khó khăn",
+   "ex": "“Cưu mang” nghĩa là đùm bọc, giúp đỡ người khó khăn.",
+   "en": "cưu mang: to take in and care for"
+  },
+  {
+   "id": "NG19",
+   "t": "ng",
+   "q": "“lầm lì” nghĩa là gì?",
+   "opts": [
+    "ít nói, nét mặt khó đoán",
+    "rất vui vẻ",
+    "nói luôn miệng"
+   ],
+   "a": "ít nói, nét mặt khó đoán",
+   "ex": "“Lầm lì” nghĩa là ít nói, nét mặt khó đoán.",
+   "en": "lầm lì: taciturn"
+  },
+  {
+   "id": "TN01",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Mưa dầm thấm ___",
+   "opts": [],
+   "a": "lâu",
+   "ex": "Kiên trì, đều đặn thì hiệu quả sẽ sâu và bền.",
+   "en": "Steady rain soaks deep: patience pays off."
+  },
+  {
+   "id": "TN02",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Chân cứng đá ___",
+   "opts": [],
+   "a": "mềm",
+   "ex": "Kiên trì vượt khó thì việc gì cũng thành.",
+   "en": "Firm feet make even rock give way."
+  },
+  {
+   "id": "TN03",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Ếch ngồi đáy ___",
+   "opts": [],
+   "a": "giếng",
+   "ex": "Hiểu biết hạn hẹp mà tưởng mình giỏi.",
+   "en": "A frog at the bottom of a well: narrow-minded."
+  },
+  {
+   "id": "TN04",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Há miệng chờ ___",
+   "opts": [],
+   "a": "sung",
+   "ex": "Ngồi chờ may mắn mà không chịu làm.",
+   "en": "Waiting with an open mouth for a fig to fall."
+  },
+  {
+   "id": "TN05",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Đứng núi này trông núi ___",
+   "opts": [],
+   "a": "nọ",
+   "ex": "Không biết hài lòng với cái mình đang có.",
+   "en": "Never satisfied with what you have."
+  },
+  {
+   "id": "TN06",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Cá không ăn muối cá ___",
+   "opts": [],
+   "a": "ươn",
+   "ex": "Không nghe lời khuyên thì sẽ hỏng việc.",
+   "en": "Ignore advice and things go bad."
+  },
+  {
+   "id": "TN07",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Nuôi ong tay ___",
+   "opts": [],
+   "a": "áo",
+   "ex": "Giúp đỡ kẻ vô ơn rồi bị hại lại.",
+   "en": "Raising bees in your sleeve: helping the ungrateful."
+  },
+  {
+   "id": "TN08",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Đẽo cày giữa ___",
+   "opts": [],
+   "a": "đường",
+   "ex": "Làm theo mọi ý kiến mà không có chính kiến.",
+   "en": "Carving a plough by the roadside: following everyone."
+  },
+  {
+   "id": "TN09",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Chị ngã em ___",
+   "opts": [],
+   "a": "nâng",
+   "ex": "Anh chị em thương yêu, đỡ đần nhau.",
+   "en": "When sister falls, little brother lifts her."
+  },
+  {
+   "id": "TN10",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Lá lành đùm lá ___",
+   "opts": [],
+   "a": "rách",
+   "ex": "Người khá giả giúp đỡ người khó khăn.",
+   "en": "Good leaves wrap torn leaves."
+  },
+  {
+   "id": "TN11",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Gần mực thì đen, gần đèn thì ___",
+   "opts": [],
+   "a": "rạng",
+   "ex": "Môi trường ảnh hưởng đến con người.",
+   "en": "Near ink you turn black, near a lamp you shine."
+  },
+  {
+   "id": "TN12",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Tốt gỗ hơn tốt nước ___",
+   "opts": [],
+   "a": "sơn",
+   "ex": "Phẩm chất bên trong quan trọng hơn vẻ ngoài.",
+   "en": "Good wood beats good paint."
+  },
+  {
+   "id": "TN13",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Không thầy đố mày làm ___",
+   "opts": [],
+   "a": "nên",
+   "ex": "Nói về vai trò quan trọng của người thầy.",
+   "en": "Without a teacher you will not succeed."
+  },
+  {
+   "id": "TN14",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Một con ngựa đau cả tàu bỏ ___",
+   "opts": [],
+   "a": "cỏ",
+   "ex": "Một người gặp nạn, cả tập thể cùng chia sẻ.",
+   "en": "When one horse is sick, the whole stable stops eating."
+  },
+  {
+   "id": "TN15",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Kiến tha lâu cũng đầy ___",
+   "opts": [],
+   "a": "tổ",
+   "ex": "Chăm chỉ tích góp thì sẽ có nhiều.",
+   "en": "Ants carrying little by little fill the nest."
+  },
+  {
+   "id": "TN16",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Cái nết đánh chết cái ___",
+   "opts": [],
+   "a": "đẹp",
+   "ex": "Tính nết quan trọng hơn nhan sắc.",
+   "en": "Good character beats good looks."
+  },
+  {
+   "id": "TN17",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Học ăn, học nói, học gói, học ___",
+   "opts": [],
+   "a": "mở",
+   "ex": "Phải học cách cư xử và làm việc từ những điều nhỏ.",
+   "en": "Learn to eat, speak, wrap and open: learn good manners."
+  },
+  {
+   "id": "TN18",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Ăn cây nào rào cây ___",
+   "opts": [],
+   "a": "nấy",
+   "ex": "Sống nhờ ai thì biết ơn và bảo vệ người đó.",
+   "en": "Protect the tree whose fruit you eat."
+  },
+  {
+   "id": "TN19",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Treo đầu dê bán thịt ___",
+   "opts": [],
+   "a": "chó",
+   "ex": "Bề ngoài một đằng, bên trong một nẻo.",
+   "en": "Hang a goat head, sell dog meat: false advertising."
+  },
+  {
+   "id": "TN20",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Thương người như thể thương ___",
+   "opts": [],
+   "a": "thân",
+   "ex": "Yêu thương người khác như chính bản thân mình.",
+   "en": "Love others as you love yourself."
+  },
+  {
+   "id": "TN21",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Nước chảy đá ___",
+   "opts": [],
+   "a": "mòn",
+   "ex": "Bền bỉ, kiên trì thì việc khó cũng thành.",
+   "en": "Flowing water wears down stone."
+  },
+  {
+   "id": "TN22",
+   "t": "tn",
+   "q": "Điền từ còn thiếu vào thành ngữ: Trứng khôn hơn ___",
+   "opts": [],
+   "a": "vịt",
+   "ex": "Dùng khi người nhỏ tuổi tỏ vẻ dạy dỗ người lớn.",
+   "en": "The egg teaching the duck: a youngster lecturing elders."
+  },
+  {
+   "id": "LS01",
+   "t": "loi",
+   "q": "Tìm từ viết SAI trong câu: Bạn Lan rất sáng xuốt trong mọi việc.",
+   "opts": [],
+   "a": "xuốt → suốt",
+   "ex": "“Sáng suốt” viết với S.",
+   "en": "wise"
+  },
+  {
+   "id": "LS02",
+   "t": "loi",
+   "q": "Tìm từ viết SAI trong câu: Chúng ta cần bổ xung ý kiến của các bạn.",
+   "opts": [],
+   "a": "xung → sung",
+   "ex": "“Bổ sung” viết với S.",
+   "en": "to supplement"
+  },
+  {
+   "id": "LS03",
+   "t": "loi",
+   "q": "Tìm từ viết SAI trong câu: Cả nhà thăm quan Văn Miếu vào cuối tuần.",
+   "opts": [],
+   "a": "thăm → tham",
+   "ex": "“Tham quan” là đi xem, tìm hiểu.",
+   "en": "to go sightseeing"
+  },
+  {
+   "id": "LS04",
+   "t": "loi",
+   "q": "Tìm từ viết SAI trong câu: Cô ấy trình bầy rất tự tin.",
+   "opts": [],
+   "a": "bầy → bày",
+   "ex": "“Trình bày” có chữ bày.",
+   "en": "to present"
+  },
+  {
+   "id": "LS05",
+   "t": "loi",
+   "q": "Tìm từ viết SAI trong câu: Em phải sữa lại bài làm cho đúng.",
+   "opts": [],
+   "a": "sữa → sửa",
+   "ex": "“Sửa” nghĩa là chữa lại cho đúng.",
+   "en": "to correct"
+  },
+  {
+   "id": "LS06",
+   "t": "loi",
+   "q": "Tìm từ viết SAI trong câu: Anh ấy luôn chân trọng tình bạn.",
+   "opts": [],
+   "a": "chân → trân",
+   "ex": "“Trân trọng” viết với TR.",
+   "en": "to cherish"
+  },
+  {
+   "id": "LS07",
+   "t": "loi",
+   "q": "Tìm từ viết SAI trong câu: Bố mẹ sơ xuất để quên chìa khoá.",
+   "opts": [],
+   "a": "xuất → suất",
+   "ex": "“Sơ suất” là thiếu cẩn thận.",
+   "en": "a careless mistake"
+  },
+  {
+   "id": "LS08",
+   "t": "loi",
+   "q": "Tìm từ viết SAI trong câu: Cuộc sống ở quê thật dản dị.",
+   "opts": [],
+   "a": "dản → giản",
+   "ex": "“Giản dị” viết với GI.",
+   "en": "simple"
+  }
+ ],
+ "sx": [
+  {
+   "id": "SX01",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Trường học",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "T",
+    "N",
+    "I",
+    "Ư",
+    "Ệ",
+    "V",
+    "H"
+   ],
+   "a": "thư viện",
+   "en": "library"
+  },
+  {
+   "id": "SX02",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Trường học",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Ậ",
+    "P",
+    "T",
+    "À",
+    "I",
+    "B"
+   ],
+   "a": "bài tập",
+   "en": "homework"
+  },
+  {
+   "id": "SX03",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Trường học",
+   "n_words": 2,
+   "n_letters": 9,
+   "letters": [
+    "S",
+    "N",
+    "Ờ",
+    "Ư",
+    "Â",
+    "R",
+    "T",
+    "N",
+    "G"
+   ],
+   "a": "sân trường",
+   "en": "schoolyard"
+  },
+  {
+   "id": "SX04",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Trường học",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "Á",
+    "C",
+    "S",
+    "H",
+    "P",
+    "C",
+    "Ặ"
+   ],
+   "a": "cặp sách",
+   "en": "schoolbag"
+  },
+  {
+   "id": "SX05",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Trường học",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "T",
+    "Ư",
+    "C",
+    "K",
+    "Ớ",
+    "Ẻ",
+    "H"
+   ],
+   "a": "thước kẻ",
+   "en": "ruler"
+  },
+  {
+   "id": "SX06",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Trường học",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Ọ",
+    "H",
+    "À",
+    "N",
+    "B",
+    "C"
+   ],
+   "a": "bàn học",
+   "en": "desk"
+  },
+  {
+   "id": "SX07",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "N",
+    "B",
+    "M",
+    "N",
+    "I",
+    "H",
+    "Ì",
+    "H"
+   ],
+   "a": "bình minh",
+   "en": "sunrise"
+  },
+  {
+   "id": "SX08",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "H",
+    "N",
+    "N",
+    "O",
+    "À",
+    "H",
+    "G",
+    "Ô"
+   ],
+   "a": "hoàng hôn",
+   "en": "sunset"
+  },
+  {
+   "id": "SX09",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "N",
+    "Ư",
+    "Á",
+    "Ớ",
+    "T",
+    "C",
+    "C",
+    "H"
+   ],
+   "a": "thác nước",
+   "en": "waterfall"
+  },
+  {
+   "id": "SX10",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "D",
+    "Ư",
+    "N",
+    "Ạ",
+    "I",
+    "G",
+    "Đ",
+    "Ơ"
+   ],
+   "a": "đại dương",
+   "en": "ocean"
+  },
+  {
+   "id": "SX11",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "I",
+    "B",
+    "R",
+    "Ầ",
+    "Ờ",
+    "T",
+    "U"
+   ],
+   "a": "bầu trời",
+   "en": "sky"
+  },
+  {
+   "id": "SX12",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "A",
+    "N",
+    "O",
+    "H",
+    "S",
+    "E"
+   ],
+   "a": "hoa sen",
+   "en": "lotus"
+  },
+  {
+   "id": "SX13",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Món ăn",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "M",
+    "E",
+    "Á",
+    "N",
+    "N",
+    "R"
+   ],
+   "a": "nem rán",
+   "en": "fried spring rolls"
+  },
+  {
+   "id": "SX14",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Cuộc sống",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "I",
+    "G",
+    "Ì",
+    "Đ",
+    "A",
+    "H",
+    "N"
+   ],
+   "a": "gia đình",
+   "en": "family"
+  },
+  {
+   "id": "SX15",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Cuộc sống",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "Ê",
+    "G",
+    "Ơ",
+    "N",
+    "U",
+    "Q",
+    "Ư",
+    "H"
+   ],
+   "a": "quê hương",
+   "en": "homeland"
+  },
+  {
+   "id": "SX16",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Cuộc sống",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "N",
+    "Ê",
+    "Ì",
+    "T",
+    "H",
+    "U",
+    "Y"
+   ],
+   "a": "tình yêu",
+   "en": "love"
+  },
+  {
+   "id": "SX17",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Cuộc sống",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "H",
+    "N",
+    "Ạ",
+    "H",
+    "Ú",
+    "C",
+    "H",
+    "P"
+   ],
+   "a": "hạnh phúc",
+   "en": "happiness"
+  },
+  {
+   "id": "SX18",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Cuộc sống",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Ư",
+    "I",
+    "Ờ",
+    "N",
+    "Ụ",
+    "C"
+   ],
+   "a": "nụ cười",
+   "en": "smile"
+  },
+  {
+   "id": "SX19",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Cuộc sống",
+   "n_words": 2,
+   "n_letters": 5,
+   "letters": [
+    "C",
+    "Ư",
+    "Ớ",
+    "Ơ",
+    "M"
+   ],
+   "a": "ước mơ",
+   "en": "dream"
+  },
+  {
+   "id": "SX20",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Cuộc sống",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "B",
+    "N",
+    "Ì",
+    "N",
+    "Ê",
+    "H",
+    "Y"
+   ],
+   "a": "bình yên",
+   "en": "peace"
+  },
+  {
+   "id": "SX21",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 4,
+   "letters": [
+    "Ỹ",
+    "S",
+    "K",
+    "Ư"
+   ],
+   "a": "kỹ sư",
+   "en": "engineer"
+  },
+  {
+   "id": "SX22",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "Â",
+    "D",
+    "Ô",
+    "N",
+    "N",
+    "N",
+    "G"
+   ],
+   "a": "nông dân",
+   "en": "farmer"
+  },
+  {
+   "id": "SX23",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 4,
+   "letters": [
+    "Ĩ",
+    "S",
+    "C",
+    "A"
+   ],
+   "a": "ca sĩ",
+   "en": "singer"
+  },
+  {
+   "id": "SX24",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "G",
+    "I",
+    "H",
+    "P",
+    "Ô",
+    "C",
+    "N"
+   ],
+   "a": "phi công",
+   "en": "pilot"
+  },
+  {
+   "id": "SX25",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "S",
+    "H",
+    "Á",
+    "T",
+    "N",
+    "Ả",
+    "C"
+   ],
+   "a": "cảnh sát",
+   "en": "police officer"
+  },
+  {
+   "id": "SX26",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Đ",
+    "B",
+    "P",
+    "U",
+    "Ầ",
+    "Ế"
+   ],
+   "a": "đầu bếp",
+   "en": "chef"
+  },
+  {
+   "id": "SX27",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Y",
+    "A",
+    "Ợ",
+    "M",
+    "H",
+    "T"
+   ],
+   "a": "thợ may",
+   "en": "tailor"
+  },
+  {
+   "id": "SX28",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "I",
+    "Ê",
+    "V",
+    "Á",
+    "G",
+    "O",
+    "I",
+    "N"
+   ],
+   "a": "giáo viên",
+   "en": "teacher"
+  },
+  {
+   "id": "SX29",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Địa danh",
+   "n_words": 2,
+   "n_letters": 5,
+   "letters": [
+    "N",
+    "I",
+    "H",
+    "À",
+    "Ộ"
+   ],
+   "a": "Hà Nội",
+   "en": "Hanoi"
+  },
+  {
+   "id": "SX30",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Địa danh",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Ò",
+    "À",
+    "N",
+    "I",
+    "S",
+    "G"
+   ],
+   "a": "Sài Gòn",
+   "en": "Saigon"
+  },
+  {
+   "id": "SX31",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Công nghệ",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "M",
+    "P",
+    "H",
+    "À",
+    "B",
+    "Í",
+    "N"
+   ],
+   "a": "bàn phím",
+   "en": "keyboard"
+  },
+  {
+   "id": "SX32",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Công nghệ",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "M",
+    "P",
+    "Ề",
+    "H",
+    "M",
+    "N",
+    "Ầ"
+   ],
+   "a": "phần mềm",
+   "en": "software"
+  },
+  {
+   "id": "SX33",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Công nghệ",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "H",
+    "Ì",
+    "N",
+    "N",
+    "À",
+    "H",
+    "M"
+   ],
+   "a": "màn hình",
+   "en": "screen"
+  },
+  {
+   "id": "SX34",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Trường học",
+   "n_words": 2,
+   "n_letters": 9,
+   "letters": [
+    "G",
+    "N",
+    "T",
+    "Ắ",
+    "Ấ",
+    "R",
+    "H",
+    "P",
+    "N"
+   ],
+   "a": "phấn trắng",
+   "en": "white chalk"
+  },
+  {
+   "id": "SX35",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Trường học",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Ọ",
+    "P",
+    "C",
+    "H",
+    "Ớ",
+    "L"
+   ],
+   "a": "lớp học",
+   "en": "classroom"
+  },
+  {
+   "id": "SX36",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Trường học",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Ở",
+    "V",
+    "Á",
+    "C",
+    "H",
+    "S"
+   ],
+   "a": "sách vở",
+   "en": "books and notebooks"
+  },
+  {
+   "id": "SX37",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "N",
+    "H",
+    "G",
+    "N",
+    "Ắ",
+    "Á",
+    "N"
+   ],
+   "a": "ánh nắng",
+   "en": "sunlight"
+  },
+  {
+   "id": "SX38",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "B",
+    "B",
+    "I",
+    "N",
+    "Ể",
+    "Ã",
+    "I"
+   ],
+   "a": "bãi biển",
+   "en": "beach"
+  },
+  {
+   "id": "SX39",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Đ",
+    "O",
+    "À",
+    "O",
+    "A",
+    "H"
+   ],
+   "a": "hoa đào",
+   "en": "peach blossom"
+  },
+  {
+   "id": "SX40",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 9,
+   "letters": [
+    "L",
+    "G",
+    "N",
+    "G",
+    "T",
+    "Ũ",
+    "N",
+    "H",
+    "U"
+   ],
+   "a": "thung lũng",
+   "en": "valley"
+  },
+  {
+   "id": "SX41",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "H",
+    "N",
+    "S",
+    "Ạ",
+    "Ơ",
+    "G",
+    "Ư",
+    "T"
+   ],
+   "a": "hạt sương",
+   "en": "dewdrop"
+  },
+  {
+   "id": "SX42",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "U",
+    "Ù",
+    "T",
+    "A",
+    "H",
+    "M"
+   ],
+   "a": "mùa thu",
+   "en": "autumn"
+  },
+  {
+   "id": "SX43",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Thiên nhiên",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Đ",
+    "I",
+    "N",
+    "Ú",
+    "Ồ",
+    "I"
+   ],
+   "a": "đồi núi",
+   "en": "hills and mountains"
+  },
+  {
+   "id": "SX44",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Món ăn",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "O",
+    "A",
+    "B",
+    "H",
+    "B",
+    "N",
+    "Á"
+   ],
+   "a": "bánh bao",
+   "en": "steamed bun"
+  },
+  {
+   "id": "SX45",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Món ăn",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "U",
+    "B",
+    "Ú",
+    "N",
+    "R",
+    "Ê",
+    "I"
+   ],
+   "a": "bún riêu",
+   "en": "crab noodle soup"
+  },
+  {
+   "id": "SX46",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Món ăn",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Ấ",
+    "Ô",
+    "C",
+    "I",
+    "G",
+    "X"
+   ],
+   "a": "xôi gấc",
+   "en": "red sticky rice"
+  },
+  {
+   "id": "SX47",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Món ăn",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "M",
+    "H",
+    "B",
+    "A",
+    "Á",
+    "C",
+    "N"
+   ],
+   "a": "bánh cam",
+   "en": "sesame ball"
+  },
+  {
+   "id": "SX48",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Món ăn",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "I",
+    "T",
+    "C",
+    "È",
+    "H",
+    "H",
+    "Á"
+   ],
+   "a": "chè thái",
+   "en": "Thai-style dessert"
+  },
+  {
+   "id": "SX49",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Món ăn",
+   "n_words": 2,
+   "n_letters": 5,
+   "letters": [
+    "Ò",
+    "B",
+    "H",
+    "O",
+    "K"
+   ],
+   "a": "bò kho",
+   "en": "beef stew"
+  },
+  {
+   "id": "SX50",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Ư",
+    "L",
+    "U",
+    "T",
+    "Ậ",
+    "S"
+   ],
+   "a": "luật sư",
+   "en": "lawyer"
+  },
+  {
+   "id": "SX51",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "I",
+    "H",
+    "Ệ",
+    "T",
+    "Đ",
+    "N",
+    "Ợ"
+   ],
+   "a": "thợ điện",
+   "en": "electrician"
+  },
+  {
+   "id": "SX52",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Á",
+    "À",
+    "B",
+    "N",
+    "O",
+    "H"
+   ],
+   "a": "nhà báo",
+   "en": "journalist"
+  },
+  {
+   "id": "SX53",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Nghề nghiệp",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "Ê",
+    "I",
+    "V",
+    "D",
+    "I",
+    "N",
+    "Ễ",
+    "N"
+   ],
+   "a": "diễn viên",
+   "en": "actor"
+  },
+  {
+   "id": "SX54",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Địa danh",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "H",
+    "N",
+    "N",
+    "B",
+    "N",
+    "H",
+    "Ì",
+    "I"
+   ],
+   "a": "Ninh Bình",
+   "en": "Ninh Binh"
+  },
+  {
+   "id": "SX55",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Địa danh",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "H",
+    "Â",
+    "M",
+    "U",
+    "C",
+    "C",
+    "Ộ"
+   ],
+   "a": "Mộc Châu",
+   "en": "Moc Chau"
+  },
+  {
+   "id": "SX56",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Địa danh",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "Ô",
+    "C",
+    "Đ",
+    "N",
+    "Ả",
+    "O"
+   ],
+   "a": "Côn Đảo",
+   "en": "Con Dao islands"
+  },
+  {
+   "id": "SX57",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Địa danh",
+   "n_words": 2,
+   "n_letters": 6,
+   "letters": [
+    "T",
+    "B",
+    "Ế",
+    "N",
+    "E",
+    "R"
+   ],
+   "a": "Bến Tre",
+   "en": "Ben Tre"
+  },
+  {
+   "id": "SX58",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Công nghệ",
+   "n_words": 2,
+   "n_letters": 7,
+   "letters": [
+    "K",
+    "M",
+    "U",
+    "H",
+    "Ẩ",
+    "Ậ",
+    "T"
+   ],
+   "a": "mật khẩu",
+   "en": "password"
+  },
+  {
+   "id": "SX59",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Công nghệ",
+   "n_words": 2,
+   "n_letters": 10,
+   "letters": [
+    "U",
+    "Ệ",
+    "R",
+    "H",
+    "Ì",
+    "Y",
+    "T",
+    "D",
+    "N",
+    "T"
+   ],
+   "a": "trình duyệt",
+   "en": "web browser"
+  },
+  {
+   "id": "SX60",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Công nghệ",
+   "n_words": 2,
+   "n_letters": 8,
+   "letters": [
+    "Ả",
+    "I",
+    "X",
+    "Ố",
+    "G",
+    "U",
+    "T",
+    "N"
+   ],
+   "a": "tải xuống",
+   "en": "download"
+  },
+  {
+   "id": "SX61",
+   "t": "sx",
+   "q": "Sắp xếp lại các chữ cái thành từ có nghĩa",
+   "topic": "Công nghệ",
+   "n_words": 2,
+   "n_letters": 11,
+   "letters": [
+    "T",
+    "N",
+    "Đ",
+    "N",
+    "Ờ",
+    "Ề",
+    "R",
+    "Ư",
+    "U",
+    "G",
+    "Y"
+   ],
+   "a": "đường truyền",
+   "en": "connection"
+  }
+ ]
+}

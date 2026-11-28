@@ -4,11 +4,13 @@
  *  Các tab: CAU_DO (câu đố + câu Robot đoán sai), EMOJI (đuổi hình bắt chữ), CAU_NOI (câu nói vui, đưa vào chú thích).
  *  Thêm/sửa/xoá dòng thoải mái; bỏ tích cột "Dùng" = tạm không đăng; bot luôn chọn dòng có "Số lần đã đăng" thấp nhất.
  *  Cột "Mùa" (dd/MM-dd/MM, ví dụ 19/11-20/11): dòng đó chỉ đăng trong khoảng ngày ấy và được ưu tiên đăng trước.
- *  Lịch 6 tin/ngày: 6:30 Tìm emoji khác biệt · 8:30 10 giây tiếng Anh · 11:45 Mèo đố · 14:00 Quy luật nào đây · 16:30 Đúng hay sai · 19:30 Đuổi hình bắt chữ. Mỗi tin cũng được đăng vào Tin (Story). */
+ *  Lịch tuần 30 tin: Thứ 2-6 mỗi ngày 4 tin, Thứ 7 và Chủ nhật mỗi ngày 5 tin. 7 loạt (Tìm emoji khác biệt, 10 giây tiếng Anh, Mèo đố, Quy luật nào đây, Đúng hay sai, Đuổi hình bắt chữ, Vua Tiếng Việt) xoay vòng liên tục theo thứ tự tin. Mỗi tin cũng được đăng vào Tin (Story). */
 var CFG = {
   GH_REPO: 'tuongspithue/song-vui-moi-ngay',
-  TIMES: [[6, 30], [8, 30], [11, 45], [14, 0], [16, 30], [19, 30]],
-  KINDS: ['odd', 'tienganh', 'meo', 'quyluat', 'dungsai', 'emoji'],   // loạt ứng với từng giờ ở TIMES
+  WEEKDAY_TIMES: [[6, 30], [11, 45], [16, 30], [19, 30]],              // Thứ 2-6: 4 tin
+  WEEKEND_TIMES: [[6, 30], [11, 45], [14, 0], [16, 30], [19, 30]],     // Thứ 7, Chủ nhật: 5 tin
+  ROTATION: ['odd', 'tienganh', 'meo', 'quyluat', 'dungsai', 'emoji', 'vuatv'],   // 30 tin/tuần xoay vòng 7 loạt (khớp reel/show.py)
+  EPOCH: '2026-11-23',                    // một ngày Thứ Hai
   THINK: 8,                               // số giây cho người xem suy nghĩ (4-12)
   EVENT: 'dang_tin'
 };
@@ -140,18 +142,34 @@ function _dispatch(payload) {
   return code;
 }
 
-/** Loạt ứng với giờ hiện tại (lấy mốc giờ gần nhất trong CFG.TIMES). */
+/** Các mốc giờ trong ngày (0 = Thứ 2 ... 6 = Chủ nhật) và số ngày kể từ EPOCH, theo giờ Việt Nam. */
+function _today() {
+  var tz = 'Asia/Ho_Chi_Minh', now = new Date();
+  var ymd = Utilities.formatDate(now, tz, 'yyyy-MM-dd').split('-').map(Number), ep = CFG.EPOCH.split('-').map(Number);
+  var day = Math.round((Date.UTC(ymd[0], ymd[1] - 1, ymd[2]) - Date.UTC(ep[0], ep[1] - 1, ep[2])) / 86400000);
+  var hm = Number(Utilities.formatDate(now, tz, 'H')) + Number(Utilities.formatDate(now, tz, 'm')) / 60;
+  var wd = ((day % 7) + 7) % 7;
+  return { day: day, wd: wd, hm: hm, times: wd < 5 ? CFG.WEEKDAY_TIMES : CFG.WEEKEND_TIMES };
+}
+
+/** Loạt của bài thứ idx trong ngày (từ 0): tin thứ n của tuần -> ROTATION[(tuần*30 + n) % 7]. */
+function _kindAt(day, idx) {
+  var wk = Math.floor(day / 7), wd = ((day % 7) + 7) % 7, n = wd < 5 ? 4 * wd : 20 + 5 * (wd - 5);
+  return CFG.ROTATION[(wk * 30 + n + idx) % CFG.ROTATION.length];
+}
+
+/** Loạt ứng với giờ hiện tại (mốc gần nhất của hôm nay, trong 45 phút); null nếu hôm nay không có tin ở giờ này. */
 function _kindNow() {
-  var now = new Date(), tz = 'Asia/Ho_Chi_Minh';
-  var h = Number(Utilities.formatDate(now, tz, 'H')) + Number(Utilities.formatDate(now, tz, 'm')) / 60, best = 0, bd = 99;
-  CFG.TIMES.forEach(function (hm, i) { var dd = Math.abs(h - (hm[0] + hm[1] / 60)); if (dd < bd) { bd = dd; best = i; } });
-  return CFG.KINDS[best];
+  var t = _today(), best = -1, bd = 99;
+  t.times.forEach(function (hm, i) { var dd = Math.abs(t.hm - (hm[0] + hm[1] / 60)); if (dd < bd) { bd = dd; best = i; } });
+  return (best >= 0 && bd <= 0.75) ? _kindAt(t.day, best) : null;
 }
 
 function _send(preview, force, kind) {
   var pid = _props().getProperty('PAGE_ID');
   if (!pid && !preview) throw new Error('Thiếu Script Property PAGE_ID');
   kind = kind || _kindNow();
+  if (!kind) { _log('Giờ này không có tin theo lịch hôm nay, bỏ qua'); return 0; }
   var marks = [], data = { think: CFG.THINK }, ids = kind;
   try { var q = _pick(SH_Q, 4, 5); data.q_vi = q.d[1]; data.q_en = q.d[2]; marks.push(q); } catch (e) { _log('Không lấy được câu nói vui: ' + e); }
   if (kind === 'meo') {
@@ -169,7 +187,7 @@ function _send(preview, force, kind) {
   return code;
 }
 
-/** Được đặt lịch gọi 4 lần/ngày (loạt tự chọn theo giờ). */
+/** Được đặt lịch gọi ở các mốc giờ trong ngày (loạt tự chọn theo thứ trong tuần và giờ). */
 function POST_NOW() { return _send(false, false); }
 /** Dựng video xem thử, KHÔNG đăng (xem video ở mục Artifacts của lần chạy trên GitHub). */
 function PREVIEW_NOW() { return _send(true, false); }
@@ -184,17 +202,21 @@ function POST_ODD() { return _send(false, true, 'odd'); }
 function POST_TIENGANH() { return _send(false, true, 'tienganh'); }
 function POST_QUYLUAT() { return _send(false, true, 'quyluat'); }
 function POST_DUNGSAI() { return _send(false, true, 'dungsai'); }
+function POST_VUATV() { return _send(false, true, 'vuatv'); }
+function PREVIEW_VUATV() { return _send(true, false, 'vuatv'); }
 /** Câu đố của tuần (Chủ nhật 20:45): tổng hợp 5 câu Mèo đố đã đăng trong tuần. */
 function POST_TUAN() { return _send(false, false, 'tuan'); }
 function PREVIEW_TUAN() { return _send(true, false, 'tuan'); }
 
-/** Cài 4 lịch đăng mỗi ngày (chạy 1 lần, hoặc sau khi đổi giờ ở CFG.TIMES). */
+/** Cài lịch đăng (chạy 1 lần, hoặc sau khi đổi giờ). Mỗi mốc giờ có một trigger chạy hằng ngày; ngày nào không có tin ở mốc đó thì tự bỏ qua. */
 function SETUP_TRIGGERS() {
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
-  CFG.TIMES.forEach(function (hm) {
+  var all = {};
+  CFG.WEEKDAY_TIMES.concat(CFG.WEEKEND_TIMES).forEach(function (hm) { all[hm[0] + ':' + hm[1]] = hm; });
+  Object.keys(all).forEach(function (k) {
+    var hm = all[k];
     ScriptApp.newTrigger('POST_NOW').timeBased().atHour(hm[0]).nearMinute(hm[1]).everyDays(1).inTimezone('Asia/Ho_Chi_Minh').create();
   });
-  ScriptApp.newTrigger('POST_TUAN').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(20).nearMinute(45).inTimezone('Asia/Ho_Chi_Minh').create();
-  _log('Đã cài ' + CFG.TIMES.length + ' lịch đăng mỗi ngày + Câu đố của tuần Chủ nhật 20:45');
+  _log('Đã cài ' + Object.keys(all).length + ' mốc giờ: Thứ 2-6 4 tin/ngày, Thứ 7 + Chủ nhật 5 tin/ngày (30 tin/tuần)');
 }
 function SHOW_LOG() { Logger.log(_props().getProperty('LOG')); }

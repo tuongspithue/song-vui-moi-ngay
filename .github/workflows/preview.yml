@@ -19,9 +19,10 @@ jobs:
           KIND=meo COUNTER=5 RID=R122 python reel/show.py
           KIND=odd COUNTER=1 python reel/show.py
           KIND=emoji COUNTER=0 python reel/show.py
+          KIND=vuatv COUNTER=0 python reel/show.py
       - name: Lưu vào nhánh preview
         run: |
-          mkdir out && cp /tmp/svmn/meo.mp4 /tmp/svmn/odd.mp4 /tmp/svmn/emoji.mp4 /tmp/svmn/*_caption.txt out/ && cd out
+          mkdir out && cp /tmp/svmn/meo.mp4 /tmp/svmn/odd.mp4 /tmp/svmn/emoji.mp4 /tmp/svmn/vuatv.mp4 /tmp/svmn/*_caption.txt out/ && cd out
           git init -q && git checkout -q -b preview
           git config user.name "tuongspithue" && git config user.email "tuongspithue@users.noreply.github.com"
           git add . && git commit -q -m "video xem thử"
