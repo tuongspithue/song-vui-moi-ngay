@@ -139,6 +139,174 @@ SX = [  # (đáp án, chủ đề, English)
     ('mật khẩu', 'Công nghệ', 'password'), ('trình duyệt', 'Công nghệ', 'web browser'), ('tải xuống', 'Công nghệ', 'download'), ('đường truyền', 'Công nghệ', 'connection'),
 ]
 
+# ---------------------------------------------------------------- Đợt 2 (29/11): thêm vốn từ và câu hỏi
+CS.extend([
+    ('gọn gàng', 'gọn dàng', '“Gọn gàng” viết với G: gàng.', 'neat and tidy'),
+    ('dí dỏm', 'gií dỏm', '“Dí dỏm” viết với D.', 'witty'),
+    ('ngoan ngoãn', 'ngoan ngoản', '“Ngoan ngoãn” có dấu ngã ở chữ ngoãn.', 'well-behaved'),
+    ('cẩn thận', 'cẫn thận', '“Cẩn thận” có dấu hỏi ở chữ cẩn.', 'careful'),
+    ('khoan dung', 'khoang dung', '“Khoan dung” viết với N ở cuối chữ khoan.', 'tolerant'),
+    ('vội vàng', 'vội vàn', '“Vội vàng” kết thúc bằng NG ở chữ vàng.', 'hurried'),
+    ('thanh thản', 'thanh thãn', '“Thanh thản” có dấu hỏi ở chữ thản.', 'at ease'),
+    ('rón rén', 'dón dén', '“Rón rén” viết với R.', 'tiptoeing'),
+    ('xoay xở', 'xoay sở', '“Xoay xở” viết với X.', 'to manage somehow'),
+    ('sẵn sàng', 'sẳn sàng', '“Sẵn sàng” có dấu ngã ở chữ sẵn.', 'ready'),
+    ('lộng lẫy', 'lộng lẩy', '“Lộng lẫy” có dấu ngã ở chữ lẫy.', 'splendid'),
+    ('mải mê', 'mãi mê', '“Mải mê” là say sưa làm một việc, dùng dấu hỏi.', 'absorbed'),
+    ('hồ hởi', 'hồ hỡi', '“Hồ hởi” có dấu hỏi ở chữ hởi.', 'enthusiastic'),
+    ('chuẩn bị', 'chuẫn bị', '“Chuẩn bị” có dấu hỏi ở chữ chuẩn.', 'to prepare'),
+    ('bàng hoàng', 'bàn hoàng', '“Bàng hoàng” kết thúc bằng NG ở chữ bàng.', 'stunned'),
+    ('xa xỉ', 'xa sỉ', '“Xa xỉ” viết với X.', 'luxurious'),
+])
+DN.extend([
+    ('Bức tường ___ ngang lối đi.', 'chắn', 'chắc', '“Chắn” là ngăn lại; “chắc” là vững bền.', 'to block'),
+    ('Mẹ ___ em đi ngủ sớm.', 'bảo', 'bão', '“Bảo” là nói cho biết; “bão” là cơn gió lớn.', 'to tell'),
+    ('Em ___ ra một cách giải rất hay.', 'nghĩ', 'nghỉ', '“Nghĩ” là suy nghĩ; “nghỉ” là ngừng làm việc.', 'to think'),
+    ('Bạn Nam ___ tranh rất đẹp.', 'vẽ', 'vẻ', '“Vẽ” là tạo hình bằng nét; “vẻ” là dáng bề ngoài.', 'to draw'),
+    ('Em ___ cửa sổ cho phòng thoáng.', 'mở', 'mỡ', '“Mở” là làm cho thông ra; “mỡ” là chất béo.', 'to open'),
+    ('Chiếc cặp này đã rất ___.', 'cũ', 'củ', '“Cũ” là không còn mới; “củ” là phần rễ, thân phình ra của cây.', 'old'),
+    ('Em ___ làm xong bài tập.', 'đã', 'đá', '“Đã” chỉ việc hoàn thành; “đá” là hòn đá hoặc hành động đá.', 'already'),
+    ('Em ghi bài vào ___ tay.', 'sổ', 'số', '“Sổ” là vở ghi chép; “số” là con số.', 'notebook'),
+])
+NG.extend([
+    ('mênh mông', 'rộng lớn, bao la, nhìn không thấy bờ', ['chật hẹp', 'nhỏ xíu'], 'vast'),
+    ('thanh thản', 'nhẹ nhõm, không còn lo nghĩ', ['bồn chồn', 'giận dữ'], 'at ease'),
+    ('chu đáo', 'cẩn thận, quan tâm đến từng việc nhỏ', ['cẩu thả', 'vội vàng'], 'thoughtful'),
+    ('bao dung', 'rộng lượng, sẵn sàng tha thứ', ['hay trách móc', 'hẹp hòi'], 'forgiving'),
+    ('lanh lợi', 'nhanh nhẹn, thông minh', ['chậm chạp', 'lúng túng'], 'bright and quick'),
+    ('ngưỡng mộ', 'kính phục và yêu mến', ['coi thường', 'ghen ghét'], 'to admire'),
+    ('trầm tư', 'im lặng suy nghĩ sâu xa', ['cười đùa ầm ĩ', 'la hét'], 'pensive'),
+    ('tất bật', 'bận rộn, vội vã', ['rảnh rang', 'thong thả'], 'busy and hurried'),
+    ('thân thương', 'gần gũi, đầy tình cảm', ['xa lạ', 'lạnh nhạt'], 'dear'),
+    ('mộc mạc', 'giản dị, chân chất, không cầu kỳ', ['cầu kỳ', 'sang trọng'], 'rustic and simple'),
+    ('nghị lực', 'sức mạnh tinh thần để vượt khó', ['sự lười biếng', 'nỗi sợ hãi'], 'willpower'),
+])
+TN.extend([
+    ('Đi một ngày đàng, học một sàng ___', 'khôn', 'Đi nhiều, thấy nhiều thì học được nhiều điều hay.', 'Travel a day, learn a basketful of wisdom.'),
+    ('Uống nước nhớ ___', 'nguồn', 'Nhớ ơn người đã tạo nên thành quả cho mình.', 'When you drink water, remember its source.'),
+    ('Thua keo này bày keo ___', 'khác', 'Thất bại không nản, cố gắng làm lại.', 'Lose this round, try another.'),
+    ('Tiên học lễ, hậu học ___', 'văn', 'Học cách làm người trước rồi mới học kiến thức.', 'Manners first, then knowledge.'),
+    ('Có mới nới ___', 'cũ', 'Có cái mới thì quên cái cũ.', 'Out with the old when the new arrives.'),
+    ('Mật ngọt chết ___', 'ruồi', 'Lời ngon ngọt dễ đưa đến tai hại.', 'Sweet honey kills the fly.'),
+    ('Qua cầu rút ___', 'ván', 'Việc xong là quên người đã giúp mình.', 'Pull up the plank after crossing the bridge.'),
+    ('Chớ thấy sóng cả mà ngã tay ___', 'chèo', 'Gặp khó khăn lớn cũng đừng nản lòng.', 'Do not drop the oar at the sight of big waves.'),
+    ('Công cha như núi Thái ___', 'Sơn', 'Công lao của cha lớn như núi.', 'A father’s merit is like Mount Thai Son.'),
+    ('Nói có sách, mách có ___', 'chứng', 'Nói điều gì cũng phải có bằng chứng.', 'Speak with books, report with proof.'),
+    ('Ăn bữa nay lo bữa ___', 'mai', 'Phải biết lo xa, tính trước.', 'Eat today, worry about tomorrow.'),
+])
+LOI.extend([
+    ('Anh ấy rất kiên nhẩn chờ đợi.', 'nhẩn', 'nhẫn', '“Kiên nhẫn” có dấu ngã.', 'patient'),
+    ('Bạn ấy luôn chia xẻ đồ chơi với em.', 'xẻ', 'sẻ', '“Chia sẻ” viết với S, dấu hỏi.', 'to share'),
+    ('Cả lớp rất ngạt nhiên khi nghe tin.', 'ngạt', 'ngạc', '“Ngạc nhiên” kết thúc bằng C.', 'surprised'),
+    ('Chúng em nhầm lẩn hai bài toán này.', 'lẩn', 'lẫn', '“Nhầm lẫn” có dấu ngã.', 'to mix up'),
+    ('Chị ấy mặc chiếc áo dài rất lộng lẩy.', 'lẩy', 'lẫy', '“Lộng lẫy” có dấu ngã.', 'splendid'),
+    ('Cậu bé xoay sở mãi mới mở được hộp.', 'sở', 'xở', '“Xoay xở” viết với X.', 'to manage'),
+    ('Bạn Hà cố gắng giành dụm tiền mua sách.', 'giành', 'dành', '“Dành dụm” viết với D.', 'to save up'),
+])
+NN = [  # (từ, 'trái nghĩa'|'đồng nghĩa', đáp án, [sai1, sai2], English)
+    ('siêng năng', 'trái nghĩa', 'lười biếng', ['chăm chỉ', 'cần mẫn'], 'lazy'),
+    ('dũng cảm', 'trái nghĩa', 'hèn nhát', ['gan dạ', 'can đảm'], 'cowardly'),
+    ('hào phóng', 'trái nghĩa', 'keo kiệt', ['rộng rãi', 'phóng khoáng'], 'stingy'),
+    ('thật thà', 'trái nghĩa', 'gian dối', ['ngay thẳng', 'chân thật'], 'dishonest'),
+    ('lạc quan', 'trái nghĩa', 'bi quan', ['vui vẻ', 'yêu đời'], 'pessimistic'),
+    ('khiêm tốn', 'trái nghĩa', 'kiêu ngạo', ['giản dị', 'nhún nhường'], 'arrogant'),
+    ('tiết kiệm', 'trái nghĩa', 'lãng phí', ['dành dụm', 'chắt chiu'], 'wasteful'),
+    ('minh bạch', 'trái nghĩa', 'mập mờ', ['rõ ràng', 'công khai'], 'vague, opaque'),
+    ('chăm chỉ', 'đồng nghĩa', 'cần cù', ['lười nhác', 'chểnh mảng'], 'hard-working'),
+    ('dũng cảm', 'đồng nghĩa', 'gan dạ', ['nhút nhát', 'rụt rè'], 'brave'),
+    ('thông minh', 'đồng nghĩa', 'sáng dạ', ['đần độn', 'chậm hiểu'], 'bright'),
+    ('quê hương', 'đồng nghĩa', 'cố hương', ['xứ người', 'chân trời'], 'homeland'),
+    ('to lớn', 'đồng nghĩa', 'khổng lồ', ['bé xíu', 'nhỏ nhắn'], 'huge'),
+    ('tuyệt vời', 'đồng nghĩa', 'tuyệt diệu', ['tồi tệ', 'tầm thường'], 'wonderful'),
+    ('nhanh nhẹn', 'đồng nghĩa', 'lanh lẹ', ['chậm rãi', 'ì ạch'], 'agile'),
+    ('buồn', 'đồng nghĩa', 'sầu', ['hớn hở', 'phấn khởi'], 'sad'),
+]
+SX.extend([
+    ('thầy cô', 'Trường học', 'teachers'), ('phòng học', 'Trường học', 'classroom'), ('tập đọc', 'Trường học', 'reading practice'),
+    ('ngọn núi', 'Thiên nhiên', 'mountain peak'), ('con suối', 'Thiên nhiên', 'stream'), ('đám mây', 'Thiên nhiên', 'cloud'), ('tia nắng', 'Thiên nhiên', 'sunbeam'),
+    ('bông hoa', 'Thiên nhiên', 'flower'), ('ánh trăng', 'Thiên nhiên', 'moonlight'), ('cơn bão', 'Thiên nhiên', 'storm'), ('vườn cây', 'Thiên nhiên', 'orchard'),
+    ('bờ biển', 'Thiên nhiên', 'coast'), ('rừng xanh', 'Thiên nhiên', 'green forest'),
+    ('bún bò', 'Món ăn', 'beef noodle soup'), ('bánh tráng', 'Món ăn', 'rice paper'), ('chè chuối', 'Món ăn', 'banana dessert'), ('cháo gà', 'Món ăn', 'chicken porridge'),
+    ('bánh tét', 'Món ăn', 'cylindrical sticky rice cake'), ('nước mía', 'Món ăn', 'sugarcane juice'), ('sinh tố', 'Món ăn', 'smoothie'), ('trà sữa', 'Món ăn', 'milk tea'),
+    ('bánh flan', 'Món ăn', 'caramel flan'), ('cơm cháy', 'Món ăn', 'crispy rice'),
+    ('niềm vui', 'Cuộc sống', 'joy'), ('tuổi thơ', 'Cuộc sống', 'childhood'), ('kỷ niệm', 'Cuộc sống', 'memory'), ('tình thương', 'Cuộc sống', 'compassion'),
+    ('bạn thân', 'Cuộc sống', 'close friend'), ('mái nhà', 'Cuộc sống', 'roof, home'), ('hy vọng', 'Cuộc sống', 'hope'), ('may mắn', 'Cuộc sống', 'luck'), ('sức khoẻ', 'Cuộc sống', 'health'),
+    ('thợ xây', 'Nghề nghiệp', 'builder'), ('tài xế', 'Nghề nghiệp', 'driver'), ('nhạc sĩ', 'Nghề nghiệp', 'composer'), ('hoạ sĩ', 'Nghề nghiệp', 'painter'), ('phóng viên', 'Nghề nghiệp', 'reporter'),
+    ('Vũng Tàu', 'Địa danh', 'Vung Tau'), ('Quy Nhơn', 'Địa danh', 'Quy Nhon'), ('Lạng Sơn', 'Địa danh', 'Lang Son'), ('Điện Biên', 'Địa danh', 'Dien Bien'),
+    ('Hà Giang', 'Địa danh', 'Ha Giang'), ('Gia Lai', 'Địa danh', 'Gia Lai'), ('Tây Ninh', 'Địa danh', 'Tay Ninh'), ('An Giang', 'Địa danh', 'An Giang'),
+    ('ổ cứng', 'Công nghệ', 'hard drive'), ('bộ nhớ', 'Công nghệ', 'memory'), ('tệp tin', 'Công nghệ', 'file'), ('thư mục', 'Công nghệ', 'folder'),
+    ('tin nhắn', 'Công nghệ', 'message'), ('ứng dụng', 'Công nghệ', 'application'),
+])
+
+# Làm sạch: mỗi từ chỉ xuất hiện ở MỘT dạng câu hỏi (tránh hỏi cùng một từ nhiều lần)
+LOI[:] = [  # (câu, từ sai, từ đúng, giải thích, English)
+    ('Bạn Lan luôn nhiệt tình giúp đở bạn bè.', 'đở', 'đỡ', '“Giúp đỡ” có dấu ngã ở chữ đỡ.', 'to help'),
+    ('Trời mưa nên đường rất trơn chượt.', 'chượt', 'trượt', '“Trơn trượt” viết với TR.', 'slippery'),
+    ('Cô giáo rất nghiêm khắc nhưng luôn công bàng.', 'bàng', 'bằng', '“Công bằng” kết thúc bằng NG ở chữ bằng.', 'fair'),
+    ('Bố mẹ rất hảnh diện về con.', 'hảnh', 'hãnh', '“Hãnh diện” có dấu ngã.', 'proud'),
+    ('Dòng sông uốn lượng quanh làng.', 'lượng', 'lượn', '“Uốn lượn” kết thúc bằng N.', 'to wind'),
+    ('Cô bé dụt dè đứng sau lưng mẹ.', 'dụt dè', 'rụt rè', '“Rụt rè” viết với R.', 'shy'),
+    ('Chúng ta cần giữ dìn vệ sinh chung.', 'dìn', 'gìn', '“Giữ gìn” viết với GI.', 'to preserve'),
+    ('Mùa xuân, hoa nở rực rở khắp vườn.', 'rở', 'rỡ', '“Rực rỡ” có dấu ngã ở chữ rỡ.', 'bright'),
+    ('Sân trường tràn ngập tiếng cười nói rôm rã.', 'rã', 'rả', '“Rôm rả” có dấu hỏi.', 'lively'),
+]
+NN[:] = [x for x in NN if x[0] not in ('lạc quan', 'khiêm tốn', 'hào phóng', 'dũng cảm')] + [
+    ('vui vẻ', 'trái nghĩa', 'ủ rũ', ['hớn hở', 'tươi tỉnh'], 'gloomy'),
+    ('cao thượng', 'trái nghĩa', 'hèn hạ', ['độ lượng', 'cao quý'], 'base, mean'),
+    ('gan dạ', 'đồng nghĩa', 'can trường', ['nhút nhát', 'rụt rè'], 'brave'),
+]
+NG[:] = [x for x in NG if x[0] not in ('thanh thản',)]
+
+_keep = ('Gần mực', 'Kiến tha', 'Cái nết', 'Học ăn', 'Ăn cây', 'Treo đầu dê', 'Thương người', 'Trứng khôn', 'Thua keo', 'Tiên học', 'Có mới', 'Nói có sách', 'Ăn bữa nay')
+TN[:] = [x for x in TN if x[0].startswith(_keep)] + [
+    ('Chó treo mèo ___', 'đậy', 'Phải cất giữ cẩn thận, tránh bị lấy mất.', 'Hang it from the dog, cover it from the cat: keep things safe.'),
+    ('Gieo gió gặt ___', 'bão', 'Làm điều xấu sẽ nhận hậu quả nặng nề hơn.', 'Sow the wind, reap the whirlwind.'),
+    ('Nhập gia tuỳ ___', 'tục', 'Đến nơi nào thì theo phong tục nơi ấy.', 'When in a new place, follow its customs.'),
+    ('Uốn cây từ thuở còn ___', 'non', 'Dạy dỗ con người phải bắt đầu từ nhỏ.', 'Bend the tree while it is young.'),
+    ('Thùng rỗng kêu ___', 'to', 'Người ít hiểu biết thường hay nói nhiều.', 'An empty barrel makes the loudest noise.'),
+    ('Cháy nhà ra mặt ___', 'chuột', 'Sự thật mới lộ rõ khi xảy ra việc lớn.', 'The fire reveals the rat.'),
+    ('Gừng càng già càng ___', 'cay', 'Người càng từng trải càng giỏi dặn.', 'The older the ginger, the spicier.'),
+    ('Nước đến chân mới ___', 'nhảy', 'Chỉ lo khi việc đã sát bên mới tìm cách.', 'Jumping only when the water reaches your feet.'),
+    ('Chuột sa chĩnh ___', 'gạo', 'Gặp may mắn, được hưởng sung sướng.', 'A mouse falling into a rice jar: a stroke of luck.'),
+    ('Lửa thử vàng, gian nan thử ___', 'sức', 'Khó khăn mới thử thách được con người.', 'Fire tests gold, hardship tests strength.'),
+    ('Cây ngay không sợ chết ___', 'đứng', 'Người ngay thẳng không sợ điều tiếng.', 'A straight tree fears no standing death.'),
+    ('Một điều nhịn, chín điều ___', 'lành', 'Biết nhường nhịn thì mọi việc đều tốt đẹp.', 'One act of patience brings nine good things.'),
+    ('Được voi đòi ___', 'tiên', 'Tham lam, không biết thế nào là đủ.', 'Given an elephant, asking for a fairy.'),
+    ('Rượu nhạt uống lắm cũng ___', 'say', 'Việc nhỏ lặp lại nhiều lần cũng có tác dụng lớn.', 'Even weak wine intoxicates when drunk a lot.'),
+    ('Chim có tổ, người có ___', 'tông', 'Con người phải biết nguồn gốc của mình.', 'Birds have nests, people have ancestors.'),
+    ('Ăn nên làm ___', 'ra', 'Làm ăn phát đạt, có kết quả tốt.', 'To prosper in business.'),
+    ('Mưa thuận gió ___', 'hoà', 'Thời tiết thuận lợi, mùa màng tốt tươi.', 'Favourable rain and wind.'),
+    ('Hữu xạ tự nhiên ___', 'hương', 'Người có tài đức tự khắc được mọi người biết đến.', 'A fragrant flower needs no advertising.'),
+]
+_dropsx = ('đám mây', 'cháo gà', 'bánh tét', 'nước mía', 'bánh flan', 'niềm vui')
+SX[:] = [x for x in SX if x[0] not in _dropsx] + [
+    ('ráng chiều', 'Thiên nhiên', 'evening glow'), ('sương mai', 'Thiên nhiên', 'morning dew'), ('bánh bột lọc', 'Món ăn', 'tapioca dumpling'),
+    ('xôi lạc', 'Món ăn', 'peanut sticky rice'), ('cá kho', 'Món ăn', 'braised fish'), ('canh bí', 'Món ăn', 'squash soup'),
+    ('niềm tin', 'Cuộc sống', 'trust'), ('lòng biết ơn', 'Cuộc sống', 'gratitude'),
+]
+
+_drop_tn = ('Chó treo', 'Gieo gió', 'Nhập gia', 'Thùng rỗng', 'Cháy nhà', 'Nước đến chân', 'Chuột sa', 'Cây ngay', 'Mưa thuận')
+TN[:] = [x for x in TN if not x[0].startswith(_drop_tn)] + [
+    ('Cá lớn nuốt cá ___', 'bé', 'Kẻ mạnh hiếp đáp kẻ yếu.', 'Big fish eat small fish.'),
+    ('Ăn ốc nói ___', 'mò', 'Nói điều không có căn cứ.', 'To speak without evidence.'),
+    ('Tay làm hàm ___', 'nhai', 'Có làm việc thì mới có ăn.', 'The hand works, the jaw chews: no work, no food.'),
+    ('Sông có khúc, người có ___', 'lúc', 'Ai cũng có lúc thăng, lúc trầm.', 'Rivers have bends, people have ups and downs.'),
+    ('Nhiều thầy thối ___', 'ma', 'Nhiều người cùng can thiệp thì dễ hỏng việc.', 'Too many masters spoil the funeral.'),
+    ('Bán anh em xa, mua láng giềng ___', 'gần', 'Hàng xóm gần gũi quan trọng hơn họ hàng ở xa.', 'Trade distant kin for a near neighbour.'),
+    ('Thắt lưng buộc ___', 'bụng', 'Sống tiết kiệm, chi tiêu chặt chẽ.', 'To tighten the belt.'),
+    ('Mèo khen mèo dài ___', 'đuôi', 'Người hay tự khen mình.', 'The cat praises its own long tail.'),
+    ('Mất bò mới lo làm ___', 'chuồng', 'Việc xảy ra rồi mới lo phòng ngừa.', 'Building the stable after the ox is lost.'),
+    ('Cái khó ló cái ___', 'khôn', 'Khó khăn khiến con người nghĩ ra cách hay.', 'Hardship sharpens the mind.'),
+    ('Đi đêm lắm có ngày gặp ___', 'ma', 'Làm điều xấu lâu ngày sẽ bị lộ.', 'Walk at night often enough and you meet a ghost.'),
+    ('Nói ngọt lọt tận ___', 'xương', 'Lời nói dịu dàng có sức thuyết phục lớn.', 'Sweet words reach to the bone.'),
+    ('Ở bầu thì tròn, ở ống thì ___', 'dài', 'Con người dễ thích nghi theo hoàn cảnh sống.', 'In a gourd it is round, in a tube it is long.'),
+    ('Nồi nào úp vung ___', 'nấy', 'Người nào thường hợp với người ấy.', 'Every pot finds its lid.'),
+    ('Máu chảy ruột ___', 'mềm', 'Người ruột thịt luôn thương xót nhau.', 'Blood flows, the heart softens.'),
+]
+
+TN[:] = [x for x in TN if not x[0].startswith(('Cá lớn', 'Tay làm', 'Mất bò'))]
+SX[:] = [x for x in SX if x[0] != 'cá kho']
+
 
 def letters(s): return [c for c in unicodedata.normalize('NFC', s.replace(' ', '')).upper()]
 
@@ -157,6 +325,7 @@ def build():
     for i, (q, a, w, ex, en) in enumerate(DN): kt.append(dict(id=f'DN{i + 1:02d}', t='dn', q='Điền từ thích hợp: ' + q, opts=[a, w], a=a, ex=ex, en=en))
     for i, (wd, a, ws, en) in enumerate(NG): kt.append(dict(id=f'NG{i + 1:02d}', t='ng', q=f'“{wd}” nghĩa là gì?', opts=[a] + ws, a=a, ex=f'“{wd.capitalize()}” nghĩa là {a}.', en=f'{wd}: {en}'))
     for i, (q, a, ex, en) in enumerate(TN): kt.append(dict(id=f'TN{i + 1:02d}', t='tn', q='Điền từ còn thiếu vào thành ngữ: ' + q, opts=[], a=a, ex=ex, en=en))
+    for i, (wd, k, a, ws, en) in enumerate(NN): kt.append(dict(id=f'NN{i + 1:02d}', t='nn', q=f'Từ nào {k} với “{wd}”?', opts=[a] + ws, a=a, ex=f'“{wd.capitalize()}” {k} với “{a}”.', en=f'{a}: {en}'))
     for i, (q, w, a, ex, en) in enumerate(LOI): kt.append(dict(id=f'LS{i + 1:02d}', t='loi', q='Tìm từ viết SAI trong câu: ' + q, opts=[], a=f'{w} → {a}', ex=ex, en=en))
     sx = []
     for i, (a, topic, en) in enumerate(SX):
@@ -167,9 +336,9 @@ def build():
 
 if __name__ == '__main__':
     d = build()
-    seen = set()
-    for x in d['kt']:
-        assert x['a'] not in seen or x['t'] == 'tn', x['a']; seen.add(x['a'])
+    import collections
+    dup = [k for k, v in collections.Counter(x['a'] for x in d['kt'] if x['t'] != 'tn').items() if v > 1]
+    assert not dup, dup
     p = os.path.join(ROOT, 'data', 'vuatv.json')
     json.dump(d, open(p, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
     print({k: len(v) for k, v in d.items()})

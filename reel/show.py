@@ -955,7 +955,7 @@ def _vtv_data():
         for x in kt: by.setdefault(x['t'], []).append(x)
         for k, v in by.items(): random.Random(31).shuffle(v)
         # xen kẽ các dạng câu theo tỉ lệ (chính tả, từ dễ nhầm, nghĩa từ, thành ngữ, tìm lỗi sai không đứng cạnh nhau)
-        _VTV['kt'] = [x for *_, x in sorted((round((i + 0.5) / len(v), 6), ['cs', 'dn', 'ng', 'tn', 'loi'].index(k), x['id'], x) for k, v in by.items() for i, x in enumerate(v))]
+        _VTV['kt'] = [x for *_, x in sorted((round((i + 0.5) / len(v), 6), ['cs', 'dn', 'ng', 'tn', 'nn', 'loi'].index(k), x['id'], x) for k, v in by.items() for i, x in enumerate(v))]
         sx = d['sx']; random.Random(53).shuffle(sx); _VTV['sx'] = sx
     return _VTV
 
@@ -978,11 +978,11 @@ def make_vuatv(th, out, D):
     if o1: spoken_q += ' ' + ' Hay '.join(f'{L[i]}, {x}.' for i, x in enumerate(o1)).replace('. Hay', '? Hay')
     shown_opts = '   |   '.join(f'{L[i]}. {x}' for i, x in enumerate(o1))
     q_main = q1['q'].replace('Điền từ thích hợp: ', '').replace('Điền từ còn thiếu vào thành ngữ: ', '').replace('Tìm từ viết SAI trong câu: ', '')
-    q_top = {'cs': None, 'dn': 'Điền từ thích hợp', 'ng': None, 'tn': 'Điền từ còn thiếu vào thành ngữ', 'loi': 'Tìm từ viết SAI trong câu'}[q1['t']]
+    q_top = {'cs': None, 'dn': 'Điền từ thích hợp', 'ng': None, 'tn': 'Điền từ còn thiếu vào thành ngữ', 'nn': None, 'loi': 'Tìm từ viết SAI trong câu'}[q1['t']]
     q_sub = shown_opts
     ans_say = (f'Đáp án là {letter}: {ans1}. ' if o1 else f'Đáp án là: {ans1}. ') + q1['ex']
     ans_card = (f'{letter}. {ans1}' if o1 else ans1)
-    en_say = {'cs': f"{ans1}. It means: {q1['en']}.", 'dn': f"{ans1}. It means: {q1['en']}.", 'ng': q1['en'] + '.', 'tn': q1['en'], 'loi': f"The right word means: {q1['en']}."}[q1['t']]
+    en_say = {'cs': f"{ans1}. It means: {q1['en']}.", 'dn': f"{ans1}. It means: {q1['en']}.", 'ng': q1['en'] + '.', 'nn': q1['en'] + '.', 'tn': q1['en'], 'loi': f"The right word means: {q1['en']}."}[q1['t']]
     # --- câu 2: xếp chữ
     lt = ' '.join(q2['letters']); hint = f"Chủ đề: {q2['topic']}  ·  {q2['n_letters']} chữ cái  ·  {q2['n_words']} tiếng"
     T1, T2 = 6.0, 8.0
