@@ -48,7 +48,7 @@ ODD_PAIRS = [
 # PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
 ROTATION = ['odd', 'tienganh', 'meo', 'quyluat', 'dungsai', 'emoji', 'vuatv']
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
-DAY_TIMES = [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(6, 30), (11, 45), (14, 0), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
+DAY_TIMES = [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(5, 0), (6, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
 KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt'}
 
 
