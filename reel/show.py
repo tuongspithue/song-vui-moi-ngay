@@ -1002,14 +1002,14 @@ def make_vuatv(th, out, D):
     c1 = card(q_main, q_sub, th[0], th[1], th[4], th[5], th[6], tail='left', top=q_top, maxh=700, max_size=76)
     r1 = card(ans_card, q1['ex'], th[0], th[1], '#FFFFFF', '#0B6B3A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', maxh=700, max_size=90, sub_ratio=0.4)
     c2 = card(lt, hint, th[0], th[1], th[4], th[5], th[6], tail='left', top='Xếp lại các chữ cái thành từ có nghĩa', maxh=700, max_size=96, sub_ratio=0.45)
-    tag1, tag2 = pill('CÂU 1/2', 40, th[6], '#FFFFFF'), pill('CÂU 2/2', 40, th[6], '#FFFFFF')
+    tag1, tag2 = pill('CÂU 1/2', 40, th[6], '#FFFFFF'), pill('CÂU 2/2', 40, th[6], '#FFFFFF'); tag2c = pill('THỬ THÁCH: ĐOÁN TỪ', 40, th[6], '#FFFFFF')
     cdl = pill('Gõ đáp án vào bình luận!', 32, '#FFFFFF', th[5]); end_p = pill('Gõ đáp án câu 2 vào bình luận!', 36, th[6], '#FFFFFF', '💬')
     end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); CY = 700
 
     def draw(t):
         im = st.base(t); cat = '😺'; over = None
         if t < s1['t0']:
-            paste_c(im, pill('Vua Tiếng Việt!', 52, th[6], '#FFFFFF', '👑'), W / 2, CY, 0.8 + 0.2 * ease_back(t / 0.3))
+            paste_c(im, tag2c, W / 2, 330); paste_c(im, c2, W / 2, CY)  # khung đầu (ảnh bìa) = câu 2 để người xem tò mò
         elif t < s2['t0']:
             u = t - s1['t0']; paste_c(im, tag1, W / 2, 330, ease_back(u / 0.3))
             if t < s1['rv']:
@@ -1030,7 +1030,7 @@ def make_vuatv(th, out, D):
         st.char(im, 'cat', cat, t, boost=1.5 if t >= s2['rv'] else 1.0); st.char(im, 'bot', '🤖', t, over=over)
         return im
 
-    encode(draw, total, audio, out, shots=(0.2, s1['cd'] + 2.0, s1['rv'] + 0.8, s2['cd'] + 3.0, s2['rv'] + 0.8))
+    encode(draw, total, audio, out, shots=(0.7, s1['cd'] + 2.0, s1['rv'] + 0.8, s2['cd'] + 3.0, s2['rv'] + 0.8))
     cap = (f"👑 Vua Tiếng Việt: 2 câu hỏi cho bạn!\n\n1️⃣ {q1['q'].replace('___', '_____')}" + (f"\n{shown_opts}" if shown_opts else '') +
            f"\n\n2️⃣ Sắp xếp lại các chữ cái thành từ có nghĩa:\n🔤 {lt}\n({hint})\n\n💬 Gõ đáp án câu 2 vào bình luận nhé!\n\n"
            "#SongVuiMoiNgay #VuaTiengViet #TiengViet #ChinhTa #DoVui")
