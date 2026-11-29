@@ -437,7 +437,7 @@ def make_meo(th, out, D):
 
 
 # ------------------------------------------------------------------ Loạt 2: Tìm emoji khác biệt (4 màn, khó dần; màn 4 để khán giả tự tìm)
-_ODD_N = (4, 6, 8, 10)  # kích thước lưới từng màn
+_ODD_N = (6, 7, 8, 9)  # kích thước lưới từng màn
 
 
 def _odd_levels(kc):
