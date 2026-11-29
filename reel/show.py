@@ -435,27 +435,53 @@ def make_meo(th, out, D):
             f"\n⏱️ Bạn đoán mất mấy giây? / How fast were you?\n\n#SongVuiMoiNgay #MeoDo #CauDoVui #Riddle #HocTiengAnh"), r['id']
 
 
-# ------------------------------------------------------------------ Loạt 2: Tìm emoji khác biệt
+# ------------------------------------------------------------------ Loạt 2: Tìm emoji khác biệt (4 màn, khó dần; màn 4 để khán giả tự tìm)
+_ODD_N = (4, 6, 8, 9)  # kích thước lưới từng màn
+
+
+def _odd_levels(kc):
+    """4 cặp emoji (mỗi bậc khó một cặp), duyệt lần lượt từng bậc theo một thứ tự xáo riêng cho từng vòng nên không lặp cho tới khi hết kho;
+    trong một video không có emoji nào xuất hiện ở hai màn."""
+    from odd_pairs import TIERS
+    used, out = set(), []
+    for li, T in enumerate(TIERS):
+        cyc, i = divmod(kc, len(T)); order = list(range(len(T))); random.Random(9100 + li * 17 + cyc).shuffle(order)
+        if cyc and i == 0:  # đầu vòng mới: tránh trùng cặp cuối vòng trước
+            prev = list(range(len(T))); random.Random(9100 + li * 17 + cyc - 1).shuffle(prev)
+            if order[0] == prev[-1]: order[0], order[1] = order[1], order[0]
+        for k in range(len(T)):
+            a, b = T[order[(i + k) % len(T)]]
+            if a not in used and b not in used: break
+        used |= {a, b}
+        r = random.Random(kc * 131 + li * 7 + 3)
+        if r.random() < 0.5: a, b = b, a  # lúc nào cũng hoán đổi vai: emoji nào là "nền", emoji nào là "khác biệt"
+        n = _ODD_N[li]; out.append({'n': n, 'a': a, 'b': b, 'pos': (r.randrange(n), r.randrange(n))})
+    return out
+
+
 def make_odd(th, out, D):
-    rng = random.Random(C * 31 + 5)
-    levels = []
-    for li, (n, dur) in enumerate(((5, THINK - 2.5), (6, THINK - 1.5), (8, THINK - 0.5))):
-        a, b = rng.choice(ODD_PAIRS[li]); levels.append({'n': n, 'dur': dur, 'a': a, 'b': b, 'pos': (rng.randrange(n), rng.randrange(n))})
+    levels = _odd_levels(int(os.environ.get('RID') or KC))
+    for lv, d in zip(levels, (THINK - 3.0, THINK - 1.5, THINK, THINK + 2.0)): lv['dur'] = d
     tr = Track(); t = 0.0
-    lines = ['Tìm emoji khác biệt! Màn một.', 'Màn hai!', 'Màn ba. Siêu khó!']
+    lines = ['Tìm emoji khác biệt! Màn một.', 'Màn hai!', 'Màn ba. Khó đấy!', 'Màn cuối, siêu khó! Hãy tự tìm nhé. Tìm ra thì bình luận hàng và cột!']
     for li, lv in enumerate(levels):
         v = say(lines[li], CAT_VOICES, f'l{li}', '+8%', '+22Hz')
-        lv['t0'] = t; tr.put(sfx_whoosh(), t); tr.put(v, t + 0.1, 'cat')
-        tr.put(M.synth_ticks(lv['dur']) * 0.6, t)
-        lv['t1'] = t + lv['dur']; tr.put(sfx_ting(), lv['t1']); t = lv['t1'] + 1.3
-    v = say('Bạn tìm được mấy màn?', CAT_VOICES, 'end', '+6%', '+22Hz'); b = say('How many did you find?', BOT_VOICES, 'endb', '+0%', '-6Hz', robot=True)
+        lv['t0'] = t; tr.put(sfx_whoosh(), t); e = tr.put(v, t + 0.1, 'cat')
+        if li == 3: lv['t0'] = t; lv['cdstart'] = e + 0.1  # màn cuối: đồng hồ chạy sau khi Mèo nói xong
+        else: lv['cdstart'] = t
+        tr.put(M.synth_ticks(lv['dur']) * 0.6, lv['cdstart'])
+        lv['t1'] = lv['cdstart'] + lv['dur']
+        if li < 3: tr.put(sfx_ting(), lv['t1']); t = lv['t1'] + 1.3
+        else: t = lv['t1'] + 0.3
+    v = say('Bạn tìm được mấy màn?', CAT_VOICES, 'end', '+6%', '+22Hz'); b = say('Comment the row and column of the odd emoji!', BOT_VOICES, 'endb', '+0%', '-6Hz', robot=True)
     t_end = t; e = tr.put(v, t_end + 0.1, 'cat'); e = tr.put(b, e + 0.1, 'bot'); tr.put(get_laugh(C, 1.6) * 0.7, e, 'cat'); total = e + 1.7
     audio, env = tr.mix(total)
     st = Stage(th, f'TÌM EMOJI KHÁC BIỆT · TẬP {C + 1}', '🔍', total, env, tr.speak, char_y=1460, char_size=190)
     sub = pill('Bạn tìm ra trong vài giây?  Can you spot it?', 28, '#FFFFFF', th[5])
     GX, GY, GS = 100, 395, 880
     panel = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); ImageDraw.Draw(panel).rounded_rectangle((0, 0, GS + 59, GS + 59), 50, fill=(255, 255, 255, 215))
-    for lv in levels:
+    lab = M.font(th[0], 26, th[1])
+    for li, lv in enumerate(levels):
         n = lv['n']; cs = GS / n; sz = int(cs * 0.78)
         lv['cs'], lv['sz'] = cs, sz
         full = Image.new('RGBA', (GS, GS), (0, 0, 0, 0))
@@ -464,9 +490,16 @@ def make_odd(th, out, D):
                 M.paste_emoji(full, lv['b'] if (c, r) == lv['pos'] else lv['a'], c * cs + cs / 2, r * cs + cs / 2, sz)
         lv['full'] = full
         dim = full.copy(); dim.putalpha(dim.getchannel('A').point(lambda v: int(v * 0.25))); lv['dim'] = dim
-        lv['tag'] = pill(f"MÀN {levels.index(lv) + 1}/3", 40, th[6], '#FFFFFF')
-    endc = card('Bạn tìm được mấy màn?', 'How many did you find?', th[0], th[1], th[4], th[5], th[6], maxh=420)
+        lv['tag'] = pill(f"MÀN {li + 1}/4" + ('  ·  TỰ TÌM' if li == 3 else ''), 40, th[6], '#FFFFFF')
+    # màn cuối: số hàng, cột chạy dọc/ngang mép lưới để khán giả bình luận vị trí
+    cs4 = levels[3]['cs']; lay = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); d4 = ImageDraw.Draw(lay)
+    for k in range(levels[3]['n']):
+        d4.text((30 + k * cs4 + cs4 / 2, 15), str(k + 1), font=lab, fill=th[6], anchor='mm')
+        d4.text((15, 30 + k * cs4 + cs4 / 2), str(k + 1), font=lab, fill=th[6], anchor='mm')
+    levels[3]['labels'] = lay
+    endc = card('Bạn tìm được mấy màn?', 'Màn 4: bình luận hàng và cột nhé!', th[0], th[1], th[4], th[5], th[6], maxh=420)
     tz = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); fz = pill('Theo dõi để không lỡ!', 36, th[6], '#FFFFFF', '🔔')
+    hint4 = pill('Gõ hàng, cột vào bình luận!', 26, '#FFFFFF', th[5], '💬')
 
     def draw(t):
         im = st.base(t)
@@ -480,29 +513,30 @@ def make_odd(th, out, D):
                     for c in range(n):
                         p = (u - (r + c) * 0.16 / (2 * n)) / 0.16
                         if p > 0: M.paste_emoji(im, lv['b'] if (c, r) == lv['pos'] else lv['a'], GX + c * cs + cs / 2, GY + r * cs + cs / 2, max(4, int(sz * ease_back(p))))
-            elif t < lv['t1']:
+            elif t < lv['t1'] or li == 3:  # màn cuối không bao giờ lộ đáp án
                 im.alpha_composite(lv['full'], (GX, GY))
+                if li == 3: im.alpha_composite(lv['labels'], (GX - 30, GY - 30))
             else:
                 v = t - lv['t1']; im.alpha_composite(lv['dim'], (GX, GY))
                 cx, cy = GX + ox * cs + cs / 2, GY + oy * cs + cs / 2
                 d = ImageDraw.Draw(im); rr = cs * (0.62 + 0.08 * math.sin(v * 12)); d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline='#FF3B30', width=10)
                 M.paste_emoji(im, lv['b'], cx, cy, int(sz * (1 + 0.35 * ease_back(v / 0.25))))
-            d = ImageDraw.Draw(im); left = max(0, 1 - u / lv['dur'])  # thanh thời gian
+            d = ImageDraw.Draw(im); left = max(0, 1 - max(0, t - lv['cdstart']) / lv['dur'])  # thanh thời gian
             d.rounded_rectangle((GX, 1298, GX + GS, 1322), 12, fill=(255, 255, 255, 150))
             if left > 0: d.rounded_rectangle((GX, 1298, GX + max(24, GS * left), 1322), 12, fill='#FF3B30' if left < 0.3 else th[6])
-            paste_c(im, lv['tag'], W / 2, 1460, 0.6 + 0.4 * ease_back(u / 0.3))
+            paste_c(im, lv['tag'], W / 2, 1460 if li < 3 else 1385, 0.6 + 0.4 * ease_back(u / 0.3))
+            if li == 3: paste_c(im, hint4, W / 2, 1460, ease_back((u - 0.5) / 0.3))
         else:
             paste_c(im, endc, W / 2, 800, 0.5 + 0.5 * ease_back((t - t_end) / 0.3))
             paste_c(im, tz, W / 2, 1090, ease_back((t - t_end - 0.4) / 0.3)); paste_c(im, fz, W / 2, 1175, ease_back((t - t_end - 0.6) / 0.3))
-        rev = any(lv['t1'] <= t < lv['t1'] + 1.3 for lv in levels)
+        rev = any(lv['t1'] <= t < lv['t1'] + 1.3 for lv in levels[:3])
         st.char(im, 'cat', '😹' if t >= t_end + 2 else '😸' if rev else '😺', t, x=200); st.char(im, 'bot', '🤖', t, over='👏' if rev else '🤔', x=880)
         return im
 
     L = levels
-    encode(draw, total, audio, out, shots=(0.2, L[0]['t0'] + 2, L[0]['t1'] + 0.6, L[1]['t0'] + 2, L[2]['t0'] + 2, L[2]['t1'] + 0.6, t_end + 1.5))
-    return ("🔍 Tìm emoji khác biệt trong vài giây! 3 màn khó dần, bạn qua được mấy màn?\n"
-            "Spot the odd emoji! 3 levels, how many can you find?\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] for lv in levels)
-
+    encode(draw, total, audio, out, shots=(0.2, L[0]['t0'] + 2, L[0]['t1'] + 0.6, L[1]['t0'] + 2, L[2]['t0'] + 2, L[3]['t0'] + 3, L[3]['t1'] - 0.5, t_end + 1.5))
+    return ("🔍 Tìm emoji khác biệt! 4 màn khó dần, màn cuối dành cho bạn tự tìm. Tìm ra thì bình luận hàng và cột nhé!\n"
+            "Spot the odd emoji! 4 levels, the last one is all yours. Comment the row and column when you find it!\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + lv['b'] for lv in levels)
 
 # ------------------------------------------------------------------ Loạt 4: Câu đố của tuần (tổng hợp 5 câu, chạy Chủ nhật)
 def make_tuan(th, out, D):
