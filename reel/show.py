@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make as M
+import music
 
 W, H, FPS, SR, WORK = 1080, 1920, 30, M.SR, M.WORK
 KIND = os.environ.get('KIND', 'meo')
@@ -436,7 +437,7 @@ def make_meo(th, out, D):
 
 
 # ------------------------------------------------------------------ Loạt 2: Tìm emoji khác biệt (4 màn, khó dần; màn 4 để khán giả tự tìm)
-_ODD_N = (4, 6, 8, 9)  # kích thước lưới từng màn
+_ODD_N = (4, 6, 8, 10)  # kích thước lưới từng màn
 
 
 def _odd_levels(kc):
@@ -461,7 +462,7 @@ def _odd_levels(kc):
 
 def make_odd(th, out, D):
     levels = _odd_levels(int(os.environ.get('RID') or KC))
-    for lv, d in zip(levels, (THINK - 3.0, THINK - 1.5, THINK, THINK + 2.0)): lv['dur'] = d
+    for lv, d in zip(levels, (THINK - 3.0, THINK - 1.5, THINK, THINK + 3.0)): lv['dur'] = d
     tr = Track(); t = 0.0
     lines = ['Tìm emoji khác biệt! Màn một.', 'Màn hai!', 'Màn ba. Khó đấy!', 'Màn cuối, siêu khó! Hãy tự tìm nhé. Tìm ra thì bình luận hàng và cột!']
     for li, lv in enumerate(levels):
@@ -469,12 +470,13 @@ def make_odd(th, out, D):
         lv['t0'] = t; tr.put(sfx_whoosh(), t); e = tr.put(v, t + 0.1, 'cat')
         if li == 3: lv['t0'] = t; lv['cdstart'] = e + 0.1  # màn cuối: đồng hồ chạy sau khi Mèo nói xong
         else: lv['cdstart'] = t
-        tr.put(M.synth_ticks(lv['dur']) * 0.6, lv['cdstart'])
+        tr.put(music.acc_ticks(lv['dur'], final=(li == 3)), lv['cdstart'])
         lv['t1'] = lv['cdstart'] + lv['dur']
         if li < 3: tr.put(sfx_ting(), lv['t1']); t = lv['t1'] + 1.3
-        else: t = lv['t1'] + 0.3
+        else: tr.put(music.timeup(), lv['t1']); t = lv['t1'] + 0.3
     v = say('Bạn tìm được mấy màn?', CAT_VOICES, 'end', '+6%', '+22Hz'); b = say('Comment the row and column of the odd emoji!', BOT_VOICES, 'endb', '+0%', '-6Hz', robot=True)
     t_end = t; e = tr.put(v, t_end + 0.1, 'cat'); e = tr.put(b, e + 0.1, 'bot'); tr.put(get_laugh(C, 1.6) * 0.7, e, 'cat'); total = e + 1.7
+    tr.put(music.odd_bgm(levels, t_end, total, tr.speak), 0.0)  # nhạc nền nhanh dần, hạ nhỏ khi có người nói
     audio, env = tr.mix(total)
     st = Stage(th, f'TÌM EMOJI KHÁC BIỆT · TẬP {C + 1}', '🔍', total, env, tr.speak, char_y=1460, char_size=190)
     sub = pill('Bạn tìm ra trong vài giây?  Can you spot it?', 28, '#FFFFFF', th[5])
