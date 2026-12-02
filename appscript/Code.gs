@@ -27,7 +27,7 @@ function _log(msg) {
 }
 function _ss() {
   var a = SpreadsheetApp.getActiveSpreadsheet();
-  if (a) return a;
+  if (a) { try { _props().setProperty('SHEET_ID', a.getId()); } catch (e) {} return a; }
   var id = _props().getProperty('SHEET_ID');
   if (!id) throw new Error('Script chưa gắn Sheet');
   return SpreadsheetApp.openById(id);
@@ -220,3 +220,79 @@ function SETUP_TRIGGERS() {
   _log('Đã cài ' + Object.keys(all).length + ' mốc giờ: Thứ 2-6 4 tin/ngày, Thứ 7 + Chủ nhật 5 tin/ngày (30 tin/tuần)');
 }
 function SHOW_LOG() { Logger.log(_props().getProperty('LOG')); }
+
+/* ===================== BẢNG ĐIỀU KHIỂN WEB (Web app) =====================
+ * Triển khai: Deploy > New deployment > Web app > Execute as: Me, Who has access: Only myself.
+ * Giao diện lấy từ appscript/dashboard.html trong repo (cập nhật repo là bảng tự cập nhật, không cần triển khai lại).
+ * Mọi thao tác GitHub dùng GH_TOKEN trong Script Properties, trình duyệt không cần giữ khóa. */
+var DASH_URL = 'https://raw.githubusercontent.com/' + CFG.GH_REPO + '/main/appscript/dashboard.html';
+var DASH_WF = ['post.yml', 'xemthu.yml', 'stats.yml', 'page_info.yml'];
+
+function doGet() {
+  var r = UrlFetchApp.fetch(DASH_URL + '?t=' + Date.now(), { muteHttpExceptions: true });
+  var html = r.getResponseCode() === 200 ? r.getContentText() : '<p style="font:16px sans-serif;padding:24px">Không tải được giao diện (HTTP ' + r.getResponseCode() + ').</p>';
+  return HtmlService.createHtmlOutput(html).setTitle('Sống vui mỗi ngày · Bảng điều khiển')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+function SAVE_SHEET_ID() { _props().setProperty('SHEET_ID', _ss().getId()); _log('Đã lưu SHEET_ID'); }
+
+function _gh(method, path, body, raw) {
+  var token = _props().getProperty('GH_TOKEN');
+  if (!token) throw new Error('Thiếu Script Property GH_TOKEN');
+  var o = { method: method, muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28', Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' } };
+  if (body) { o.contentType = 'application/json'; o.payload = JSON.stringify(body); }
+  var r = UrlFetchApp.fetch('https://api.github.com/repos/' + CFG.GH_REPO + path, o), c = r.getResponseCode();
+  if (c >= 300) throw new Error('GitHub ' + c + ': ' + r.getContentText().slice(0, 160));
+  return c === 204 ? null : (raw ? r.getContentText() : JSON.parse(r.getContentText()));
+}
+function _sheet(n) { var s = _ss().getSheetByName(n); if (!s) throw new Error('Không có tab ' + n); return s; }
+
+function api(op, a) {
+  try { return { ok: true, d: _api(op, a || {}) }; } catch (e) { return { ok: false, e: String(e.message || e) }; }
+}
+function _api(op, a) {
+  var t = Date.now();
+  switch (op) {
+    case 'state': {
+      var st = JSON.parse(_gh('GET', '/contents/state.json?ref=main&t=' + t, null, true)), cfg = { sha: '', data: {} };
+      try { var c = _gh('GET', '/contents/config.json?ref=main&t=' + t); cfg = { sha: c.sha, data: JSON.parse(Utilities.newBlob(Utilities.base64Decode(c.content.replace(/\n/g, ''))).getDataAsString()) }; } catch (e) {}
+      return { state: st, cfg: cfg, user: Session.getActiveUser().getEmail() || '', sheetUrl: _ss().getUrl() };
+    }
+    case 'runs': return _gh('GET', '/actions/runs?per_page=10&t=' + t).workflow_runs.map(function (w) { return { path: w.path, status: w.status, conclusion: w.conclusion, event: w.event, created_at: w.created_at, html_url: w.html_url }; });
+    case 'dispatch':
+      if (DASH_WF.indexOf(a.wf) < 0) throw new Error('Workflow không hợp lệ');
+      _gh('POST', '/actions/workflows/' + a.wf + '/dispatches', { ref: 'main', inputs: a.inputs || {} });
+      _log('Bảng điều khiển: chạy ' + a.wf + ' ' + JSON.stringify(a.inputs || {})); return 1;
+    case 'saveCfg': {
+      var cur = _gh('GET', '/contents/config.json?ref=main&t=' + t);
+      _gh('PUT', '/contents/config.json', { message: 'bảng điều khiển: cập nhật cấu hình', branch: 'main', sha: cur.sha, content: Utilities.base64Encode(Utilities.newBlob(JSON.stringify(a.cfg, null, 1) + '\n').getBytes()) });
+      _log('Bảng điều khiển: lưu cấu hình ' + JSON.stringify(a.cfg)); return 1;
+    }
+    case 'file': if (!/^data\/[\w.\-]+\.json$/.test(a.p)) throw new Error('Tệp không hợp lệ'); return _gh('GET', '/contents/' + a.p + '?ref=main&t=' + t, null, true);
+    case 'tabs': return _ss().getSheets().map(function (s) { return { name: s.getName(), rows: Math.max(0, s.getLastRow() - 1), cols: s.getLastColumn() }; });
+    case 'read': {
+      var sh = _sheet(a.name), n = sh.getLastRow(), m = sh.getLastColumn();
+      if (n < 1 || m < 1) return { head: [], rows: [] };
+      var v = sh.getRange(1, 1, n, m).getDisplayValues(), ch = n > 1 ? sh.getRange(2, 1, n - 1, m).getValues() : [], bool = [];
+      for (var j = 0; j < m; j++) bool.push(ch.length > 0 && ch.every(function (r) { return typeof r[j] === 'boolean'; }));
+      return { head: v[0], bool: bool, rows: v.slice(1).map(function (r, i) { return { r: i + 2, v: r }; }) };
+    }
+    case 'write': {
+      var s2 = _sheet(a.name), val = a.val;
+      if (val === 'TRUE' || val === 'FALSE') val = (val === 'TRUE');
+      s2.getRange(a.row, a.col).setValue(val); return 1;
+    }
+    case 'append': { var s3 = _sheet(a.name); s3.appendRow(a.values); return s3.getLastRow(); }
+    case 'del': _sheet(a.name).deleteRow(a.row); return 1;
+    case 'resetCount': {
+      var s4 = _sheet(a.name), h = s4.getRange(1, 1, 1, s4.getLastColumn()).getValues()[0], ci = h.indexOf('Số lần đã đăng') + 1;
+      if (!ci) throw new Error('Tab này không có cột "Số lần đã đăng"');
+      if (s4.getLastRow() > 1) s4.getRange(2, ci, s4.getLastRow() - 1, 1).setValue(0); return 1;
+    }
+    case 'triggers': return ScriptApp.getProjectTriggers().map(function (x) { return { fn: x.getHandlerFunction(), type: String(x.getEventType()) }; });
+    case 'setupTriggers': SETUP_TRIGGERS(); return ScriptApp.getProjectTriggers().length;
+    case 'log': return JSON.parse(_props().getProperty('LOG') || '[]');
+    case 'info': return { token: !!_props().getProperty('GH_TOKEN'), page: !!_props().getProperty('PAGE_ID'), tz: Session.getScriptTimeZone(), schedule: { weekday: CFG.WEEKDAY_TIMES, weekend: CFG.WEEKEND_TIMES, rotation: CFG.ROTATION, epoch: CFG.EPOCH } };
+  }
+  throw new Error('Lệnh không hợp lệ: ' + op);
+}
