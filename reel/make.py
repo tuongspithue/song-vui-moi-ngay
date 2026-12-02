@@ -105,16 +105,47 @@ for _p in ('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', '/usr/share/font
 _ec = {}
 
 
+def _variant(im, kind, seed):
+    """Biến thể 'thiếu' (rm) hoặc 'thừa' (add) một chi tiết nhỏ của emoji, xác định theo seed."""
+    a = np.asarray(im).astype(float); H, W = a.shape[:2]; al = a[..., 3]
+    ys, xs = np.mgrid[0:H, 0:W]
+    inner = np.asarray(Image.fromarray((al > 200).astype('uint8') * 255).filter(ImageFilter.MinFilter(25))) > 0  # vùng nằm sâu trong hình
+    R = 8 if kind == 'rm' else 7
+    cands = []
+    for y in range(R + 2, H - R - 2, 5):
+        for x in range(R + 2, W - R - 2, 5):
+            if not inner[y, x]: continue
+            win = a[y - R:y + R + 1, x - R:x + R + 1, :3].reshape(-1, 3)
+            cands.append((float(win.std(axis=0).mean()), x, y))
+    if not cands: return im
+    cands.sort(reverse=(kind == 'rm'))  # rm: chọn chỗ có chi tiết (mắt, đốm); add: chọn chỗ phẳng
+    x, y = cands[seed % min(8, len(cands))][1:]
+    d = Image.fromarray(a.astype('uint8'), 'RGBA'); dr = ImageDraw.Draw(d)
+    if kind == 'rm':
+        ring = np.array([a[min(H - 1, max(0, y + int(R * 1.9 * math.sin(t))) ), min(W - 1, max(0, x + int(R * 1.9 * math.cos(t))))] for t in np.linspace(0, 6.28, 16)])
+        col = tuple(int(v) for v in np.median(ring[:, :3], axis=0)) + (255,)
+        dr.ellipse((x - R, y - R, x + R, y + R), fill=col)
+    else:
+        m = a[y - R:y + R + 1, x - R:x + R + 1, :3].reshape(-1, 3).mean(axis=0)
+        col = (40, 40, 40, 255) if m.mean() > 120 else (255, 255, 255, 255)
+        if seed % 2: dr.ellipse((x - R + 1, y - R + 1, x + R - 1, y + R - 1), fill=col)
+        else: dr.rectangle((x - R + 1, y - 2, x + R - 1, y + 2), fill=col); dr.rectangle((x - 2, y - R + 1, x + 2, y + R - 1), fill=col)
+    return d
+
+
 def emoji_img(ch, size):
     if not EMOJI_FONT: return None
     key = (ch, size)
     if key in _ec: return _ec[key]
     try:
         f = ImageFont.truetype(EMOJI_FONT, 109)
+        var = None
+        if '|' in ch: ch, kind, seed = ch.split('|'); var = (kind, int(seed))
         im = Image.new('RGBA', (160, 160), (0, 0, 0, 0))
         ImageDraw.Draw(im).text((10, 10), ch, font=f, embedded_color=True)
         bb = im.getbbox()
         if not bb: return None
+        if var: im = _variant(im, *var)
         im = im.crop(bb)
         s = size / max(im.size)
         im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
