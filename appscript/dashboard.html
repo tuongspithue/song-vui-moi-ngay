@@ -136,7 +136,7 @@ pre.cap{white-space:pre-wrap;font:13px/1.55 'Be Vietnam Pro',sans-serif;backgrou
     </div>
     <div class="grid g2">
       <div class="card"><h2>Công cụ nhanh</h2>
-        <div class="row2"><button class="btn ghost" id="bStats">📈 Cập nhật số liệu Reel</button><button class="btn ghost" id="bInfo">🏷️ Cập nhật giới thiệu Trang</button></div>
+        <div class="row2"><button class="btn ghost" id="bStats">📈 Cập nhật số liệu Reel</button></div>
         <p class="muted" style="margin-bottom:0">Kết quả xem ở mục Lần chạy gần đây bên cạnh.</p></div>
       <div class="card runs"><h2>Lần chạy gần đây <small id="runsNote"></small></h2><div class="list" id="runs"></div></div>
     </div>
@@ -207,7 +207,7 @@ const KINDS={
 const ROT=['odd','tienganh','meo','quyluat','dungsai','emoji','vuatv'];
 const WD=[[[6,30],[11,45],[16,30],[19,30]],[[5,0],[6,30],[11,45],[16,30],[19,30]]];
 const EPOCH=Date.UTC(2026,10,23), DAYN=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
-let S={}, CFG={paused:false,disabled:[],quiet:{on:false,from:23,to:5}}, CFGSHA=null, TOK='apps-script',USER='',SHEETURL='', logN=30, wOff=0, bank={};
+let RUNS_OK=true,S={}, CFG={paused:false,disabled:[],quiet:{on:false,from:23,to:5}}, CFGSHA=null, TOK='apps-script',USER='',SHEETURL='', logN=30, wOff=0, bank={};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const vn=(ms=Date.now())=>new Date(ms+7*3600e3);
 const pad=n=>String(n).padStart(2,'0');
@@ -296,7 +296,7 @@ function renderSys(){
 const WFN={'post.yml':'Đăng bài','xemthu.yml':'Xem thử','preview.yml':'Xem thử (cũ)','stats.yml':'Số liệu','page_info.yml':'Giới thiệu Trang'};
 async function loadRuns(){
   try{
-    const r={workflow_runs:await srv('runs')};
+    const rr=await srv('runs');if(rr===null){RUNS_OK=false;$('#runs').innerHTML='<div class="muted">Khóa GitHub chưa có quyền Actions (Read) nên chưa liệt kê được lần chạy. Các nút vẫn hoạt động.</div>';return []}RUNS_OK=true;const r={workflow_runs:rr};
     $('#runs').innerHTML=r.workflow_runs.map(w=>{const wf=w.path.split('/').pop(),run=w.status!=='completed',ok=w.conclusion==='success';
       return `<div class="item"><span class="st ${run?'run':ok?'ok':'bad'}"></span><div><b>${WFN[wf]||wf}</b><div class="muted">${run?'Đang chạy…':ok?'Thành công':(w.conclusion==='skipped'?'Bỏ qua':'Lỗi')} · ${w.event==='repository_dispatch'?'theo lịch':'bấm tay'}</div></div><div class="tm">${ago(Date.parse(w.created_at))}<br><a target="_blank" rel="noopener" href="${w.html_url}">Chi tiết ↗</a></div></div>`}).join('');
     $('#runsNote').textContent='';return r.workflow_runs;
@@ -305,6 +305,12 @@ async function loadRuns(){
 async function dispatch(wf,inputs){
   const t0=Date.now()-20000;await srv('dispatch',{wf,inputs});return t0;
 }
+async function waitBranch(k,t0,tick){
+  for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,i<4?5000:8000));tick&&tick({status:'in_progress'});
+    const d=await srv('branch',{k});if(d&&Date.parse(d)>=t0)return{status:'completed',conclusion:'success'}}return null}
+async function waitPost(c0,tick){
+  for(let i=0;i<70;i++){await new Promise(r=>setTimeout(r,i<4?6000:9000));tick&&tick({status:'in_progress'});
+    const r=await srv('state');S=r.state;if((S.counter||0)>c0)return{status:'completed',conclusion:'success'}}return null}
 async function waitRun(wf,t0,tick){
   for(let i=0;i<120;i++){
     await new Promise(r=>setTimeout(r,i<4?4000:7000));
@@ -325,7 +331,7 @@ async function doPreview(k){
   modal(`<h3>${KINDS[k].e} Xem thử · ${KINDS[k].n}</h3><p class="muted"><span class="spin d"></span><span id="pst">Đang gửi lệnh dựng video…</span><br>Mất khoảng 2–4 phút, cứ để cửa sổ này mở.</p><div class="row2"><button class="btn ghost" onclick="closeModal()">Đóng</button></div>`);
   try{
     const t0=await dispatch('xemthu.yml',{kind:k,counter:String(c)});if(t0===null)return closeModal();
-    const w=await waitRun('xemthu.yml',t0,w=>{const p=$('#pst');if(p)p.textContent=w.status==='in_progress'?'Đang dựng video…':'Đang xếp hàng…'});
+    const w=await (RUNS_OK?waitRun:((_f,t,tk)=>waitBranch(k,t,tk)))('xemthu.yml',t0,w=>{const p=$('#pst');if(p)p.textContent=w.status==='in_progress'?'Đang dựng video…':'Đang xếp hàng…'});
     if(!w||w.conclusion!=='success'){modal(`<h3>Chưa dựng được</h3><p class="muted">Có lỗi khi dựng. Xem chi tiết ở mục Lần chạy gần đây.</p><button class="btn" onclick="closeModal()">Đóng</button>`);return}
     const base=`https://raw.githubusercontent.com/${REPO}/preview-${k}/`,t=Date.now();
     let cap='';try{cap=await (await fetch(base+k+'_caption.txt?t='+t)).text()}catch(e){}
@@ -338,7 +344,7 @@ function askPost(k){
     modal(`<h3>Đang đăng…</h3><p class="muted"><span class="spin d"></span><span id="pst">Đang gửi lệnh…</span></p><button class="btn ghost" onclick="closeModal()">Ẩn (vẫn chạy nền)</button>`);
     try{
       const t0=await dispatch('post.yml',{preview:'false',force:'true',kind:k});if(t0===null)return closeModal();
-      const w=await waitRun('post.yml',t0,w=>{const p=$('#pst');if(p)p.textContent=w.status==='in_progress'?'Đang dựng và đăng…':'Đang xếp hàng…'});
+      const c0=S.counter||0;const w=await (RUNS_OK?waitRun:((_f,t,tk)=>waitPost(c0,tk)))('post.yml',t0,w=>{const p=$('#pst');if(p)p.textContent=w.status==='in_progress'?'Đang dựng và đăng…':'Đang xếp hàng…'});
       await load();
       if(w&&w.conclusion==='success')modal(`<h3>✅ Đã đăng xong</h3><p class="muted">${KINDS[k].n} đã lên Trang.</p><button class="btn" onclick="closeModal()">Đóng</button>`);
       else modal(`<h3>⚠️ Chưa thành công</h3><p class="muted">Xem chi tiết ở mục Lần chạy gần đây.</p><button class="btn" onclick="closeModal()">Đóng</button>`);
@@ -426,7 +432,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{if(e.target.dataset.dis){e.target.closest('.kind').classList.toggle('dis',!e.target.checked);toast('Nhớ bấm “Lưu cấu hình”')}if(e.target.id==='cfg-q')$('#qrow').style.opacity=e.target.checked?1:.45});
 $('#saveCfg').onclick=saveCfg;
-$('#bStats').onclick=()=>quick('stats.yml','cập nhật số liệu');$('#bInfo').onclick=()=>quick('page_info.yml','cập nhật giới thiệu Trang');
+$('#bStats').onclick=()=>quick('stats.yml','cập nhật số liệu');
 $('#wPrev').onclick=()=>{wOff--;renderSched()};$('#wNext').onclick=()=>{wOff++;renderSched()};$('#wNow').onclick=()=>{wOff=0;renderSched()};
 $('#logKind').onchange=()=>{logN=30;load2()};$('#logQ').oninput=()=>{logN=30;load2()};$('#logMore').onclick=()=>{logN+=40;load2()};
 function load2(){const row=h=>`<div class="item">${chip(h.kind)}<div style="font-size:13px;font-weight:600">#${h.n} · ${esc(h.id)}</div><div class="tm">${fmtVN(hTime(h))}${h.post?`<br><a target="_blank" rel="noopener" href="https://www.facebook.com/${h.post}">Mở bài ↗</a>`:''}</div></div>`;renderLog(row)}

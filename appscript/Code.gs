@@ -263,11 +263,17 @@ function _api(op, a) {
       try { var c = _gh('GET', '/contents/config.json?ref=main&t=' + t); cfg = { sha: c.sha, data: JSON.parse(Utilities.newBlob(Utilities.base64Decode(c.content.replace(/\n/g, ''))).getDataAsString()) }; } catch (e) {}
       return { state: st, cfg: cfg, user: Session.getActiveUser().getEmail() || '', sheetUrl: _ss().getUrl() };
     }
-    case 'runs': return _gh('GET', '/actions/runs?per_page=10&t=' + t).workflow_runs.map(function (w) { return { path: w.path, status: w.status, conclusion: w.conclusion, event: w.event, created_at: w.created_at, html_url: w.html_url }; });
-    case 'dispatch':
-      if (DASH_WF.indexOf(a.wf) < 0) throw new Error('Workflow không hợp lệ');
-      _gh('POST', '/actions/workflows/' + a.wf + '/dispatches', { ref: 'main', inputs: a.inputs || {} });
-      _log('Bảng điều khiển: chạy ' + a.wf + ' ' + JSON.stringify(a.inputs || {})); return 1;
+    case 'runs':
+      try { return _gh('GET', '/actions/runs?per_page=10&t=' + t).workflow_runs.map(function (w) { return { path: w.path, status: w.status, conclusion: w.conclusion, event: w.event, created_at: w.created_at, html_url: w.html_url }; }); }
+      catch (e) { return null; }   // khóa không có quyền Actions (Read)
+    case 'branch':
+      try { return _gh('GET', '/commits?sha=preview-' + a.k.replace(/[^a-z]/g, '') + '&per_page=1&t=' + t)[0].commit.committer.date; } catch (e) { return null; }
+    case 'dispatch': {
+      var EV = { 'post.yml': 'dang_tin', 'xemthu.yml': 'xem_thu', 'stats.yml': 'so_lieu' };   // dùng repository_dispatch như bot, không cần quyền Actions
+      if (!EV[a.wf]) throw new Error('Lệnh không hợp lệ');
+      _gh('POST', '/dispatches', { event_type: EV[a.wf], client_payload: a.inputs || {} });
+      _log('Bảng điều khiển: ' + EV[a.wf] + ' ' + JSON.stringify(a.inputs || {})); return 1;
+    }
     case 'saveCfg': {
       var cur = _gh('GET', '/contents/config.json?ref=main&t=' + t);
       _gh('PUT', '/contents/config.json', { message: 'bảng điều khiển: cập nhật cấu hình', branch: 'main', sha: cur.sha, content: Utilities.base64Encode(Utilities.newBlob(JSON.stringify(a.cfg, null, 1) + '\n').getBytes()) });

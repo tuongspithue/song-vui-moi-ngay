@@ -1,5 +1,7 @@
 name: so-lieu
 on:
+  repository_dispatch:
+    types: [so_lieu]
   workflow_dispatch:
 jobs:
   stats:
