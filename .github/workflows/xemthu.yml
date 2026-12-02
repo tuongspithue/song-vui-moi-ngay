@@ -23,7 +23,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-color-emoji
       - run: pip install -r reel/requirements.txt
       - name: Dựng video xem thử (không đăng)
-        env: { WORK_DIR: /tmp/svmn, KIND: '${{ github.event.inputs.kind || github.event.client_payload.kind }}', COUNTER: '${{ github.event.inputs.counter || github.event.client_payload.counter || 0 }}', RID: R122 }
+        env: { WORK_DIR: /tmp/svmn, KIND: '${{ github.event.inputs.kind || github.event.client_payload.kind }}', COUNTER: '${{ github.event.inputs.counter || github.event.client_payload.counter || 0 }}', RID: "${{ (github.event.inputs.kind || github.event.client_payload.kind) == 'meo' && 'R122' || '' }}" }
         run: python reel/show.py
       - name: Lưu vào nhánh preview-<loạt>
         env: { KIND: '${{ github.event.inputs.kind || github.event.client_payload.kind }}' }
