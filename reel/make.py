@@ -106,31 +106,96 @@ _ec = {}
 
 
 def _variant(im, kind, seed):
-    """Biến thể 'thiếu' (rm) hoặc 'thừa' (add) một chi tiết nhỏ của emoji, xác định theo seed."""
+    """Biến thể rất nhỏ của emoji, giữ nguyên phong cách gốc, xác định theo seed.
+    rm: mất 1 chi tiết · clone: mọc thêm 1 chi tiết cùng kiểu · hue: 1 chi tiết đổi màu · mv: chi tiết lệch chỗ
+    big/small: chi tiết to/nhỏ hơn · bite: khuyết một miếng ở viền · flip: lật ngược 1 chi tiết · tint: 1 mảng đậm/nhạt hơn · add: chấm"""
     a = np.asarray(im).astype(float); H, W = a.shape[:2]; al = a[..., 3]
-    ys, xs = np.mgrid[0:H, 0:W]
-    inner = np.asarray(Image.fromarray((al > 200).astype('uint8') * 255).filter(ImageFilter.MinFilter(25))) > 0  # vùng nằm sâu trong hình
-    R = 8 if kind == 'rm' else 7
-    cands = []
-    for y in range(R + 2, H - R - 2, 5):
-        for x in range(R + 2, W - R - 2, 5):
-            if not inner[y, x]: continue
-            win = a[y - R:y + R + 1, x - R:x + R + 1, :3].reshape(-1, 3)
-            cands.append((float(win.std(axis=0).mean()), x, y))
-    if not cands: return im
-    cands.sort(reverse=(kind == 'rm'))  # rm: chọn chỗ có chi tiết (mắt, đốm); add: chọn chỗ phẳng
-    x, y = cands[seed % min(8, len(cands))][1:]
-    d = Image.fromarray(a.astype('uint8'), 'RGBA'); dr = ImageDraw.Draw(d)
-    if kind == 'rm':
-        ring = np.array([a[min(H - 1, max(0, y + int(R * 1.9 * math.sin(t))) ), min(W - 1, max(0, x + int(R * 1.9 * math.cos(t))))] for t in np.linspace(0, 6.28, 16)])
-        col = tuple(int(v) for v in np.median(ring[:, :3], axis=0)) + (255,)
-        dr.ellipse((x - R, y - R, x + R, y + R), fill=col)
-    else:
-        m = a[y - R:y + R + 1, x - R:x + R + 1, :3].reshape(-1, 3).mean(axis=0)
-        col = (40, 40, 40, 255) if m.mean() > 120 else (255, 255, 255, 255)
-        if seed % 2: dr.ellipse((x - R + 1, y - R + 1, x + R - 1, y + R - 1), fill=col)
-        else: dr.rectangle((x - R + 1, y - 2, x + R - 1, y + 2), fill=col); dr.rectangle((x - 2, y - R + 1, x + 2, y + R - 1), fill=col)
-    return d
+    inner = np.asarray(Image.fromarray((al > 200).astype('uint8') * 255).filter(ImageFilter.MinFilter(25))) > 0
+    R = {'rm': 8, 'add': 7, 'clone': 9, 'hue': 12, 'mv': 9, 'big': 8, 'small': 10, 'bite': 8, 'flip': 11, 'tint': 12}[kind]
+    rgb = a[..., :3]
+
+    def win(x, y, r): return rgb[y - r:y + r + 1, x - r:x + r + 1].reshape(-1, 3)
+
+    def spots(inn=True, step=5, r=None):
+        r = r or R; out = []
+        for y in range(r + 2, H - r - 2, step):
+            for x in range(r + 2, W - r - 2, step):
+                if inn and not inner[y, x]: continue
+                out.append((float(win(x, y, r).std(axis=0).mean()), x, y))
+        return out
+
+    def disc(x, y, r, f=2.0):
+        yy, xx = np.mgrid[0:H, 0:W]; d = np.hypot(xx - x, yy - y)
+        return np.clip((r - d) / f + 0.5, 0, 1)[..., None]
+
+    def ringcol(x, y, r):
+        ts = np.linspace(0, 6.28, 16)
+        ring = np.array([rgb[min(H - 1, max(0, y + int(r * 1.9 * math.sin(t)))), min(W - 1, max(0, x + int(r * 1.9 * math.cos(t))))] for t in ts])
+        return np.median(ring, axis=0)
+
+    def done(o): return Image.fromarray(np.clip(o, 0, 255).astype('uint8'), 'RGBA')
+
+    def pick(c, rev, k=8): c.sort(reverse=rev); return c[seed % min(k, len(c))][1:]
+
+    if kind in ('rm', 'add'):
+        c = spots()
+        if not c: return im
+        x, y = pick(c, kind == 'rm'); d = Image.fromarray(a.astype('uint8'), 'RGBA'); dr = ImageDraw.Draw(d)
+        if kind == 'rm':
+            col = tuple(int(v) for v in ringcol(x, y, R)) + (255,); dr.ellipse((x - R, y - R, x + R, y + R), fill=col)
+        else:
+            m = win(x, y, R).mean(axis=0); col = (40, 40, 40, 255) if m.mean() > 120 else (255, 255, 255, 255)
+            dr.ellipse((x - R + 1, y - R + 1, x + R - 1, y + R - 1), fill=col)
+        return d
+    if kind == 'bite':
+        e = (al > 200) & ~(np.asarray(Image.fromarray((al > 200).astype('uint8') * 255).filter(ImageFilter.MinFilter(9))) > 0)
+        pts = [(x, y) for y in range(R, H - R, 4) for x in range(R, W - R, 4) if e[y, x]]
+        if not pts: return im
+        x, y = pts[(seed * 7919) % len(pts)]
+        o = a.copy(); o[..., 3] = o[..., 3] * (1 - disc(x, y, R, 1.5)[..., 0]); return done(o)
+    if kind in ('hue', 'tint'):
+        c = [(sat, x, y) for sat, x, y in [(float(win(x, y, 3).max(axis=1).mean() - win(x, y, 3).min(axis=1).mean()), x, y) for _, x, y in spots(True, 4, 4)] if sat > 60 or kind == 'tint']
+        if not c: return im
+        x, y = pick(c, True, 14); seedc = rgb[y, x]
+        near = (np.linalg.norm(rgb - seedc, axis=2) < 70)[..., None] * disc(x, y, R)
+        if kind == 'hue':
+            hsv = np.asarray(Image.fromarray(a.astype('uint8'), 'RGBA').convert('RGB').convert('HSV')).astype(float)
+            hsv[..., 0] = (hsv[..., 0] + (75 if seed % 2 else 150)) % 256
+            alt = np.asarray(Image.fromarray(hsv.astype('uint8'), 'HSV').convert('RGB')).astype(float)
+        else:
+            f = 0.62 if seed % 2 else 1.4; alt = np.clip(rgb * f + (0 if f < 1 else 20), 0, 255)
+        o = a.copy(); o[..., :3] = rgb * (1 - near) + alt * near; return done(o)
+    c = spots(True, 4)
+    if kind == 'flip':
+        c = [(float(np.abs(win(x, y, R) - win(x, y, R).reshape(2 * R + 1, 2 * R + 1, 3)[:, ::-1].reshape(-1, 3)).mean()), x, y) for _, x, y in c]
+    if not c: return im
+    x, y = pick(c, True, 10)
+    patch = a[y - R:y + R + 1, x - R:x + R + 1].copy()
+    o = a.copy(); bgc = ringcol(x, y, R)
+
+    def put(p, cx, cy, r):
+        h, w = p.shape[:2]; x0, y0 = cx - w // 2, cy - h // 2
+        if x0 < 0 or y0 < 0 or x0 + w > W or y0 + h > H: return
+        yy, xx = np.mgrid[0:h, 0:w]; m = np.clip((r - np.hypot(xx - w / 2 + .5, yy - h / 2 + .5)) / 2 + 0.5, 0, 1)[..., None]
+        reg = o[y0:y0 + h, x0:x0 + w]; reg[..., :3] = reg[..., :3] * (1 - m) + p[..., :3] * m
+
+    if kind == 'flip':
+        put(patch[:, ::-1], x, y, R)
+    elif kind == 'clone':
+        fl = [(s_, fx, fy) for s_, fx, fy in spots(True, 5) if math.hypot(fx - x, fy - y) > 28]
+        if not fl: return im
+        fl.sort(); fx, fy = fl[seed % min(6, len(fl))][1:]; put(patch, fx, fy, R)
+    elif kind == 'mv':
+        m = disc(x, y, R + 2); o[..., :3] = o[..., :3] * (1 - m) + bgc * m
+        dx, dy = [(7, 0), (-7, 0), (0, 7), (0, -7)][seed % 4]; put(patch, x + dx, y + dy, R)
+    elif kind == 'big':
+        n = int((2 * R + 1) * 1.55)
+        put(np.asarray(Image.fromarray(patch.astype('uint8'), 'RGBA').resize((n, n), Image.LANCZOS)).astype(float), x, y, R * 1.55)
+    elif kind == 'small':
+        m = disc(x, y, R + 2); o[..., :3] = o[..., :3] * (1 - m) + bgc * m
+        n = int((2 * R + 1) * .55)
+        put(np.asarray(Image.fromarray(patch.astype('uint8'), 'RGBA').resize((n, n), Image.LANCZOS)).astype(float), x, y, R * .55)
+    return done(o)
 
 
 def emoji_img(ch, size):
