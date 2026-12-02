@@ -84,7 +84,6 @@ pre.cap{white-space:pre-wrap;font:13px/1.55 'Be Vietnam Pro',sans-serif;backgrou
 .dt input[type=checkbox]{width:18px;height:18px;accent-color:var(--pri)}
 @media(max-width:560px){.bar{grid-template-columns:110px 1fr 32px}.kpi .v{font-size:22px}}
 </style>
-<script>window.onerror=function(m,u,l,c){var d=document.createElement('div');d.style.cssText='position:fixed;z-index:999;left:8px;right:8px;top:8px;background:#b91c1c;color:#fff;padding:10px;border-radius:10px;font:13px monospace';d.textContent='Lỗi JS: '+m+' (dòng '+l+':'+c+')';document.body.appendChild(d)};</script>
 </head>
 <body>
 <div class="hero"><div class="wrap">
@@ -193,7 +192,6 @@ pre.cap{white-space:pre-wrap;font:13px/1.55 'Be Vietnam Pro',sans-serif;backgrou
 <div class="toast" id="toast"></div>
 
 <script>
-try{document.getElementById('stateTxt').textContent='M1'}catch(_e){}
 const REPO='tuongspithue/song-vui-moi-ngay', API='https://api.github.com/repos/'+REPO;
 const KINDS={
  odd:{n:'Tìm emoji khác biệt',e:'🔍',c:'#6c5ce7'},
@@ -223,7 +221,6 @@ const hTime=h=>{const m=h.t.match(/(\d+)-(\d+)-(\d+) (\d+):(\d+)/);return Date.U
 const fmtVN=ms=>{const d=vn(ms);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' · '+pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)};
 const chip=k=>{const K=KINDS[k]||{n:k,e:'•',c:'#64748b'};return `<span class="chip" style="--c:${K.c}">${K.e} ${K.n}</span>`};
 
-try{document.getElementById('stateTxt').textContent='M2'}catch(_e){}
 /* ---------- Tải dữ liệu ---------- */
 async function load(){
   $('#stateTxt').textContent='Đang tải…';
@@ -380,7 +377,6 @@ async function loadBank(){
 }
 
 
-try{document.getElementById('stateTxt').textContent='M3'}catch(_e){}
 /* ---------- Dữ liệu Google Sheet ---------- */
 let D={tab:'',head:[],bool:[],rows:[],n:50,tabs:null};
 async function loadData(force){
@@ -420,7 +416,6 @@ async function loadSys(){
 $('#bTrig').onclick=async()=>{try{const n=await srv('setupTriggers');toast('Đã cài '+n+' mốc giờ');loadSys()}catch(e){toast(e.message,true)}};
 $('#bLog').onclick=async()=>{try{const l=await srv('log');const b=$('#logBox');b.textContent=l.slice().reverse().join('\n')||'(trống)';b.classList.toggle('hide')}catch(e){toast(e.message,true)}};
 
-try{document.getElementById('stateTxt').textContent='M4'}catch(_e){}
 /* ---------- Điều hướng & sự kiện ---------- */
 function go(t){$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['home','ctl','cal','log','data','bank','set'].forEach(x=>$('#p-'+x).classList.toggle('hide',x!==t));if(t==='bank')loadBank();if(t==='data')loadData();if(t==='set')loadSys();if(t==='cal')renderSched();try{history.replaceState(null,'','#'+t)}catch(e){}window.scrollTo({top:0,behavior:'smooth'})}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');b&&go(b.dataset.t)});
@@ -437,7 +432,6 @@ $('#logKind').onchange=()=>{logN=30;load2()};$('#logQ').oninput=()=>{logN=30;loa
 function load2(){const row=h=>`<div class="item">${chip(h.kind)}<div style="font-size:13px;font-weight:600">#${h.n} · ${esc(h.id)}</div><div class="tm">${fmtVN(hTime(h))}${h.post?`<br><a target="_blank" rel="noopener" href="https://www.facebook.com/${h.post}">Mở bài ↗</a>`:''}</div></div>`;renderLog(row)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 const h0=location.hash.slice(1);if(['ctl','cal','log','data','bank','set'].includes(h0))go(h0);
-try{document.getElementById('stateTxt').textContent='M5'}catch(_e){}
 load();setInterval(()=>{if(!document.hidden)load()},120000);
 </script>
 </body>

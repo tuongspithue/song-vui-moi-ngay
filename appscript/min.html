@@ -1,6 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><title>min</title></head><body style="font:18px sans-serif;padding:20px">
-<div id="a">JS CHƯA CHẠY</div><div id="b"></div>
-<script>
-document.getElementById('a').textContent='JS ĐÃ CHẠY';
-try{google.script.run.withSuccessHandler(function(r){document.getElementById('b').textContent='api OK '+JSON.stringify(r).slice(0,80)}).withFailureHandler(function(e){document.getElementById('b').textContent='api LỖI '+e}).api('info',{})}catch(e){document.getElementById('b').textContent='ex '+e}
-</script></body></html>

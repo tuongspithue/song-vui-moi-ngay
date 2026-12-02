@@ -228,10 +228,15 @@ function SHOW_LOG() { Logger.log(_props().getProperty('LOG')); }
 var DASH_URL = 'https://raw.githubusercontent.com/' + CFG.GH_REPO + '/main/appscript/dashboard.html';
 var DASH_WF = ['post.yml', 'xemthu.yml', 'stats.yml', 'page_info.yml'];
 
-function doGet() {
-  var r = UrlFetchApp.fetch(DASH_URL + '?t=' + Date.now(), { muteHttpExceptions: true });
-  var html = r.getResponseCode() === 200 ? r.getContentText() : '<p style="font:16px sans-serif;padding:24px">Không tải được giao diện (HTTP ' + r.getResponseCode() + ').</p>';
-  return HtmlService.createHtmlOutput(html).setTitle('Sống vui mỗi ngày · Bảng điều khiển')
+function doGet(e) {
+  var pp = (e && e.parameter && e.parameter.p) || '';
+  var u = /^[a-z0-9]+$/.test(pp) ? DASH_URL.replace('dashboard', pp) : DASH_URL;
+  var r = UrlFetchApp.fetch(u + '?t=' + Date.now(), { muteHttpExceptions: true });
+  var html = r.getResponseCode() === 200 ? r.getContentText() : '<p>Không tải được giao diện (HTTP ' + r.getResponseCode() + ').</p>';
+  // Gói HTML dạng base64 rồi tự giải mã trong trình duyệt, tránh Apps Script làm hỏng ký tự \ trong mã JS.
+  var b64 = Utilities.base64Encode(html, Utilities.Charset.UTF_8);
+  var loader = '<!doctype html><html><head><meta charset="utf-8"></head><body><script>var B="' + b64 + '";document.open();document.write(new TextDecoder("utf-8").decode(Uint8Array.from(atob(B),function(c){return c.charCodeAt(0)})));document.close();</script></body></html>';
+  return HtmlService.createHtmlOutput(loader).setTitle('Sống vui mỗi ngày · Bảng điều khiển')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 function SAVE_SHEET_ID() { _props().setProperty('SHEET_ID', _ss().getId()); _log('Đã lưu SHEET_ID'); }
