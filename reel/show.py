@@ -570,17 +570,21 @@ def make_tuan(th, out, D):
     tr = Track()
     intro = say('Câu hỏi của tuần! Công bố lời giải các câu bạn đã bình luận trong tuần.', CAT_VOICES, 'in', '+6%', '+22Hz')
     tr.put(sfx_pop(), 0.0); e = tr.put(intro, 0.25, 'cat'); t = e + 0.5; segs = []
+    TN = {'odd': 8.0, 'vtv': 6.0}  # giây suy nghĩ, ngắn hơn bản gốc một chút
     for i, it in enumerate(items):
         sg = dict(it=it, t0=t); tr.put(sfx_whoosh(), t)
         if it['k'] == 'odd':
-            sg['rv'] = t + 1.2
-            v = say(f"Tìm emoji khác biệt, màn bốn. Đáp án: hàng {it['row']}, cột {it['col']}.", CAT_VOICES, f'o{i}', '+6%', '+22Hz')
-            tr.put(sfx_ting(), sg['rv']); e = tr.put(v, sg['rv'] + 0.1, 'cat')
+            ask = say('Tìm emoji khác biệt, màn bốn. Bạn tìm ra chưa?', CAT_VOICES, f'qo{i}', '+6%', '+22Hz')
+            v = say(f"Đáp án: hàng {it['row']}, cột {it['col']}.", CAT_VOICES, f'o{i}', '+6%', '+22Hz')
         else:
-            q = it['q']; sg['rv'] = t + 1.2
-            v = say(f"Vua Tiếng Việt, câu hai. Chủ đề {q['topic']}. Từ cần tìm là: {q['a']}.", CAT_VOICES, f'v{i}', '+6%', '+22Hz')
-            tr.put(sfx_ting(), sg['rv']); tr.put(sfx_win(), sg['rv'] + 0.05); e = tr.put(v, sg['rv'] + 0.1, 'cat')
-            if q.get('en'): e = tr.put(say(q['en'] + '!', BOT_VOICES, f'e{i}', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
+            q = it['q']
+            ask = say(f"Vua Tiếng Việt, câu hai. Chủ đề {q['topic']}. Xếp lại các chữ cái thành một từ có nghĩa.", CAT_VOICES, f'qv{i}', '+6%', '+22Hz')
+            v = say(f"Từ cần tìm là: {q['a']}.", CAT_VOICES, f'v{i}', '+6%', '+22Hz')
+        e = tr.put(ask, t + 0.2, 'cat'); sg['cd'] = e + 0.15; sg['NT'] = TN[it['k']]; tr.put(M.synth_ticks(sg['NT']), sg['cd'])
+        sg['rv'] = sg['cd'] + sg['NT']; tr.put(sfx_ting(), sg['rv'])
+        if it['k'] == 'vtv': tr.put(sfx_win(), sg['rv'] + 0.05)
+        e = tr.put(v, sg['rv'] + 0.1, 'cat')
+        if it['k'] == 'vtv' and it['q'].get('en'): e = tr.put(say(it['q']['en'] + '!', BOT_VOICES, f'e{i}', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
         sg['t1'] = e + 1.0; t = sg['t1']; segs.append(sg)
     t_end = t
     outv = say('Tuần sau còn nhiều thử thách hơn nữa. Hẹn gặp lại nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
@@ -619,6 +623,10 @@ def make_tuan(th, out, D):
                 im.alpha_composite(panel, (GX - 30, GY - 30))
                 if t < sg['rv']:
                     im.alpha_composite(sg['full'], (GX, GY)); im.alpha_composite(lay, (GX - 30, GY - 30))
+                    if t >= sg['cd']:
+                        left = max(0, 1 - (t - sg['cd']) / sg['NT']); d = ImageDraw.Draw(im); d.rounded_rectangle((GX, 1298, GX + GS, 1322), 12, fill=(255, 255, 255, 150))
+                        if left > 0: d.rounded_rectangle((GX, 1298, GX + max(24, GS * left), 1322), 12, fill='#FF3B30' if left < 0.3 else th[6])
+                        over = '🤔'; cat = '😼'
                 else:
                     v = t - sg['rv']; im.alpha_composite(sg['dim'], (GX, GY)); im.alpha_composite(lay, (GX - 30, GY - 30))
                     cx, cy = GX + (it['col'] - 1) * cs + cs / 2, GY + (it['row'] - 1) * cs + cs / 2
@@ -627,6 +635,9 @@ def make_tuan(th, out, D):
                     paste_c(im, sg['res'], W / 2, 1385, ease_back((v - 0.3) / 0.3)); cat = '😸'; over = '👏'
             elif t < sg['rv']:
                 paste_c(im, sg['q'], W / 2, CY, 0.93 + 0.07 * ease_back(u / 0.32)); over = '🤔'
+                if t >= sg['cd']:
+                    v_ = t - sg['cd']; fr = v_ - int(v_)
+                    paste_c(im, ring(1 - v_ / sg['NT'], max(1, int(math.ceil(sg['NT'] - v_))), st.th[6], '#FFFFFF'), W / 2, 1230, 1 + 0.16 * max(0, 1 - fr / 0.22)); cat = '😼'
             else:
                 paste_c(im, sg['a'], W / 2, CY, 0.5 + 0.5 * ease_back((t - sg['rv']) / 0.32)); confetti(im, t - sg['rv'], C + 3); cat = '😸'; over = '👏'
         else:
