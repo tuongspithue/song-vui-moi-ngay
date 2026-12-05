@@ -1287,6 +1287,7 @@ def build(kind, c, D):
     try: THINK = float(min(12, max(4, float(D.get('think') or THINK))))
     except Exception: pass
     os.makedirs(WORK, exist_ok=True); M.ensure_fonts()
+    music.STYLE = KC * 13 + sum(map(ord, kind)) * 7  # mỗi video một cách phối nhạc nền khác nhau
     th = list(M.THEMES[(C * 5) % len(M.THEMES)])
     if th[0] in ('Pacifico.ttf', 'DancingScript.ttf', 'Lobster.ttf', 'Pattaya.ttf'): th[0], th[1] = 'Baloo2.ttf', 700  # chữ đố cần dễ đọc
     out = f'{WORK}/final.mp4'

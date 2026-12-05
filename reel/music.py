@@ -50,29 +50,61 @@ def _pad(notes, dur, g=0.05):
     return x * a * g
 
 
+STYLE = 0  # số "phong cách" của video (show.build đặt theo loạt + số thứ tự) -> mỗi video một cách phối khác nhau
+
+PROGS_MAJ = [[(0, 'M'), (9, 'm'), (5, 'M'), (7, 'M')], [(0, 'M'), (5, 'M'), (9, 'm'), (7, 'M')], [(0, 'M'), (4, 'm'), (5, 'M'), (7, 'M')],
+             [(5, 'M'), (0, 'M'), (7, 'M'), (0, 'M')], [(9, 'm'), (5, 'M'), (0, 'M'), (7, 'M')], [(0, 'M'), (5, 'M'), (0, 'M'), (7, 'M')], [(0, 'M'), (7, 'M'), (9, 'm'), (5, 'M')]]
+PROGS_MIN = [[(9, 'm'), (5, 'M'), (0, 'M'), (4, 'M')], [(9, 'm'), (7, 'M'), (5, 'M'), (4, 'M')], [(9, 'm'), (2, 'm'), (4, 'M'), (9, 'm')], [(9, 'm'), (0, 'M'), (7, 'M'), (5, 'M')]]
+ARPS = [[0, 1, 2, 3], [0, 2, 1, 3], [3, 2, 1, 0], [0, 2, 3, 2], [0, 1, 2, 1], [0, 3, 2, 1]]
+
+
+def _bell(f, dur=0.5, g=0.26):
+    tt = _t(dur); x = np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2.76 * tt) + 0.25 * np.sin(2 * np.pi * f * 5.4 * tt)
+    return x * np.minimum(1, tt / 0.003) * np.exp(-tt * 6) * g
+
+
+def _marimba(f, dur=0.3, g=0.34):
+    tt = _t(dur); x = np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 4 * tt) * np.exp(-tt * 40)
+    return x * np.minimum(1, tt / 0.002) * np.exp(-tt * 14) * g
+
+
+def _soft(f, dur=0.3, g=0.20):
+    tt = _t(dur); x = np.sin(2 * np.pi * f * tt) + np.sin(6 * np.pi * f * tt) / 3 + np.sin(10 * np.pi * f * tt) / 5
+    return x * np.minimum(1, tt / 0.01) * np.exp(-tt * 7) * g
+
+
 def section(sec, bpm, minor=False, key=0, dens=1, clap=False, seed=0):
-    """Một đoạn nhạc dài `sec` giây: bass + hợp âm nền + arpeggio + trống. dens: 1 = móc đơn, 2 = móc kép (dồn dập)."""
-    rng = np.random.default_rng(seed); n = int(sec * SR); out = np.zeros(n + SR)
-    beat = 60.0 / bpm
-    prog = [(9, 'm'), (5, 'M'), (0, 'M'), (4, 'M')] if minor else [(0, 'M'), (9, 'm'), (5, 'M'), (7, 'M')]
+    """Một đoạn nhạc dài `sec` giây: bass + hợp âm nền + arpeggio (+ giai điệu) + trống.
+    dens: 1 = móc đơn, 2 = móc kép (dồn dập). Chuỗi hợp âm, kiểu rải, âm sắc, tông, nhịp, trống và giai điệu đổi theo STYLE nên ít lặp giữa các video."""
+    import random as _r
+    rs = _r.Random(STYLE * 7919 + seed * 104729 + 13); rng = np.random.default_rng(STYLE * 31 + seed)
+    n = int(sec * SR); out = np.zeros(n + SR)
+    bpm = bpm * rs.uniform(0.93, 1.07); key = key + rs.choice([-5, -3, -1, 0, 2, 3, 5, 6]); beat = 60.0 / bpm
+    prog = rs.choice(PROGS_MIN if minor else PROGS_MAJ); arp = rs.choice(ARPS); voice = rs.choice([_pluck, _bell, _marimba, _soft])
+    bass_mode = rs.randrange(3); kick_all = rs.random() < 0.6; swing = rs.choice([0.0, 0.0, 0.10]); lead = rs.random() < 0.55
+    pent = [0, 2, 4, 7, 9] if not minor else [0, 3, 5, 7, 10]; motif = [rs.choice(pent) for _ in range(4)]
     b = 0
     while b * beat < sec:
         bar = b // 4; off, q = prog[bar % 4]; root = 60 + key + off; third = root + (3 if q == 'm' else 4); fifth = root + 7
         tones = [root, third, fifth, root + 12]; t = b * beat
         if b % 4 == 0: _add(out, _pad([root - 12, third - 12, fifth - 12], min(4 * beat, sec - t + 0.3)), t)
-        _add(out, _bass(_hz(root - 24 if b % 2 == 0 else fifth - 24)), t)
+        bn = (root - 24 if b % 2 == 0 else fifth - 24) if bass_mode == 0 else (root - 24 if b % 2 == 0 else root - 12) if bass_mode == 1 else root - 24
+        _add(out, _bass(_hz(bn)), t)
+        if bass_mode == 2 and b % 4 == 3: _add(out, _bass(_hz(fifth - 24), 0.25), t + beat / 2)
         steps = 4 if dens == 2 else 2
         for h in range(steps):
-            note = tones[(b * steps + h) % 4] + (12 if (b % 8 >= 4 and dens == 2) else 0)
-            _add(out, _pluck(_hz(note)), t + h * beat / steps)
-        _add(out, _kick(), t)
-        _add(out, _hat(rng), t + beat / 2)
+            note = tones[arp[(b * steps + h) % 4]] + (12 if (b % 8 >= 4 and dens == 2) else 0)
+            _add(out, voice(_hz(note)), t + h * beat / steps + (swing * beat / steps if h % 2 else 0))
+        if lead and bar % 2 == 1 and b % 4 in (0, 1, 2, 3):
+            nn = root + 12 + motif[b % 4]; _add(out, _bell(_hz(nn + 12), 0.45, 0.16), t + beat / 2)
+        if kick_all or b % 2 == 0: _add(out, _kick(), t)
+        _add(out, _hat(rng), t + beat / 2 + swing * beat / 2)
         if dens == 2: _add(out, _hat(rng, 0.07), t + beat / 4); _add(out, _hat(rng, 0.07), t + 3 * beat / 4)
         if clap and b % 2 == 1: _add(out, _clap(rng), t)
         b += 1
-    out = out[:n]; m = np.max(np.abs(out)) or 1.0
+    out = out[:n]; mx = np.max(np.abs(out)) or 1.0
     fade = int(0.03 * SR); out[:fade] *= np.linspace(0, 1, fade); out[-fade:] *= np.linspace(1, 0, fade)
-    return out / m * 0.9
+    return out / mx * 0.9
 
 
 def odd_bgm(levels, t_end, total, speak, gain=0.20):
