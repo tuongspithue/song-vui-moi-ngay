@@ -535,8 +535,10 @@ def main():
             for h in reversed(st.get('history', [])):
                 try: ok = now - time.mktime(time.strptime(h['t'], '%Y-%m-%d %H:%M')) < 8 * 86400 + 7 * 3600
                 except Exception: ok = False
-                if ok and h.get('kind') in ('odd', 'vuatv') and h.get('id'): rec.append({'kind': h['kind'], 'id': h['id']})
+                if ok and h.get('kind') in ('odd', 'vuatv', 'quyluat', 'dungsai') and h.get('id'): rec.append({'kind': h['kind'], 'id': h['id']})
             D['recap'] = rec
+        if 'cta' not in D:  # mỗi tuần một lần ở mỗi loạt: kêu gọi theo dõi
+            D['cta'] = not any(h.get('kind') == kind and '+cta' in str(h.get('id', '')) and now - time.mktime(time.strptime(h['t'], '%Y-%m-%d %H:%M')) < 7 * 86400 for h in st.get('history', []) if h.get('t'))
         D['kcount'] = int((st.get('kcount') or {}).get(kind, 0))  # số tin đã đăng của loạt này
         out, caption, cid = show.build(kind, c, D)
         open(f'{WORK}/caption.txt', 'w', encoding='utf8').write(caption)

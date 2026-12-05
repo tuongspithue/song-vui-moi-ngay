@@ -1,7 +1,7 @@
 """Bản mới 'gameshow tí hon': Mèo Vui (tiếng Việt) + Robot Tây (tiếng Anh).
 Ba loạt: KIND=meo (Mèo đố, Robot đoán sai) | odd (Tìm emoji khác biệt) | emoji (Đuổi hình bắt chữ).
 Hiện chỉ DỰNG video xem thử (không đăng). Dùng lại phông, emoji, âm thanh của make.py."""
-import os, sys, json, math, random, subprocess, asyncio, time
+import subprocess, os, sys, json, math, random, subprocess, asyncio, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -379,7 +379,7 @@ def make_meo(th, out, D):
     vo = bool(r.get('vi_only')) or not r.get('en_q')  # câu chơi chữ: chỉ hỏi bằng tiếng Việt
     ans_vi, ans_en = r['vi_a'].rstrip('.'), r['en_a'].rstrip('.')
     tr = Track()
-    ask = say(r['vi_q'], CAT_VOICES, 'ask', '+6%', '+22Hz')
+    ask = say(hook('meo') + ' ' + r['vi_q'], CAT_VOICES, 'ask', '+6%', '+22Hz')
     gs = say(g_en, BOT_VOICES, 'guess', '+0%', '-6Hz', robot=True)
     a1 = say('Sai rồi! Đáp án là: ' + ans_vi + '.', CAT_VOICES, 'a1', '+6%', '+22Hz')
     a2 = say('Oh! Vietnamese is so tricky!' if vo else 'Oh! ' + ans_en + '!', BOT_VOICES, 'a2', '+0%', '-6Hz', robot=True)
@@ -432,7 +432,7 @@ def make_meo(th, out, D):
         return im
 
     encode(draw, total, audio, out, shots=(0.15, t_ask + 1.0, t_cd + 2.4, t_g + 0.8, t_bz + 0.25, t_rv + 0.5, t_end + 1.2))
-    return (f"😺 Mèo Vui đố, 🤖 Robot Tây đoán sai mất rồi. Còn bạn thì sao?\n\n🧩 {r['vi_q']}\n" + ('' if vo else f"🧩 {r['en_q']}\n") +
+    return (f"😺 Mèo đố: {r['vi_q']}\n🤖 Robot Tây đoán sai mất rồi. Còn bạn thì sao?\n\n" + ('' if vo else f"🧩 {r['en_q']}\n") +
             f"\n⏱️ Bạn đoán mất mấy giây? / How fast were you?\n\n#SongVuiMoiNgay #MeoDo #CauDoVui #Riddle #HocTiengAnh"), r['id']
 
 
@@ -464,7 +464,7 @@ def make_odd(th, out, D):
     levels = _odd_levels(int(os.environ.get('RID') or KC))
     for lv, d in zip(levels, (THINK - 3.0, THINK - 1.5, THINK, THINK + 3.0)): lv['dur'] = d
     tr = Track(); t = 0.0
-    lines = ['Tìm emoji khác biệt! Màn một.', 'Màn hai!', 'Màn ba. Khó đấy!', 'Màn cuối, siêu khó! Hãy tự tìm nhé. Tìm ra thì bình luận hàng và cột!']
+    lines = [hook('odd') + ' Màn một.', 'Màn hai!', 'Màn ba. Khó đấy!', 'Màn cuối, siêu khó! Hãy tự tìm nhé. Tìm ra thì bình luận hàng và cột!']
     for li, lv in enumerate(levels):
         v = say(lines[li], CAT_VOICES, f'l{li}', '+8%', '+22Hz')
         lv['t0'] = t; tr.put(sfx_whoosh(), t); e = tr.put(v, t + 0.1, 'cat')
@@ -537,54 +537,67 @@ def make_odd(th, out, D):
 
     L = levels
     encode(draw, total, audio, out, shots=(0.2, L[0]['t0'] + 2, L[0]['t1'] + 0.6, L[1]['t0'] + 2, L[2]['t0'] + 2, L[3]['t0'] + 3, L[3]['t1'] - 0.5, t_end + 1.5))
-    return ("🔍 Tìm emoji khác biệt! 4 màn khó dần, màn cuối dành cho bạn tự tìm. Tìm ra thì bình luận hàng và cột nhé!\n"
+    bs = lambda x: x.split('|')[0]
+    return (f"🔍 Tìm emoji khác biệt: {' · '.join(bs(lv['a']) + bs(lv['b']) if bs(lv['a']) != bs(lv['b']) else bs(lv['a']) for lv in levels)} (4 màn khó dần)\n4 màn khó dần, màn cuối dành cho bạn tự tìm. Tìm ra thì bình luận hàng và cột nhé!\n"
             "Spot the odd emoji! 4 levels, the last one is all yours. Comment the row and column when you find it!\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + '+' + lv['b'] for lv in levels) + '@%d,%d' % (levels[3]['pos'][1] + 1, levels[3]['pos'][0] + 1)
 
 # ------------------------------------------------------------------ Câu hỏi của tuần: công bố lời giải màn 4 "Tìm emoji khác biệt" và câu 2 "Vua Tiếng Việt" trong tuần
 def _tuan_items(D):
-    """Các câu khán giả phải bình luận trong tuần: [{'k':'odd','a','b','row','col'} | {'k':'vtv','q':câu 2}]; xen kẽ, mới nhất trước."""
-    odd, vtv = [], []
+    """Các câu trong tuần: màn 4 emoji khác biệt, Vua Tiếng Việt câu 2, Quy luật nào đây, Đúng hay sai. Xen kẽ, mới nhất trước, tối đa 10 câu."""
+    odd, vtv, ql, ds = [], [], [], []
     for e in (D.get('recap') or []):
-        cid = str(e.get('id') or '')
-        if e.get('kind') == 'odd' and '@' in cid:
-            try:
+        cid = str(e.get('id') or '').replace('+cta', ''); k = e.get('kind')
+        try:
+            if k == 'odd' and '@' in cid:
                 segs, pos = cid[4:].split('@'); a, b = segs.split('-')[-1].split('+'); r, c = pos.split(',')
                 odd.append({'k': 'odd', 'a': a, 'b': b, 'row': int(r), 'col': int(c)})
-            except Exception: pass
-        elif e.get('kind') == 'vuatv' and cid.startswith('vtv-'):
-            sid = cid.split('-')[-1]; q = next((x for x in _vtv_data()['sx'] if x['id'] == sid), None)
-            if q: vtv.append({'k': 'vtv', 'q': q})
-    n = 3
-    odd, vtv = odd[:n], vtv[:n]; out = []
-    for i in range(n):
-        if i < len(odd): out.append(odd[i])
-        if i < len(vtv): out.append(vtv[i])
+            elif k == 'vuatv' and cid.startswith('vtv-'):
+                q = next((x for x in _vtv_data()['sx'] if x['id'] == cid.split('-')[-1]), None)
+                if q: vtv.append({'k': 'card', 'tag': 'VUA TIẾNG VIỆT', 'emo': '👑', 'ask': f"Vua Tiếng Việt! Chủ đề {q['topic']}.", 'qmain': ' '.join(q['letters']),
+                                  'qsub': f"Chủ đề: {q['topic']}  ·  {q['n_letters']} chữ cái  ·  {q['n_words']} tiếng", 'qtop': 'Xếp lại các chữ cái thành từ có nghĩa',
+                                  'amain': q['a'], 'asub': q.get('en', ''), 'say_a': q['a'] + '.', 'en': q.get('en'), 'think': 6.0, 'cap': f"👑 Vua Tiếng Việt: {q['a']}"})
+            elif k == 'quyluat' and cid.startswith('ql-'):
+                _, a0, an = cid.split('-'); hit = next((p for kk in range(5) for p in _ql_pool(kk) if str(p[0][0]) == a0 and str(p[1]) == an), None)
+                if hit:
+                    seq_, ans_, rule_, lv_ = hit; shown = ',  '.join(str(x) for x in seq_) + ',  ?'
+                    ql.append({'k': 'card', 'tag': 'QUY LUẬT NÀO ĐÂY', 'emo': '🔢', 'ask': 'Quy luật nào đây? Số tiếp theo là gì?', 'qmain': shown, 'qsub': f'Level {lv_}/5 · What comes next?', 'qtop': 'Số tiếp theo?',
+                               'amain': str(ans_), 'asub': f'Quy luật: {rule_}', 'say_a': f'{ans_}. {rule_}.', 'en': None, 'think': 8.0, 'cap': f'🔢 Quy luật nào đây: {shown} → {ans_}'})
+            elif k == 'dungsai' and cid.startswith('ds-'):
+                vi, en, ok, ev, ee = DUNGSAI[int(cid[3:]) % len(DUNGSAI)]; ans = 'ĐÚNG' if ok else 'SAI'
+                ds.append({'k': 'card', 'tag': 'ĐÚNG HAY SAI', 'emo': '🤔', 'ask': 'Đúng hay sai? ' + vi, 'qmain': vi, 'qsub': en, 'qtop': None,
+                           'amain': ans, 'asub': ev, 'say_a': f'{ans}. {ev}', 'en': f"{'TRUE' if ok else 'FALSE'}!", 'think': 5.0, 'cap': f'🤔 Đúng hay sai: {vi} → {ans}'})
+        except Exception as ex: print('Bỏ qua câu tuần', cid, ex)
+    odd, vtv, ql, ds = odd[:4], vtv[:3], ql[:2], ds[:2]
+    out = []
+    for i in range(4):
+        for L in (odd, vtv, ql, ds):
+            if i < len(L): out.append(L[i])
+    out = out[:10]
     if not out:  # tuần chưa có dữ liệu: lấy mẫu để video vẫn chạy được
-        r = random.Random(C * 13 + 7); q = _vtv_data()['sx']
-        out = [{'k': 'vtv', 'q': q[(KC + i) % len(q)]} for i in range(2)]
+        q = _vtv_data()['sx']
+        for i in range(2):
+            x = q[(KC + i) % len(q)]
+            out.append({'k': 'card', 'tag': 'VUA TIẾNG VIỆT', 'emo': '👑', 'ask': f"Vua Tiếng Việt! Chủ đề {x['topic']}.", 'qmain': ' '.join(x['letters']), 'qsub': f"Chủ đề: {x['topic']}  ·  {x['n_letters']} chữ cái  ·  {x['n_words']} tiếng",
+                        'qtop': 'Xếp lại các chữ cái thành từ có nghĩa', 'amain': x['a'], 'asub': x.get('en', ''), 'say_a': x['a'] + '.', 'en': x.get('en'), 'think': 6.0, 'cap': f"👑 Vua Tiếng Việt: {x['a']}"})
     return out
 
 
 def make_tuan(th, out, D):
     items = _tuan_items(D); n_ = len(items); G = 8; GX, GY, GS = 100, 395, 880; cs = GS / G; sz = int(cs * 0.78)
     tr = Track()
-    intro = say(f'Thử thách IQ, {n_} câu siêu khó!', CAT_VOICES, 'in', '+6%', '+22Hz')
+    intro = say(hook('tuan').replace('IQ siêu khó', f'IQ {n_} câu siêu khó'), CAT_VOICES, 'in', '+6%', '+22Hz')
     tr.put(sfx_pop(), 0.0); e = tr.put(intro, 0.25, 'cat'); t = e + 0.5; segs = []
-    TN = {'odd': 8.0, 'vtv': 6.0}  # giây suy nghĩ, ngắn hơn bản gốc một chút
     for i, it in enumerate(items):
         sg = dict(it=it, t0=t); tr.put(sfx_whoosh(), t)
         if it['k'] == 'odd':
-            ask = say('Emoji khác biệt, màn bốn!', CAT_VOICES, f'qo{i}', '+6%', '+22Hz')
-            v = say(f"Hàng {it['row']}, cột {it['col']}.", CAT_VOICES, f'o{i}', '+6%', '+22Hz')
+            ask = say('Emoji khác biệt, màn bốn!', CAT_VOICES, f'qo{i}', '+6%', '+22Hz'); v = say(f"Hàng {it['row']}, cột {it['col']}.", CAT_VOICES, f'o{i}', '+6%', '+22Hz'); NT = 8.0
         else:
-            q = it['q']
-            ask = say(f"Vua Tiếng Việt! Chủ đề {q['topic']}.", CAT_VOICES, f'qv{i}', '+6%', '+22Hz')
-            v = say(f"{q['a']}.", CAT_VOICES, f'v{i}', '+6%', '+22Hz')
-        e = tr.put(ask, t + 0.2, 'cat'); sg['cd'] = e + 0.15; sg['NT'] = TN[it['k']]; tr.put(M.synth_ticks(sg['NT']), sg['cd'])
-        sg['rv'] = sg['cd'] + sg['NT']; tr.put(sfx_ting(), sg['rv'])
-        if it['k'] == 'vtv': tr.put(sfx_win(), sg['rv'] + 0.05)
+            ask = say(it['ask'], CAT_VOICES, f'qc{i}', '+6%', '+22Hz'); v = say(it['say_a'], CAT_VOICES, f'ac{i}', '+6%', '+22Hz'); NT = it['think']
+        e = tr.put(ask, t + 0.2, 'cat'); sg['cd'] = e + 0.15; sg['NT'] = NT; tr.put(M.synth_ticks(NT), sg['cd'])
+        sg['rv'] = sg['cd'] + NT; tr.put(sfx_ting(), sg['rv'])
+        if it['k'] != 'odd': tr.put(sfx_win(), sg['rv'] + 0.05)
         e = tr.put(v, sg['rv'] + 0.1, 'cat')
-        if it['k'] == 'vtv' and it['q'].get('en'): e = tr.put(say(it['q']['en'] + '!', BOT_VOICES, f'e{i}', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
+        if it['k'] != 'odd' and it.get('en'): e = tr.put(say(it['en'], BOT_VOICES, f'e{i}', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
         sg['t1'] = e + 1.0; t = sg['t1']; segs.append(sg)
     t_end = t
     outv = say('Hẹn gặp lại nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
@@ -606,10 +619,9 @@ def make_tuan(th, out, D):
             sg['tag'] = pill(f'CÂU {i + 1}/{n_} · TÌM EMOJI KHÁC BIỆT', 30, th[6], '#FFFFFF', '🔍')
             sg['res'] = pill(f"Hàng {it['row']}  ·  Cột {it['col']}", 52, '#2BAE66', '#FFFFFF', '✅')
         else:
-            q = it['q']
-            sg['tag'] = pill(f'CÂU {i + 1}/{n_} · VUA TIẾNG VIỆT', 30, th[6], '#FFFFFF', '👑')
-            sg['q'] = card(' '.join(q['letters']), f"Chủ đề: {q['topic']}  ·  {q['n_letters']} chữ cái  ·  {q['n_words']} tiếng", th[0], th[1], th[4], th[5], th[6], top='Xếp lại các chữ cái thành từ có nghĩa', maxh=700, max_size=96, sub_ratio=0.45)
-            sg['a'] = card(q['a'], q.get('en', ''), th[0], th[1], '#FFFFFF', '#0B6B3A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', maxh=700, max_size=110)
+            sg['tag'] = pill(f"CÂU {i + 1}/{n_} · {it['tag']}", 30, th[6], '#FFFFFF', it['emo'])
+            sg['q'] = card(it['qmain'], it['qsub'], th[0], th[1], th[4], th[5], th[6], top=it['qtop'], maxh=700, max_size=96, sub_ratio=0.45)
+            sg['a'] = card(it['amain'], it['asub'], th[0], th[1], '#FFFFFF', '#0B6B3A' if it['amain'] != 'SAI' else '#C92A2A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', maxh=700, max_size=110)
     ic = card(f'Thử thách IQ {n_} câu siêu khó', f'IQ challenge · {n_} super hard questions', th[0], th[1], th[4], th[5], th[6], maxh=520)
     end_p = pill(f'Bạn giải được mấy/{n_} câu?', 44, th[6], '#FFFFFF', '🧠'); end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); CY = 760
 
@@ -649,11 +661,9 @@ def make_tuan(th, out, D):
 
     s0 = segs[0]; sl = segs[-1]
     encode(draw, total, audio, out, shots=(0.2, s0['rv'] + 0.8, segs[min(1, n_ - 1)]['rv'] + 0.8, sl['rv'] + 0.8, t_end + 1.0))
-    lines = []
-    for sg in segs:
-        it = sg['it']
-        lines.append(f"🔍 Tìm emoji khác biệt (màn 4): hàng {it['row']}, cột {it['col']}" if it['k'] == 'odd' else f"👑 Vua Tiếng Việt (câu 2): {it['q']['a']} ({it['q'].get('en', '')})")
-    return (f"🧠 Thử thách IQ {n_} câu siêu khó! Đáp án đây, bạn giải được mấy câu?\n\n" + '\n'.join(lines) + "\n\nBạn giải được mấy câu? / How many did you get?\n\n"
+    lines = [f"🔍 Tìm emoji khác biệt (màn 4): hàng {sg['it']['row']}, cột {sg['it']['col']}" if sg['it']['k'] == 'odd' else sg['it']['cap'] for sg in segs]
+    d = time.strftime('%d/%m', time.gmtime(time.time() + 7 * 3600))
+    return (f"🧠 Thử thách IQ {n_} câu siêu khó · tuần {d}! Bạn giải được mấy câu?\n\n" + '\n'.join(lines) + "\n\nBạn giải được mấy câu? / How many did you get?\n\n"
             "#SongVuiMoiNgay #ThuThachIQ #IQChallenge #TimDiemKhacBiet #VuaTiengViet #HocTiengAnh"), 'tuan-' + time.strftime('%Y%m%d', time.gmtime(time.time() + 7 * 3600))
 
 
@@ -951,7 +961,7 @@ def quyluat(seed):
 
 def _single(th, out, title, emoji, ask_text, qmain, qsub, amain, asub, a_vi, a_en, think, caption, cid, afg='#0B6B3A', header='ĐÁP ÁN · ANSWER', top=None, bot_slow=False):
     tr = Track()
-    ask = say(ask_text, CAT_VOICES, 'ask', '+4%', '+22Hz')
+    ask = say(hook(_HK) + ' ' + ask_text, CAT_VOICES, 'ask', '+4%', '+22Hz')
     a1 = say(a_vi, CAT_VOICES, 'a1', '+6%', '+22Hz')
     a2 = say(a_en, BOT_VOICES, 'a2', '-12%' if bot_slow else '+0%', '-6Hz', robot=not bot_slow)
     lg = get_laugh(C, 2.4)
@@ -988,6 +998,32 @@ def _single(th, out, title, emoji, ask_text, qmain, qsub, amain, asub, a_vi, a_e
     return caption, cid
 
 
+HOOKS = {
+    'odd': ['Mắt bạn tinh cỡ nào? Thử ngay!', 'Chỉ có một emoji lạc loài, bạn tìm ra không?', 'Nhìn kỹ nhé, thủ phạm đang trốn đâu đó!', 'Bốn màn, càng về cuối càng khó. Sẵn sàng chưa?',
+            'Đừng chớp mắt, kẻo lỡ mất!', 'Ai mắt tinh thì thử nào!', 'Một giây lơ là là tìm không ra đâu!', 'Thử thách mắt cú vọ bắt đầu!'],
+    'vuatv': ['Tiếng Việt của bạn giỏi cỡ nào?', 'Dám thử tiếng Việt cùng mình không?', 'Nghe quen mà dễ nhầm lắm đấy!', 'Câu này nhiều người viết sai đó!',
+              'Cô giáo Ngữ văn nhìn thấy là mỉm cười ngay!', 'Thử xem bạn có làm Vua Tiếng Việt được không!', 'Hai câu thôi, nhưng không dễ đâu!', 'Đừng vội, nghĩ kỹ rồi hãy trả lời!'],
+    'meo': ['Câu đố này làm Robot Tây vò đầu bứt tai!', 'Bạn nhanh hơn Robot Tây không?', 'Nghe thì dễ, nghĩ mới khó!', 'Đố bạn đấy, đừng nhìn đáp án nhé!',
+            'Robot Tây đoán sai mất rồi, còn bạn thì sao?', 'Thử vận may đầu óc nào!', 'Mèo Vui đố, bạn dám thử không?', 'Đoán đúng thì bạn cực kỳ nhanh trí!'],
+    'dungsai': ['Bạn có chắc mình biết điều này?', 'Nhiều người tin sai điều này đấy!', 'Đúng hay sai? Phải suy nghĩ nhanh nhé!', 'Kiến thức quen mà dễ nhầm!',
+                'Thử xem trực giác của bạn chuẩn không!', 'Đừng tin vội, hãy suy nghĩ!', 'Ai cũng tưởng biết, nhưng chưa chắc!', 'Một câu nhanh, đúng hay sai?'],
+    'quyluat': ['Bạn nhìn ra quy luật trong mấy giây?', 'Dãy số này giấu một bí mật!', 'Thử thách IQ trong tích tắc!', 'Giỏi toán mới nhìn ra nhanh được!',
+                'Số tiếp theo là gì? Nghĩ nhanh nào!', 'Não bạn có nhạy với con số không?', 'Nhìn kỹ, quy luật nằm ngay đó!', 'Thử sức với dãy số này nhé!'],
+    'tienganh': ['Bạn nói câu này bằng tiếng Anh được không?', 'Mười giây để nhớ một câu tiếng Anh hay!', 'Câu này dùng hằng ngày, bạn biết chưa?', 'Học một câu, dùng cả đời!',
+                 'Thử nói tiếng Anh cùng Robot Tây nhé!', 'Nghĩ nhanh, nói tiếng Anh nào!', 'Câu giao tiếp cực hữu ích đây!', 'Bạn có nhớ câu này không?'],
+    'emoji': ['Đoán nhanh nào, bạn giỏi đuổi hình bắt chữ không?', 'Nhìn emoji, đoán ra gì?', 'Câu này nhiều người đoán không ra!', 'Thử tài đoán chữ của bạn nhé!',
+              'Chỉ vài emoji thôi, nghĩ xem là gì?', 'Đố bạn đoán ra ngay!', 'Ai nhanh mắt nhanh trí thì thử nhé!', 'Emoji này giấu một câu đấy!'],
+    'tuan': ['Thử thách IQ siêu khó của tuần đây!', 'Bạn dám thử hết cả loạt thử thách này không?', 'Hôm nay tổng hợp những câu hóc búa nhất tuần!', 'Giải được bao nhiêu câu, hãy bình luận nhé!'],
+}
+
+
+_HK = 'dungsai'
+
+
+def hook(kind):
+    h = HOOKS.get(kind) or ['']; return h[random.Random(KC * 7 + len(kind)).randrange(len(h))]
+
+
 def _vn_days():
     return int((time.time() + 7 * 3600) // 86400) - int(time.mktime(time.strptime('2026-11-18', '%Y-%m-%d')) // 86400)
 
@@ -998,6 +1034,7 @@ def make_dungsai(th, out, D):
     ans = 'ĐÚNG' if ok else 'SAI'; ae = 'TRUE' if ok else 'FALSE'
     cap = (f"🤔 Đúng hay Sai? {vi}\n🤔 True or False? {en}\n\n⏱️ Bạn đoán mấy giây? Gõ ĐÚNG hoặc SAI trong bình luận!\n\n"
            "#SongVuiMoiNgay #DungHaySai #TrueOrFalse #KienThucVui #HocTiengAnh")
+    global _HK; _HK = 'dungsai'
     return _single(th, out, 'ĐÚNG HAY SAI?', '🤔', 'Đúng hay sai? ' + vi, vi, en, ans, f'{ae} · {ev}', f'Đáp án là: {ans}. {ev}', f'{ae}! {ee}', min(THINK, 6.0), cap, f'ds-{i}',
                    afg='#0B6B3A' if ok else '#C92A2A', header='ĐÁP ÁN · ANSWER')
 
@@ -1006,8 +1043,9 @@ def make_quyluat(th, out, D):
     seq, ans, rule, lv = quyluat(int(os.environ.get('RID') or (_vn_days() // 3 if os.environ.get('ROT') else KC)))
     shown = ',  '.join(str(x) for x in seq) + ',  ?'
     spoken = ', '.join(str(x) for x in seq)
-    cap = (f"🔢 Quy luật nào đây? Mức {lv}/5\n{shown}\n\n⏱️ Số tiếp theo là gì? Gõ đáp án trong bình luận!\n\n"
+    cap = (f"🔢 Quy luật nào đây? {shown} (mức {lv}/5)\n\n⏱️ Số tiếp theo là gì? Gõ đáp án trong bình luận!\n\n"
            "#SongVuiMoiNgay #QuyLuat #IQ #BrainTeaser #DoVui")
+    global _HK; _HK = 'quyluat'
     return _single(th, out, 'QUY LUẬT NÀO ĐÂY?', '🔢', f'Quy luật nào đây? Mức {lv} trên 5. Dãy số: {spoken}. Số tiếp theo là gì?', shown, f'Level {lv}/5 · What comes next?', str(ans), f'Quy luật: {rule}', f'Số tiếp theo là {ans}. Quy luật: {rule}.',
                    f'The next number is {ans}!', min(THINK + 2, 10.0), cap, f'ql-{seq[0]}-{ans}', afg='#0B6B3A', header='ĐÁP ÁN · QUY LUẬT', top='Số tiếp theo?')
 
@@ -1017,6 +1055,7 @@ def make_tienganh(th, out, D):
     vi, en, _ = ANH10[i]
     cap = (f"🗣️ 10 giây tiếng Anh: \"{vi}\" nói thế nào?\n\nĐáp án trong video, nói theo Robot Tây nhé! Bạn nhớ được câu này không?\n\n"
            "#SongVuiMoiNgay #TiengAnhMoiNgay #HocTiengAnh #EnglishInUse #Shorts")
+    global _HK; _HK = 'tienganh'
     return _single(th, out, '10 GIÂY TIẾNG ANH', '💬', f'Nói câu này bằng tiếng Anh: {vi}', vi, 'Say it in English!', en, vi, f'Tiếng Anh là: {en}. Nói theo Robot nhé!', f'{en}. Repeat after me: {en}.', 5.0, cap, f'en-{i}', afg='#0B6B3A',
                    header='TIẾNG ANH · ENGLISH', top=vi, bot_slow=True)
 
@@ -1070,7 +1109,7 @@ def make_vuatv(th, out, D):
     lt = ' '.join(q2['letters']); hint = f"Chủ đề: {q2['topic']}  ·  {q2['n_letters']} chữ cái  ·  {q2['n_words']} tiếng"
     T1, T2 = 6.0, 8.0
     tr = Track(); tr.put(sfx_pop(), 0.0)
-    intro = say('Vua Tiếng Việt!', CAT_VOICES, 'in', '+6%', '+22Hz'); e = tr.put(intro, 0.25, 'cat'); t = e + 0.4
+    intro = say(hook('vuatv'), CAT_VOICES, 'in', '+6%', '+22Hz'); e = tr.put(intro, 0.25, 'cat'); t = e + 0.4
     k1 = say('Câu một. ' + spoken_q, CAT_VOICES, 'q1', '+4%', '+22Hz'); a1 = say(ans_say, CAT_VOICES, 'a1', '+4%', '+22Hz'); b1 = say(en_say, BOT_VOICES, 'b1', '+0%', '-6Hz', robot=True)
     s1 = dict(t0=t); tr.put(sfx_whoosh(), t); e = tr.put(k1, t + 0.2, 'cat'); s1['cd'] = e + 0.15; tr.put(M.synth_ticks(T1), s1['cd'])
     s1['rv'] = s1['cd'] + T1; tr.put(sfx_ting(), s1['rv']); tr.put(sfx_win(), s1['rv'] + 0.05)
@@ -1114,7 +1153,7 @@ def make_vuatv(th, out, D):
         return im
 
     encode(draw, total, audio, out, shots=(0.7, s1['cd'] + 2.0, s1['rv'] + 0.8, s2['cd'] + 3.0, s2['rv'] + 0.8))
-    cap = (f"👑 Vua Tiếng Việt: 2 câu hỏi cho bạn!\n\n1️⃣ {q1['q'].replace('___', '_____')}" + (f"\n{shown_opts}" if shown_opts else '') +
+    cap = (f"👑 Vua Tiếng Việt: {q_main.replace(chr(95) * 3, chr(95) * 5)[:46]} · xếp chữ chủ đề {q2['topic']}\n\n1️⃣ {q1['q'].replace('___', '_____')}" + (f"\n{shown_opts}" if shown_opts else '') +
            f"\n\n2️⃣ Sắp xếp lại các chữ cái thành từ có nghĩa:\n🔤 {lt}\n({hint})\n\n💬 Gõ đáp án câu 2 vào bình luận nhé!\n\n"
            "#SongVuiMoiNgay #VuaTiengViet #TiengViet #ChinhTa #DoVui")
     return cap, f'vtv-{q1["id"]}-{q2["id"]}'
@@ -1134,7 +1173,7 @@ def make_emoji(th, out, D):
     words = q['vi'].split()
     g_en, g_vi = (q['g_en'], q.get('g_vi', '')) if q.get('g_en') else GUESS_DEFAULT
     tr = Track()
-    ask = say('Đuổi hình bắt chữ! ' + ask_line, CAT_VOICES, 'ask', '+8%', '+22Hz')
+    ask = say(hook('emoji') + ' ' + ask_line, CAT_VOICES, 'ask', '+8%', '+22Hz')
     gs = say(g_en, BOT_VOICES, 'guess', '+0%', '-6Hz', robot=True)
     a1 = say(q['vi'] + '!', CAT_VOICES, 'a1', '+0%', '+22Hz')
     a2 = say('. '.join(x for x in (q['en'].rstrip('.'), q['mean'].rstrip('.')) if x) + '.', BOT_VOICES, 'a2', '+6%', '-6Hz', robot=True)
@@ -1214,6 +1253,31 @@ def make_emoji(th, out, D):
             f"👇 Bạn đoán ra không?\n\n#SongVuiMoiNgay #DuoiHinhBatChu #EmojiQuiz #TiengViet #HocTiengAnh"), q['id']
 
 
+def _append_cta(out, th):
+    """Màn kêu gọi theo dõi/đăng ký (mỗi tuần một lần ở mỗi loạt) nối vào cuối video."""
+    tr = Track()
+    a = say('Thích thử thách mỗi ngày? Bấm theo dõi Sống vui mỗi ngày nhé!', CAT_VOICES, 'cta', '+6%', '+22Hz')
+    b = say('Follow us for a new challenge every day!', BOT_VOICES, 'ctab', '+0%', '-6Hz', robot=True)
+    tr.put(sfx_pop(), 0.0); e = tr.put(a, 0.2, 'cat'); e = tr.put(b, e + 0.1, 'bot'); total = e + 1.3
+    audio, env = tr.mix(total)
+    st = Stage(th, 'SỐNG VUI MỖI NGÀY', '🔔', total, env, tr.speak)
+    c = card('Theo dõi Sống vui mỗi ngày', 'Follow for a new challenge every day!', th[0], th[1], th[4], th[5], th[6], maxh=520)
+    p1 = pill('Bấm Theo dõi Trang Facebook', 38, th[6], '#FFFFFF', '🔔'); p2 = pill('Đăng ký kênh YouTube Tin Tường TV', 32, '#FFFFFF', th[5], '▶️')
+
+    def draw(t):
+        im = st.base(t)
+        paste_c(im, c, W / 2, 700, 0.93 + 0.07 * ease_back(t / 0.32)); paste_c(im, p1, W / 2, 1010, ease_back((t - 0.3) / 0.3)); paste_c(im, p2, W / 2, 1100, ease_back((t - 0.5) / 0.3))
+        st.char(im, 'cat', '😹', t, boost=1.5); st.char(im, 'bot', '🤖', t, over='👏')
+        return im
+
+    cp = f'{WORK}/cta.mp4'; encode(draw, total, audio, cp, shots=())
+    j = f'{WORK}/joined.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', out, '-i', cp, '-filter_complex',
+                    '[0:a]aresample=44100[a0];[1:a]aresample=44100[a1];[0:v][a0][1:v][a1]concat=n=2:v=1:a=1[v][a]', '-map', '[v]', '-map', '[a]',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', j], check=True)
+    os.replace(j, out)
+
+
 def build(kind, c, D):
     """Dựng video cho một loạt. Trả về (đường dẫn video, chú thích, mã nội dung)."""
     global C, THINK, KC
@@ -1227,6 +1291,11 @@ def build(kind, c, D):
     if th[0] in ('Pacifico.ttf', 'DancingScript.ttf', 'Lobster.ttf', 'Pattaya.ttf'): th[0], th[1] = 'Baloo2.ttf', 700  # chữ đố cần dễ đọc
     out = f'{WORK}/final.mp4'
     cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
+    if D.get('cta') or kind == 'tuan':  # mỗi tuần một lần ở mỗi loạt: thêm màn kêu gọi theo dõi
+        try:
+            _append_cta(out, th); cid = str(cid) + '+cta'
+            head, tags = cap.rsplit('\n\n#', 1); cap = f"{head}\n\n🔔 Theo dõi Trang Sống vui mỗi ngày để không lỡ thử thách mới nhé!\n\n#{tags}"
+        except Exception as e: print('CTA lỗi', e)
     if D.get('q_vi'):  # câu nói vui của ngày đưa vào chú thích
         qs = f"😹 Mèo Vui: “{str(D['q_vi']).strip()}”" + (f"\n🤖 Robot Tây: “{str(D['q_en']).strip()}”" if D.get('q_en') else '')
         head, tags = cap.rsplit('\n\n#', 1); cap = f"{head}\n\n{qs}\n\n#{tags}"
@@ -1234,7 +1303,7 @@ def build(kind, c, D):
 
 
 def main():
-    out, cap, cid = build(KIND, C, {})
+    out, cap, cid = build(KIND, C, {'cta': os.environ.get('CTA') == '1'})
     if os.path.exists(out): os.replace(out, f'{WORK}/{KIND}.mp4')
     open(f'{WORK}/{KIND}_caption.txt', 'w', encoding='utf8').write(cap)
     print(cid); print(cap)
