@@ -568,18 +568,18 @@ def _tuan_items(D):
 def make_tuan(th, out, D):
     items = _tuan_items(D); n_ = len(items); G = 8; GX, GY, GS = 100, 395, 880; cs = GS / G; sz = int(cs * 0.78)
     tr = Track()
-    intro = say('Câu hỏi của tuần! Công bố lời giải các câu bạn đã bình luận trong tuần.', CAT_VOICES, 'in', '+6%', '+22Hz')
+    intro = say('Câu hỏi của tuần!', CAT_VOICES, 'in', '+6%', '+22Hz')
     tr.put(sfx_pop(), 0.0); e = tr.put(intro, 0.25, 'cat'); t = e + 0.5; segs = []
     TN = {'odd': 8.0, 'vtv': 6.0}  # giây suy nghĩ, ngắn hơn bản gốc một chút
     for i, it in enumerate(items):
         sg = dict(it=it, t0=t); tr.put(sfx_whoosh(), t)
         if it['k'] == 'odd':
-            ask = say('Tìm emoji khác biệt, màn bốn. Bạn tìm ra chưa?', CAT_VOICES, f'qo{i}', '+6%', '+22Hz')
-            v = say(f"Đáp án: hàng {it['row']}, cột {it['col']}.", CAT_VOICES, f'o{i}', '+6%', '+22Hz')
+            ask = say('Emoji khác biệt, màn bốn!', CAT_VOICES, f'qo{i}', '+6%', '+22Hz')
+            v = say(f"Hàng {it['row']}, cột {it['col']}.", CAT_VOICES, f'o{i}', '+6%', '+22Hz')
         else:
             q = it['q']
-            ask = say(f"Vua Tiếng Việt, câu hai. Chủ đề {q['topic']}. Xếp lại các chữ cái thành một từ có nghĩa.", CAT_VOICES, f'qv{i}', '+6%', '+22Hz')
-            v = say(f"Từ cần tìm là: {q['a']}.", CAT_VOICES, f'v{i}', '+6%', '+22Hz')
+            ask = say(f"Vua Tiếng Việt! Chủ đề {q['topic']}.", CAT_VOICES, f'qv{i}', '+6%', '+22Hz')
+            v = say(f"{q['a']}.", CAT_VOICES, f'v{i}', '+6%', '+22Hz')
         e = tr.put(ask, t + 0.2, 'cat'); sg['cd'] = e + 0.15; sg['NT'] = TN[it['k']]; tr.put(M.synth_ticks(sg['NT']), sg['cd'])
         sg['rv'] = sg['cd'] + sg['NT']; tr.put(sfx_ting(), sg['rv'])
         if it['k'] == 'vtv': tr.put(sfx_win(), sg['rv'] + 0.05)
@@ -587,7 +587,7 @@ def make_tuan(th, out, D):
         if it['k'] == 'vtv' and it['q'].get('en'): e = tr.put(say(it['q']['en'] + '!', BOT_VOICES, f'e{i}', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
         sg['t1'] = e + 1.0; t = sg['t1']; segs.append(sg)
     t_end = t
-    outv = say('Tuần sau còn nhiều thử thách hơn nữa. Hẹn gặp lại nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
+    outv = say('Hẹn gặp lại nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
     e = tr.put(outv, t_end + 0.1, 'cat'); tr.put(get_laugh(C, 1.6) * 0.8, e, 'cat'); total = e + 1.9
     audio, env = tr.mix(total)
     st = Stage(th, 'CÂU HỎI CỦA TUẦN', '🏅', total, env, tr.speak, char_y=1460, char_size=190)
