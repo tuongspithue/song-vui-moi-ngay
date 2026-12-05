@@ -11,7 +11,7 @@ on:
         description: 'Ép đăng dù vừa đăng cách đây dưới 40 phút (true/false)'
         default: 'false'
       kind:
-        description: 'Loạt: meo | odd | emoji | tienganh | quyluat | dungsai | vuatv'
+        description: 'Loạt: meo | odd | emoji | tienganh | quyluat | dungsai | vuatv | tuan'
         default: 'meo'
 permissions:
   contents: write

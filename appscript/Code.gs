@@ -181,7 +181,7 @@ function _send(preview, force, kind) {
     data.id = e.d[0]; data.emoji = e.d[1]; data.kind = e.d[2]; data.vi = e.d[3]; data.en = e.d[4]; data.mean = e.d[5];
     data.g_en = e.d[6] || ''; data.g_vi = e.d[7] || '';
   }
-  if (kind === 'tuan') ids = 'tuan';  // tổng hợp 5 câu đố trong tuần, bot tự lấy từ lịch sử đã đăng
+  if (kind === 'tuan') ids = 'tuan';  // tổng hợp lời giải trong tuần, bot tự lấy từ lịch sử đã đăng
   var code = _dispatch({ page_id: pid || '', preview: String(preview), force: String(force), kind: kind, ids: ids, data: data });
   if (code === 204 && !preview) marks.forEach(_mark);
   return code;
@@ -204,7 +204,7 @@ function POST_QUYLUAT() { return _send(false, true, 'quyluat'); }
 function POST_DUNGSAI() { return _send(false, true, 'dungsai'); }
 function POST_VUATV() { return _send(false, true, 'vuatv'); }
 function PREVIEW_VUATV() { return _send(true, false, 'vuatv'); }
-/** Câu đố của tuần (Chủ nhật 20:45): tổng hợp 5 câu Mèo đố đã đăng trong tuần. */
+/** Câu hỏi của tuần (tự chạy 08:15 sáng Chủ nhật bằng GitHub Actions tuan.yml): lời giải màn 4 Tìm emoji khác biệt + câu 2 Vua Tiếng Việt trong tuần. */
 function POST_TUAN() { return _send(false, false, 'tuan'); }
 function PREVIEW_TUAN() { return _send(true, false, 'tuan'); }
 

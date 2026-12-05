@@ -538,76 +538,111 @@ def make_odd(th, out, D):
     L = levels
     encode(draw, total, audio, out, shots=(0.2, L[0]['t0'] + 2, L[0]['t1'] + 0.6, L[1]['t0'] + 2, L[2]['t0'] + 2, L[3]['t0'] + 3, L[3]['t1'] - 0.5, t_end + 1.5))
     return ("🔍 Tìm emoji khác biệt! 4 màn khó dần, màn cuối dành cho bạn tự tìm. Tìm ra thì bình luận hàng và cột nhé!\n"
-            "Spot the odd emoji! 4 levels, the last one is all yours. Comment the row and column when you find it!\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + lv['b'] for lv in levels)
+            "Spot the odd emoji! 4 levels, the last one is all yours. Comment the row and column when you find it!\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + '+' + lv['b'] for lv in levels) + '@%d,%d' % (levels[3]['pos'][1] + 1, levels[3]['pos'][0] + 1)
 
-# ------------------------------------------------------------------ Loạt 4: Câu đố của tuần (tổng hợp 5 câu, chạy Chủ nhật)
+# ------------------------------------------------------------------ Câu hỏi của tuần: công bố lời giải màn 4 "Tìm emoji khác biệt" và câu 2 "Vua Tiếng Việt" trong tuần
+def _tuan_items(D):
+    """Các câu khán giả phải bình luận trong tuần: [{'k':'odd','a','b','row','col'} | {'k':'vtv','q':câu 2}]; xen kẽ, mới nhất trước."""
+    odd, vtv = [], []
+    for e in (D.get('recap') or []):
+        cid = str(e.get('id') or '')
+        if e.get('kind') == 'odd' and '@' in cid:
+            try:
+                segs, pos = cid[4:].split('@'); a, b = segs.split('-')[-1].split('+'); r, c = pos.split(',')
+                odd.append({'k': 'odd', 'a': a, 'b': b, 'row': int(r), 'col': int(c)})
+            except Exception: pass
+        elif e.get('kind') == 'vuatv' and cid.startswith('vtv-'):
+            sid = cid.split('-')[-1]; q = next((x for x in _vtv_data()['sx'] if x['id'] == sid), None)
+            if q: vtv.append({'k': 'vtv', 'q': q})
+    n = 3
+    odd, vtv = odd[:n], vtv[:n]; out = []
+    for i in range(n):
+        if i < len(odd): out.append(odd[i])
+        if i < len(vtv): out.append(vtv[i])
+    if not out:  # tuần chưa có dữ liệu: lấy mẫu để video vẫn chạy được
+        r = random.Random(C * 13 + 7); q = _vtv_data()['sx']
+        out = [{'k': 'vtv', 'q': q[(KC + i) % len(q)]} for i in range(2)]
+    return out
+
+
 def make_tuan(th, out, D):
-    data = {x['id']: x for x in load_v2()['riddles']}
-    ids = [i for i in (D.get('recap_ids') or []) if i in data and data[i].get('vi_q')]
-    rng = random.Random(C * 13 + 7)
-    rest = [x for x in data.values() if x['id'] not in ids and not x.get('season')]
-    rng.shuffle(rest)
-    rs = [data[i] for i in ids][:5]
-    rs += rest[:max(0, 5 - len(rs))]
-    NT = 6.0  # giây suy nghĩ mỗi câu (gọn để cả video khoảng 70-80 giây)
-    tr = Track(); t = 0.0
-    intro = say('Câu đố của tuần! Năm câu liên tiếp, bạn trả lời được mấy câu?', CAT_VOICES, 'in', '+6%', '+22Hz')
-    tr.put(sfx_pop(), 0.0); e = tr.put(intro, 0.25, 'cat'); t = e + 0.5
-    segs = []
-    for i, r in enumerate(rs):
-        ans_vi, ans_en = r['vi_a'].rstrip('.'), (r.get('en_a') or '').rstrip('.')
-        vo = bool(r.get('vi_only')) or not r.get('en_q')
-        ask = say(f"Câu {i + 1}. " + r['vi_q'], CAT_VOICES, f'q{i}', '+6%', '+22Hz')
-        a1 = say('Đáp án là: ' + ans_vi + '.', CAT_VOICES, f'a{i}', '+6%', '+22Hz')
-        sg = dict(r=r, vo=vo, ans_vi=ans_vi, ans_en=ans_en, t0=t)
-        tr.put(sfx_whoosh(), t); e = tr.put(ask, t + 0.2, 'cat')
-        sg['cd'] = e + 0.15; tr.put(M.synth_ticks(NT), sg['cd'])
-        sg['rv'] = sg['cd'] + NT; tr.put(sfx_ting(), sg['rv']); tr.put(sfx_win(), sg['rv'] + 0.05)
-        e = tr.put(a1, sg['rv'] + 0.1, 'cat')
-        if ans_en and not vo:
-            a2 = say(ans_en + '!', BOT_VOICES, f'b{i}', '+0%', '-6Hz', robot=True); e = tr.put(a2, e + 0.1, 'bot')
-        sg['t1'] = e + 0.9; t = sg['t1']; segs.append(sg)
+    items = _tuan_items(D); n_ = len(items); G = 8; GX, GY, GS = 100, 395, 880; cs = GS / G; sz = int(cs * 0.78)
+    tr = Track()
+    intro = say('Câu hỏi của tuần! Công bố lời giải các câu bạn đã bình luận trong tuần.', CAT_VOICES, 'in', '+6%', '+22Hz')
+    tr.put(sfx_pop(), 0.0); e = tr.put(intro, 0.25, 'cat'); t = e + 0.5; segs = []
+    for i, it in enumerate(items):
+        sg = dict(it=it, t0=t); tr.put(sfx_whoosh(), t)
+        if it['k'] == 'odd':
+            sg['rv'] = t + 1.2
+            v = say(f"Tìm emoji khác biệt, màn bốn. Đáp án: hàng {it['row']}, cột {it['col']}.", CAT_VOICES, f'o{i}', '+6%', '+22Hz')
+            tr.put(sfx_ting(), sg['rv']); e = tr.put(v, sg['rv'] + 0.1, 'cat')
+        else:
+            q = it['q']; sg['rv'] = t + 1.2
+            v = say(f"Vua Tiếng Việt, câu hai. Chủ đề {q['topic']}. Từ cần tìm là: {q['a']}.", CAT_VOICES, f'v{i}', '+6%', '+22Hz')
+            tr.put(sfx_ting(), sg['rv']); tr.put(sfx_win(), sg['rv'] + 0.05); e = tr.put(v, sg['rv'] + 0.1, 'cat')
+            if q.get('en'): e = tr.put(say(q['en'] + '!', BOT_VOICES, f'e{i}', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
+        sg['t1'] = e + 1.0; t = sg['t1']; segs.append(sg)
     t_end = t
-    outv = say('Bạn trả lời đúng mấy câu? Hẹn gặp lại nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
+    outv = say('Tuần sau còn nhiều thử thách hơn nữa. Hẹn gặp lại nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
     e = tr.put(outv, t_end + 0.1, 'cat'); tr.put(get_laugh(C, 1.6) * 0.8, e, 'cat'); total = e + 1.9
     audio, env = tr.mix(total)
-    st = Stage(th, 'CÂU ĐỐ CỦA TUẦN', '🏅', total, env, tr.speak)
-    n_ = len(segs)
+    st = Stage(th, 'CÂU HỎI CỦA TUẦN', '🏅', total, env, tr.speak, char_y=1460, char_size=190)
+    panel = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); ImageDraw.Draw(panel).rounded_rectangle((0, 0, GS + 59, GS + 59), 50, fill=(255, 255, 255, 215))
+    lab = M.font(th[0], 26, th[1]); lay = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); d4 = ImageDraw.Draw(lay)
+    for k in range(G):
+        d4.text((30 + k * cs + cs / 2, 15), str(k + 1), font=lab, fill=th[6], anchor='mm'); d4.text((15, 30 + k * cs + cs / 2), str(k + 1), font=lab, fill=th[6], anchor='mm')
     for i, sg in enumerate(segs):
-        r = sg['r']
-        sg['q'] = card(r['vi_q'], '' if sg['vo'] else r['en_q'], th[0], th[1], th[4], th[5], th[6], tail='left')
-        sg['a'] = card(sg['ans_vi'], sg['ans_en'], th[0], th[1], '#FFFFFF', '#0B6B3A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', top=r['vi_q'], maxh=600, max_size=110)
-        sg['tag'] = pill(f'CÂU {i + 1}/{n_}', 40, th[6], '#FFFFFF')
-    ic = card('5 câu đố của tuần', 'Weekly riddles · Can you get them all?', th[0], th[1], th[4], th[5], th[6], maxh=520)
-    end_p = pill('Bạn đúng mấy câu?', 44, th[6], '#FFFFFF', '🏅'); end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰')
-    cdl = pill('Gõ đáp án vào bình luận!', 32, '#FFFFFF', th[5]); CY = 660
+        it = sg['it']
+        if it['k'] == 'odd':
+            full = Image.new('RGBA', (GS, GS), (0, 0, 0, 0))
+            for r in range(G):
+                for c in range(G): M.paste_emoji(full, it['b'] if (c, r) == (it['col'] - 1, it['row'] - 1) else it['a'], c * cs + cs / 2, r * cs + cs / 2, sz)
+            dim = full.copy(); dim.putalpha(dim.getchannel('A').point(lambda v: int(v * 0.25))); sg['full'], sg['dim'] = full, dim
+            sg['tag'] = pill(f'LỜI GIẢI {i + 1}/{n_} · TÌM EMOJI KHÁC BIỆT', 30, th[6], '#FFFFFF', '🔍')
+            sg['res'] = pill(f"Hàng {it['row']}  ·  Cột {it['col']}", 52, '#2BAE66', '#FFFFFF', '✅')
+        else:
+            q = it['q']
+            sg['tag'] = pill(f'LỜI GIẢI {i + 1}/{n_} · VUA TIẾNG VIỆT', 30, th[6], '#FFFFFF', '👑')
+            sg['q'] = card(' '.join(q['letters']), f"Chủ đề: {q['topic']}  ·  {q['n_letters']} chữ cái  ·  {q['n_words']} tiếng", th[0], th[1], th[4], th[5], th[6], top='Xếp lại các chữ cái thành từ có nghĩa', maxh=700, max_size=96, sub_ratio=0.45)
+            sg['a'] = card(q['a'], q.get('en', ''), th[0], th[1], '#FFFFFF', '#0B6B3A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', maxh=700, max_size=110)
+    ic = card('Công bố lời giải trong tuần', 'Weekly answers · Did you find them?', th[0], th[1], th[4], th[5], th[6], maxh=520)
+    end_p = pill('Bạn giải được mấy câu?', 44, th[6], '#FFFFFF', '🏅'); end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); CY = 760
 
     def draw(t):
         im = st.base(t); cat = '😺'; over = None
         if t < segs[0]['t0']:
-            paste_c(im, ic, W / 2, CY, 0.93 + 0.07 * ease_back(t / 0.32))
+            paste_c(im, ic, W / 2, 760, 0.93 + 0.07 * ease_back(t / 0.32))
         elif t < t_end:
-            sg = max((s_ for s_ in segs if t >= s_['t0']), key=lambda s_: s_['t0']); u = t - sg['t0']
+            sg = max((s_ for s_ in segs if t >= s_['t0']), key=lambda s_: s_['t0']); u = t - sg['t0']; it = sg['it']
             paste_c(im, sg['tag'], W / 2, 330, ease_back(u / 0.3))
-            if t < sg['rv']:
-                paste_c(im, sg['q'], W / 2, CY, 0.93 + 0.07 * ease_back(u / 0.32))
-                if t >= sg['cd']:
-                    v = t - sg['cd']; frac = v - int(v)
-                    paste_c(im, ring(1 - v / NT, max(1, int(math.ceil(NT - v))), st.th[6], '#FFFFFF'), W / 2, 1330, 1 + 0.16 * max(0, 1 - frac / 0.22))
-                    paste_c(im, cdl, W / 2, 1150); cat = '😼'; over = '🤔'
+            if it['k'] == 'odd':
+                im.alpha_composite(panel, (GX - 30, GY - 30))
+                if t < sg['rv']:
+                    im.alpha_composite(sg['full'], (GX, GY)); im.alpha_composite(lay, (GX - 30, GY - 30))
+                else:
+                    v = t - sg['rv']; im.alpha_composite(sg['dim'], (GX, GY)); im.alpha_composite(lay, (GX - 30, GY - 30))
+                    cx, cy = GX + (it['col'] - 1) * cs + cs / 2, GY + (it['row'] - 1) * cs + cs / 2
+                    d = ImageDraw.Draw(im); rr = cs * (0.62 + 0.08 * math.sin(v * 12)); d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline='#FF3B30', width=10)
+                    M.paste_emoji(im, it['b'], cx, cy, int(sz * (1 + 0.35 * ease_back(v / 0.25))))
+                    paste_c(im, sg['res'], W / 2, 1385, ease_back((v - 0.3) / 0.3)); cat = '😸'; over = '👏'
+            elif t < sg['rv']:
+                paste_c(im, sg['q'], W / 2, CY, 0.93 + 0.07 * ease_back(u / 0.32)); over = '🤔'
             else:
                 paste_c(im, sg['a'], W / 2, CY, 0.5 + 0.5 * ease_back((t - sg['rv']) / 0.32)); confetti(im, t - sg['rv'], C + 3); cat = '😸'; over = '👏'
         else:
             u = t - t_end
             paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3)); cat = '😹'
-        st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0); st.char(im, 'bot', '🤖', t, over=over)
+        st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0, x=200); st.char(im, 'bot', '🤖', t, over=over, x=880)
         return im
 
-    s0, s2 = segs[0], segs[min(2, n_ - 1)]
-    encode(draw, total, audio, out, shots=(0.2, s0['t0'] + 1.0, s0['cd'] + 2.4, s0['rv'] + 0.8, s2['rv'] + 0.8, t_end + 1.0))
-    qs = '\n'.join(f"{i + 1}. {sg['r']['vi_q']}" for i, sg in enumerate(segs))
-    return (f"🏅 Câu đố của tuần: 5 câu liên tiếp, bạn trả lời được mấy câu?\n\n{qs}\n\n⏱️ Gõ số câu bạn đoán đúng nhé! / How many did you get?\n\n"
-            f"#SongVuiMoiNgay #CauDoCuaTuan #CauDoVui #Riddle #HocTiengAnh"), 'tuan-' + time.strftime('%Y%m%d', time.gmtime(time.time() + 7 * 3600))
+    s0 = segs[0]; sl = segs[-1]
+    encode(draw, total, audio, out, shots=(0.2, s0['rv'] + 0.8, segs[min(1, n_ - 1)]['rv'] + 0.8, sl['rv'] + 0.8, t_end + 1.0))
+    lines = []
+    for sg in segs:
+        it = sg['it']
+        lines.append(f"🔍 Tìm emoji khác biệt (màn 4): hàng {it['row']}, cột {it['col']}" if it['k'] == 'odd' else f"👑 Vua Tiếng Việt (câu 2): {it['q']['a']} ({it['q'].get('en', '')})")
+    return ("🏅 Câu hỏi của tuần: công bố lời giải!\n\n" + '\n'.join(lines) + "\n\nBạn giải được mấy câu? / How many did you get?\n\n"
+            "#SongVuiMoiNgay #CauHoiCuaTuan #TimDiemKhacBiet #VuaTiengViet #HocTiengAnh"), 'tuan-' + time.strftime('%Y%m%d', time.gmtime(time.time() + 7 * 3600))
 
 
 # ------------------------------------------------------------------ Loạt thử nghiệm: Đúng hay Sai / Quy luật nào đây / 10 giây tiếng Anh

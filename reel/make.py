@@ -530,12 +530,13 @@ def main():
         if kind == 'meo' and not PREVIEW:
             try: D['board'] = get_board(st)
             except Exception as e: print('Bảng vàng lỗi', e)
-        if kind == 'tuan' and not D.get('recap_ids'):  # tổng hợp: các câu đố Mèo đố đã đăng trong 7 ngày qua
-            seen, ids = set(), []
+        if kind == 'tuan' and not D.get('recap'):  # tổng hợp lời giải: màn 4 emoji khác biệt + câu 2 Vua Tiếng Việt đã đăng trong 8 ngày qua
+            rec = []
             for h in reversed(st.get('history', [])):
-                if h.get('kind') == 'meo' and h.get('id') and h['id'] not in seen and now - time.mktime(time.strptime(h['t'], '%Y-%m-%d %H:%M')) < 8 * 86400 + 7 * 3600:
-                    seen.add(h['id']); ids.append(h['id'])
-            D['recap_ids'] = ids[:5]
+                try: ok = now - time.mktime(time.strptime(h['t'], '%Y-%m-%d %H:%M')) < 8 * 86400 + 7 * 3600
+                except Exception: ok = False
+                if ok and h.get('kind') in ('odd', 'vuatv') and h.get('id'): rec.append({'kind': h['kind'], 'id': h['id']})
+            D['recap'] = rec
         D['kcount'] = int((st.get('kcount') or {}).get(kind, 0))  # số tin đã đăng của loạt này
         out, caption, cid = show.build(kind, c, D)
         open(f'{WORK}/caption.txt', 'w', encoding='utf8').write(caption)
