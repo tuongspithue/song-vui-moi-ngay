@@ -589,6 +589,7 @@ def make_tuan(th, out, D):
     t_end = t
     outv = say('Hẹn gặp lại nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
     e = tr.put(outv, t_end + 0.1, 'cat'); tr.put(get_laugh(C, 1.6) * 0.8, e, 'cat'); total = e + 1.9
+    tr.put(music.tuan_bgm(total, tr.speak), 0.0)  # nhạc nền vui vẻ
     audio, env = tr.mix(total)
     st = Stage(th, 'CÂU HỎI CỦA TUẦN', '🏅', total, env, tr.speak, char_y=1460, char_size=190)
     panel = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); ImageDraw.Draw(panel).rounded_rectangle((0, 0, GS + 59, GS + 59), 50, fill=(255, 255, 255, 215))

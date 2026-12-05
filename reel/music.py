@@ -92,6 +92,19 @@ def odd_bgm(levels, t_end, total, speak, gain=0.20):
     return (out * (1 - 0.55 * mask) * gain)[:int(total * SR)]
 
 
+def tuan_bgm(total, speak, gain=0.22):
+    """Nhạc nền vui vẻ, thoải mái (giọng trưởng, nhịp vừa) cho Câu hỏi của tuần; hạ nhỏ khi có người nói, vào/ra êm."""
+    out = section(total, 114, False, 5, 2, True, seed=7)[:int(total * SR)]
+    out = np.concatenate([out, np.zeros(max(0, int(total * SR) - len(out)))])
+    n = len(out); fi, fo = int(0.8 * SR), int(1.6 * SR)
+    out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo)
+    mask = np.zeros(n)
+    for who in speak:
+        for a, b in speak[who]: mask[int(a * SR):int(b * SR)] = 1
+    k = int(0.08 * SR); mask = np.convolve(mask, np.ones(k) / k, 'same')
+    return out * (1 - 0.55 * mask) * gain
+
+
 def acc_ticks(sec, final=False):
     """Tiếng đếm dồn dập: tích tắc nhanh dần, tiếng bíp cao dần ở 3 giây cuối. final=True (màn cuối): thêm tiếng tim đập và tiếng vút căng thẳng."""
     out = np.zeros(int(SR * sec)); t, k = 0.15, 0
