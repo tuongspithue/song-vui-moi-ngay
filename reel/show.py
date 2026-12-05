@@ -568,7 +568,7 @@ def _tuan_items(D):
 def make_tuan(th, out, D):
     items = _tuan_items(D); n_ = len(items); G = 8; GX, GY, GS = 100, 395, 880; cs = GS / G; sz = int(cs * 0.78)
     tr = Track()
-    intro = say('Câu hỏi của tuần!', CAT_VOICES, 'in', '+6%', '+22Hz')
+    intro = say(f'Thử thách IQ, {n_} câu siêu khó!', CAT_VOICES, 'in', '+6%', '+22Hz')
     tr.put(sfx_pop(), 0.0); e = tr.put(intro, 0.25, 'cat'); t = e + 0.5; segs = []
     TN = {'odd': 8.0, 'vtv': 6.0}  # giây suy nghĩ, ngắn hơn bản gốc một chút
     for i, it in enumerate(items):
@@ -591,7 +591,7 @@ def make_tuan(th, out, D):
     e = tr.put(outv, t_end + 0.1, 'cat'); tr.put(get_laugh(C, 1.6) * 0.8, e, 'cat'); total = e + 1.9
     tr.put(music.tuan_bgm(total, tr.speak), 0.0)  # nhạc nền vui vẻ
     audio, env = tr.mix(total)
-    st = Stage(th, 'CÂU HỎI CỦA TUẦN', '🏅', total, env, tr.speak, char_y=1460, char_size=190)
+    st = Stage(th, f'THỬ THÁCH IQ · {n_} CÂU SIÊU KHÓ', '🧠', total, env, tr.speak, char_y=1460, char_size=190)
     panel = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); ImageDraw.Draw(panel).rounded_rectangle((0, 0, GS + 59, GS + 59), 50, fill=(255, 255, 255, 215))
     lab = M.font(th[0], 26, th[1]); lay = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); d4 = ImageDraw.Draw(lay)
     for k in range(G):
@@ -603,15 +603,15 @@ def make_tuan(th, out, D):
             for r in range(G):
                 for c in range(G): M.paste_emoji(full, it['b'] if (c, r) == (it['col'] - 1, it['row'] - 1) else it['a'], c * cs + cs / 2, r * cs + cs / 2, sz)
             dim = full.copy(); dim.putalpha(dim.getchannel('A').point(lambda v: int(v * 0.25))); sg['full'], sg['dim'] = full, dim
-            sg['tag'] = pill(f'LỜI GIẢI {i + 1}/{n_} · TÌM EMOJI KHÁC BIỆT', 30, th[6], '#FFFFFF', '🔍')
+            sg['tag'] = pill(f'CÂU {i + 1}/{n_} · TÌM EMOJI KHÁC BIỆT', 30, th[6], '#FFFFFF', '🔍')
             sg['res'] = pill(f"Hàng {it['row']}  ·  Cột {it['col']}", 52, '#2BAE66', '#FFFFFF', '✅')
         else:
             q = it['q']
-            sg['tag'] = pill(f'LỜI GIẢI {i + 1}/{n_} · VUA TIẾNG VIỆT', 30, th[6], '#FFFFFF', '👑')
+            sg['tag'] = pill(f'CÂU {i + 1}/{n_} · VUA TIẾNG VIỆT', 30, th[6], '#FFFFFF', '👑')
             sg['q'] = card(' '.join(q['letters']), f"Chủ đề: {q['topic']}  ·  {q['n_letters']} chữ cái  ·  {q['n_words']} tiếng", th[0], th[1], th[4], th[5], th[6], top='Xếp lại các chữ cái thành từ có nghĩa', maxh=700, max_size=96, sub_ratio=0.45)
             sg['a'] = card(q['a'], q.get('en', ''), th[0], th[1], '#FFFFFF', '#0B6B3A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', maxh=700, max_size=110)
-    ic = card('Công bố lời giải trong tuần', 'Weekly answers · Did you find them?', th[0], th[1], th[4], th[5], th[6], maxh=520)
-    end_p = pill('Bạn giải được mấy câu?', 44, th[6], '#FFFFFF', '🏅'); end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); CY = 760
+    ic = card(f'Thử thách IQ {n_} câu siêu khó', f'IQ challenge · {n_} super hard questions', th[0], th[1], th[4], th[5], th[6], maxh=520)
+    end_p = pill(f'Bạn giải được mấy/{n_} câu?', 44, th[6], '#FFFFFF', '🧠'); end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); CY = 760
 
     def draw(t):
         im = st.base(t); cat = '😺'; over = None
@@ -653,8 +653,8 @@ def make_tuan(th, out, D):
     for sg in segs:
         it = sg['it']
         lines.append(f"🔍 Tìm emoji khác biệt (màn 4): hàng {it['row']}, cột {it['col']}" if it['k'] == 'odd' else f"👑 Vua Tiếng Việt (câu 2): {it['q']['a']} ({it['q'].get('en', '')})")
-    return ("🏅 Câu hỏi của tuần: công bố lời giải!\n\n" + '\n'.join(lines) + "\n\nBạn giải được mấy câu? / How many did you get?\n\n"
-            "#SongVuiMoiNgay #CauHoiCuaTuan #TimDiemKhacBiet #VuaTiengViet #HocTiengAnh"), 'tuan-' + time.strftime('%Y%m%d', time.gmtime(time.time() + 7 * 3600))
+    return (f"🧠 Thử thách IQ {n_} câu siêu khó! Đáp án đây, bạn giải được mấy câu?\n\n" + '\n'.join(lines) + "\n\nBạn giải được mấy câu? / How many did you get?\n\n"
+            "#SongVuiMoiNgay #ThuThachIQ #IQChallenge #TimDiemKhacBiet #VuaTiengViet #HocTiengAnh"), 'tuan-' + time.strftime('%Y%m%d', time.gmtime(time.time() + 7 * 3600))
 
 
 # ------------------------------------------------------------------ Loạt thử nghiệm: Đúng hay Sai / Quy luật nào đây / 10 giây tiếng Anh

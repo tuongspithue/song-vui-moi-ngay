@@ -204,7 +204,7 @@ function POST_QUYLUAT() { return _send(false, true, 'quyluat'); }
 function POST_DUNGSAI() { return _send(false, true, 'dungsai'); }
 function POST_VUATV() { return _send(false, true, 'vuatv'); }
 function PREVIEW_VUATV() { return _send(true, false, 'vuatv'); }
-/** Câu hỏi của tuần (tự chạy 08:15 sáng Chủ nhật bằng GitHub Actions tuan.yml): lời giải màn 4 Tìm emoji khác biệt + câu 2 Vua Tiếng Việt trong tuần. */
+/** Thử thách IQ siêu khó của tuần (tự chạy 08:15 sáng Chủ nhật bằng GitHub Actions tuan.yml): lời giải màn 4 Tìm emoji khác biệt + câu 2 Vua Tiếng Việt trong tuần. */
 function POST_TUAN() { return _send(false, false, 'tuan'); }
 function PREVIEW_TUAN() { return _send(true, false, 'tuan'); }
 
