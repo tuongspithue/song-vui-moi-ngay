@@ -1082,7 +1082,7 @@ DS_ON = [i for i in range(len(DUNGSAI)) if i not in DS_OFF]
 
 
 def make_dungsai(th, out, D):
-    _k = int(os.environ.get('RID') or (_vn_days() // 3 if os.environ.get('ROT') else KC)); i = DS_ON[spread_idx('ds', DS_ON, _k)] if not os.environ.get('RID') else _k % len(DUNGSAI)
+    _k = int(os.environ.get('RID') or (_vn_days() // 3 if os.environ.get('ROT') else KC)); i = DS_ON[spread_idx('ds', [DUNGSAI[j] for j in DS_ON], _k)] if not os.environ.get('RID') else _k % len(DUNGSAI)
     vi, en, ok, ev, ee = DUNGSAI[i]
     ans = 'ĐÚNG' if ok else 'SAI'; ae = 'TRUE' if ok else 'FALSE'
     cap = (f"🤔 Đúng hay Sai? {vi}\n🤔 True or False? {en}\n\n⏱️ Bạn đoán mấy giây? Gõ ĐÚNG hoặc SAI trong bình luận!\n\n"
