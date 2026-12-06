@@ -2520,17 +2520,6 @@
    "season": ""
   },
   {
-   "id": "K027",
-   "vi_q": "Từ nào trong tiếng Anh vốn đến từ tiếng Séc và có nghĩa là lao động cưỡng bức?",
-   "vi_a": "Robot! Bạn của Mèo đang đứng ngay đây đấy.",
-   "en_q": "Which English word comes from a Czech word meaning forced labour?",
-   "en_a": "Robot! Your friend is standing right here.",
-   "g_en": "Computer?",
-   "g_vi": "Máy tính hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
    "id": "K032",
    "vi_q": "Con vật nào mất đầu rồi vẫn có thể sống thêm nhiều ngày?",
    "vi_a": "Con gián! Nó thở qua các lỗ trên thân nên vẫn sống được một thời gian.",
@@ -2877,7 +2866,8 @@
   "K044",
   "K045",
   "K046",
-  "K048"
+  "K048",
+  "K027"
  ],
  "emoji": [
   {
