@@ -2355,28 +2355,6 @@
    "season": ""
   },
   {
-   "id": "K001",
-   "vi_q": "Hành tinh nào có một ngày dài hơn cả một năm của chính nó?",
-   "vi_a": "Sao Kim! Nó tự quay một vòng mất khoảng 243 ngày Trái Đất, còn quay quanh Mặt Trời chỉ 225 ngày.",
-   "en_q": "Which planet has a day longer than its own year?",
-   "en_a": "Venus! One spin takes about 243 Earth days, but one orbit takes only 225.",
-   "g_en": "Earth?",
-   "g_vi": "Trái Đất hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K002",
-   "vi_q": "Con vật nào có dấu vân tay gần giống người, đến mức khó phân biệt dưới kính hiển vi?",
-   "vi_a": "Gấu túi koala! Dấu vân tay của koala giống người đến mức có thể gây nhầm lẫn.",
-   "en_q": "Which animal has fingerprints so much like humans' that they are hard to tell apart under a microscope?",
-   "en_a": "The koala! Its fingerprints look remarkably like ours.",
-   "g_en": "A monkey?",
-   "g_vi": "Con khỉ hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
    "id": "K003",
    "vi_q": "Loài chim nhỏ nào có thể bay giật lùi?",
    "vi_a": "Chim ruồi! Nó vỗ cánh hàng chục lần mỗi giây và là loài chim duy nhất bay giật lùi được.",
@@ -2384,28 +2362,6 @@
    "en_a": "The hummingbird! It flaps dozens of times a second and can even fly in reverse.",
    "g_en": "A sparrow?",
    "g_vi": "Chim sẻ hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K004",
-   "vi_q": "Con vật nào có chiếc lưỡi màu xanh đen và dài gần nửa mét?",
-   "vi_a": "Hươu cao cổ! Lưỡi sẫm màu giúp nó khỏi bị cháy nắng khi ăn lá trên cao.",
-   "en_q": "Which animal has a bluish-black tongue almost half a metre long?",
-   "en_a": "The giraffe! The dark colour protects it from sunburn while it eats high leaves.",
-   "g_en": "An anteater?",
-   "g_vi": "Thú ăn kiến hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K005",
-   "vi_q": "Cái gì nóng hơn cả bề mặt Mặt Trời nhưng chỉ kéo dài trong tích tắc?",
-   "vi_a": "Tia sét! Nó nóng tới khoảng 30.000 độ C, gấp vài lần bề mặt Mặt Trời.",
-   "en_q": "What is hotter than the surface of the Sun but lasts only a split second?",
-   "en_a": "Lightning! It reaches about 30,000 degrees Celsius, several times hotter than the Sun's surface.",
-   "g_en": "A volcano?",
-   "g_vi": "Núi lửa hả?",
    "vi_only": 0,
    "season": ""
   },
@@ -2443,17 +2399,6 @@
    "season": ""
   },
   {
-   "id": "K009",
-   "vi_q": "Con vật nào có bộ lông trong suốt nhưng trông lại trắng muốt, còn da thì đen?",
-   "vi_a": "Gấu Bắc Cực! Lông của nó trong suốt và rỗng, phản chiếu ánh sáng nên trông trắng, bên dưới là làn da đen.",
-   "en_q": "Which animal has see-through fur that looks white, with black skin underneath?",
-   "en_a": "The polar bear! Its hollow, clear hairs scatter light so they look white.",
-   "g_en": "A snowman?",
-   "g_vi": "Người tuyết hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
    "id": "K010",
    "vi_q": "Quả gì mà hạt lại nằm bên ngoài vỏ?",
    "vi_a": "Quả dâu tây! Những chấm nhỏ bên ngoài chính là các hạt của nó.",
@@ -2476,17 +2421,6 @@
    "season": ""
   },
   {
-   "id": "K012",
-   "vi_q": "Loại hạt nào ngày xưa người Maya và Aztec từng dùng làm tiền để mua bán?",
-   "vi_a": "Hạt ca cao! Nó là nguyên liệu làm sô-cô-la ngày nay.",
-   "en_q": "Which seed did the Maya and Aztecs use as money?",
-   "en_a": "Cacao beans! They are what chocolate is made from today.",
-   "g_en": "Rice?",
-   "g_vi": "Hạt gạo hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
    "id": "K013",
    "vi_q": "Con vật nào là loài lớn nhất từng sống trên Trái Đất, lớn hơn cả khủng long?",
    "vi_a": "Cá voi xanh! Nó dài tới khoảng 30 mét.",
@@ -2494,17 +2428,6 @@
    "en_a": "The blue whale! It can reach about 30 metres long.",
    "g_en": "An elephant?",
    "g_vi": "Con voi hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K014",
-   "vi_q": "Con vật nào không có não nhưng vẫn biết tìm thức ăn và mọc lại được cả cánh tay đã mất?",
-   "vi_a": "Sao biển! Nó không có não tập trung mà chỉ có mạng lưới dây thần kinh.",
-   "en_q": "Which animal has no brain, yet finds food and can regrow a lost arm?",
-   "en_a": "The starfish! It has a network of nerves instead of a central brain.",
-   "g_en": "A jellyfish?",
-   "g_vi": "Sứa hả?",
    "vi_only": 0,
    "season": ""
   },
@@ -2520,28 +2443,6 @@
    "season": ""
   },
   {
-   "id": "K016",
-   "vi_q": "Cái gì mỗi năm lại rời xa Trái Đất thêm khoảng bốn xăng-ti-mét?",
-   "vi_a": "Mặt Trăng! Nó đang rất chậm rãi bay ra xa chúng ta.",
-   "en_q": "What drifts about four centimetres further from Earth every year?",
-   "en_a": "The Moon! It is slowly moving away from us.",
-   "g_en": "A satellite?",
-   "g_vi": "Vệ tinh hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K017",
-   "vi_q": "Thứ nào chiếm hơn 99% khối lượng của cả Hệ Mặt Trời?",
-   "vi_a": "Mặt Trời! Tất cả các hành tinh cộng lại chỉ chiếm chưa đến 1%.",
-   "en_q": "What makes up more than 99% of the whole Solar System's mass?",
-   "en_a": "The Sun! All the planets together are less than 1%.",
-   "g_en": "Jupiter?",
-   "g_vi": "Sao Mộc hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
    "id": "K018",
    "vi_q": "Con vật nào đi ngủ mà chỉ cho một nửa bộ não nghỉ để vẫn nổi lên mặt nước thở?",
    "vi_a": "Cá heo! Nửa não còn thức giúp nó vẫn bơi và nổi lên hít thở.",
@@ -2553,17 +2454,6 @@
    "season": ""
   },
   {
-   "id": "K019",
-   "vi_q": "Con vật nào có đôi mắt to bằng cả chiếc đĩa ăn cơm?",
-   "vi_a": "Mực khổng lồ! Mắt nó là một trong những đôi mắt lớn nhất của mọi loài vật.",
-   "en_q": "Which animal has eyes as big as a dinner plate?",
-   "en_a": "The giant squid! Its eyes are among the biggest in the animal kingdom.",
-   "g_en": "An owl?",
-   "g_vi": "Con cú hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
    "id": "K020",
    "vi_q": "Loài chim nào nhận ra khuôn mặt người và còn nhớ ai từng trêu chọc nó?",
    "vi_a": "Con quạ! Quạ thông minh đến mức có thể nhớ mặt người suốt nhiều năm.",
@@ -2571,17 +2461,6 @@
    "en_a": "The crow! Crows can remember faces for years.",
    "g_en": "A parrot?",
    "g_vi": "Con vẹt hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K021",
-   "vi_q": "Con vật nào tìm về đúng bãi biển nơi mình nở nhờ chiếc la bàn từ trường trong người?",
-   "vi_a": "Rùa biển! Chúng cảm nhận từ trường Trái Đất để quay về nơi chào đời.",
-   "en_q": "Which animal finds its birth beach using a built-in magnetic compass?",
-   "en_a": "The sea turtle! It senses Earth's magnetic field to come home.",
-   "g_en": "A salmon?",
-   "g_vi": "Cá hồi hả?",
    "vi_only": 0,
    "season": ""
   },
@@ -2652,50 +2531,6 @@
    "season": ""
   },
   {
-   "id": "K028",
-   "vi_q": "Công ty công nghệ nào lúc mới ra đời có tên là BackRub?",
-   "vi_a": "Google! Cái tên BackRub được đổi thành Google khi mới thành lập.",
-   "en_q": "Which tech company started life with the name BackRub?",
-   "en_a": "Google! It was renamed soon after it began.",
-   "g_en": "Apple?",
-   "g_vi": "Apple hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K029",
-   "vi_q": "Chiếc chuột máy tính đầu tiên trên thế giới được làm bằng chất liệu gì?",
-   "vi_a": "Gỗ! Con chuột đầu tiên có vỏ bằng gỗ và chỉ có một nút bấm.",
-   "en_q": "What was the very first computer mouse made of?",
-   "en_a": "Wood! The first mouse had a wooden shell and one button.",
-   "g_en": "Metal?",
-   "g_vi": "Kim loại hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K030",
-   "vi_q": "Vì sao bàn phím lại xếp theo thứ tự QWERTY kỳ lạ?",
-   "vi_a": "Để các thanh chữ của máy đánh chữ ngày xưa ít bị kẹt vào nhau khi gõ nhanh.",
-   "en_q": "Why are keyboard letters in the strange QWERTY order?",
-   "en_a": "To stop old typewriter bars jamming together when typing fast.",
-   "g_en": "To look pretty?",
-   "g_vi": "Cho đẹp hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K031",
-   "vi_q": "Con vật nào ăn lá bạch đàn khó tiêu nên có thể ngủ tới hai mươi giờ mỗi ngày?",
-   "vi_a": "Gấu túi koala! Lá bạch đàn ít dinh dưỡng nên nó tiết kiệm năng lượng bằng cách ngủ rất nhiều.",
-   "en_q": "Which animal eats hard-to-digest eucalyptus leaves and sleeps up to twenty hours a day?",
-   "en_a": "The koala! Eucalyptus is low in energy, so it saves energy by sleeping.",
-   "g_en": "A sloth?",
-   "g_vi": "Con lười hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
    "id": "K032",
    "vi_q": "Con vật nào mất đầu rồi vẫn có thể sống thêm nhiều ngày?",
    "vi_a": "Con gián! Nó thở qua các lỗ trên thân nên vẫn sống được một thời gian.",
@@ -2703,17 +2538,6 @@
    "en_a": "The cockroach! It breathes through holes in its body.",
    "g_en": "A worm?",
    "g_vi": "Con giun hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K033",
-   "vi_q": "Loài côn trùng nào đã bay lượn từ trước cả thời khủng long?",
-   "vi_a": "Chuồn chuồn! Tổ tiên của nó xuất hiện cách đây hơn ba trăm triệu năm.",
-   "en_q": "Which insect was flying even before the dinosaurs?",
-   "en_a": "The dragonfly! Its ancestors appeared over 300 million years ago.",
-   "g_en": "A bee?",
-   "g_vi": "Con ong hả?",
    "vi_only": 0,
    "season": ""
   },
@@ -2729,50 +2553,6 @@
    "season": ""
   },
   {
-   "id": "K035",
-   "vi_q": "Con vật nào tiết ra chất nhờn màu đỏ cam để chống nắng cho làn da?",
-   "vi_a": "Hà mã! Chất đó còn giúp ngăn vi khuẩn.",
-   "en_q": "Which animal oozes a red-orange liquid that works like sunscreen?",
-   "en_a": "The hippo! It also helps fight germs.",
-   "g_en": "A flamingo?",
-   "g_vi": "Hồng hạc hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K036",
-   "vi_q": "Sâu bướm biến thành bướm bằng cách nào trong cái kén?",
-   "vi_a": "Nó gần như tan thành chất lỏng rồi sắp xếp lại thành một cơ thể mới!",
-   "en_q": "How does a caterpillar turn into a butterfly inside its cocoon?",
-   "en_a": "It almost melts into liquid and rebuilds itself into a new body!",
-   "g_en": "It grows wings!",
-   "g_vi": "Nó mọc cánh ra thôi!",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K037",
-   "vi_q": "Cầu vồng thực chất có hình dạng gì nếu nhìn từ trên máy bay?",
-   "vi_a": "Hình tròn! Dưới mặt đất ta chỉ nhìn thấy một nửa vòng tròn đó.",
-   "en_q": "What shape is a rainbow really, if you see it from a plane?",
-   "en_a": "A full circle! From the ground we only see half of it.",
-   "g_en": "A square?",
-   "g_vi": "Hình vuông hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K038",
-   "vi_q": "Cái gì nặng khoảng một ký rưỡi, chỉ chiếm khoảng hai phần trăm cân nặng nhưng dùng tới hai mươi phần trăm năng lượng của cơ thể?",
-   "vi_a": "Bộ não! Nó làm việc ngày đêm, kể cả lúc bạn đang ngủ.",
-   "en_q": "What weighs about one and a half kilos, is 2% of your body, but uses 20% of your energy?",
-   "en_a": "The brain! It works day and night, even while you sleep.",
-   "g_en": "The stomach?",
-   "g_vi": "Dạ dày hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
    "id": "K039",
    "vi_q": "Cơ quan nào là lớn nhất trên cơ thể con người?",
    "vi_a": "Da! Da nặng vài ký và che phủ khắp cơ thể.",
@@ -2784,83 +2564,6 @@
    "season": ""
   },
   {
-   "id": "K040",
-   "vi_q": "Bộ phận nào trong miệng của mỗi người là độc nhất, giống như dấu vân tay?",
-   "vi_a": "Chiếc lưỡi! Dấu lưỡi của mỗi người đều khác nhau.",
-   "en_q": "Which part inside your mouth is unique to you, like a fingerprint?",
-   "en_a": "The tongue! Everyone's tongue print is different.",
-   "g_en": "Teeth?",
-   "g_vi": "Răng hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K041",
-   "vi_q": "Thời khủng long, một ngày trên Trái Đất dài khoảng bao nhiêu giờ?",
-   "vi_a": "Khoảng 23 giờ! Trái Đất quay chậm dần nên ngày dài ra theo thời gian.",
-   "en_q": "How long was a day on Earth in the time of the dinosaurs?",
-   "en_a": "About 23 hours! Earth keeps slowing down, so days get longer.",
-   "g_en": "48 hours?",
-   "g_vi": "48 giờ hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K042",
-   "vi_q": "Loài cá nào đã xuất hiện trước cả những cái cây đầu tiên trên Trái Đất?",
-   "vi_a": "Cá mập! Tổ tiên cá mập có mặt từ hơn bốn trăm triệu năm trước.",
-   "en_q": "Which fish appeared before the first trees on Earth?",
-   "en_a": "Sharks! Their ancestors go back over 400 million years.",
-   "g_en": "A goldfish?",
-   "g_vi": "Cá vàng hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K043",
-   "vi_q": "Loài vật nào có thể sống hơn một trăm năm mươi năm?",
-   "vi_a": "Rùa khổng lồ! Có chú rùa còn sống vượt mốc một trăm chín mươi tuổi.",
-   "en_q": "Which animal can live more than a hundred and fifty years?",
-   "en_a": "The giant tortoise! One has passed 190 years old.",
-   "g_en": "A parrot?",
-   "g_vi": "Con vẹt hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K044",
-   "vi_q": "Vì sao nhật thực toàn phần lại xảy ra được?",
-   "vi_a": "Vì Mặt Trời to gấp khoảng 400 lần Mặt Trăng nhưng cũng xa gấp khoảng 400 lần, nên trên trời hai thứ trông to bằng nhau!",
-   "en_q": "Why can a total solar eclipse happen?",
-   "en_a": "The Sun is about 400 times bigger than the Moon but also about 400 times further, so they look the same size in the sky!",
-   "g_en": "Magic!",
-   "g_vi": "Phép thuật chứ gì!",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K045",
-   "vi_q": "Hành tinh nào có gió mạnh nhất, thổi nhanh gần hai nghìn cây số mỗi giờ?",
-   "vi_a": "Sao Hải Vương! Gió ở đó còn nhanh hơn tốc độ âm thanh trên Trái Đất.",
-   "en_q": "Which planet has the fastest winds, almost 2,000 kilometres an hour?",
-   "en_a": "Neptune! Its winds beat the speed of sound on Earth.",
-   "g_en": "Mars?",
-   "g_vi": "Sao Hỏa hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K046",
-   "vi_q": "Ở hành tinh nào các nhà khoa học cho rằng có thể có mưa kim cương?",
-   "vi_a": "Sao Thiên Vương và Sao Hải Vương! Áp suất khổng lồ có thể ép cacbon thành kim cương.",
-   "en_q": "On which planets might it rain diamonds, scientists think?",
-   "en_a": "Uranus and Neptune! Huge pressure may squeeze carbon into diamonds.",
-   "g_en": "Venus?",
-   "g_vi": "Sao Kim hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
    "id": "K047",
    "vi_q": "Nước nào xuất khẩu cà phê nhiều thứ hai thế giới?",
    "vi_a": "Việt Nam! Cà phê là một trong những nông sản nổi tiếng của nước ta.",
@@ -2868,17 +2571,6 @@
    "en_a": "Vietnam! Coffee is one of our best-known crops.",
    "g_en": "Italy?",
    "g_vi": "Ý hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "K048",
-   "vi_q": "Cái tên Việt Nam được dùng chính thức từ thời vua nào?",
-   "vi_a": "Vua Gia Long, năm 1804! Trước đó tên nước có nhiều lần thay đổi.",
-   "en_q": "Under which king did the name Viet Nam become official?",
-   "en_a": "Emperor Gia Long, in 1804!",
-   "g_en": "Ho Chi Minh?",
-   "g_vi": "Hồ Chí Minh hả?",
    "vi_only": 0,
    "season": ""
   },
@@ -2901,6 +2593,226 @@
    "en_a": "The heart! It pumps blood all through your life.",
    "g_en": "The lungs?",
    "g_vi": "Lá phổi hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "R105",
+   "vi_q": "Một người lái xe tải đi ngược chiều trên đường một chiều nhưng cảnh sát không bắt, tại sao?",
+   "vi_a": "Vì anh ta đang đi bộ",
+   "en_q": "A truck driver goes the wrong way down a one-way street past police. Why isn't he stopped?",
+   "en_a": "He was walking",
+   "g_en": "The police were sleeping?",
+   "g_vi": "Cảnh sát ngủ gật hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "N109",
+   "vi_q": "Chữ gì mất đầu là hỏi, mất đuôi là trả lời?",
+   "vi_a": "Chữ \"tai\": bỏ đầu còn \"ai\", bỏ đuôi còn \"ta\"",
+   "en_q": "",
+   "en_a": "The word \"tai\": \"ai\" = who, \"ta\" = me",
+   "g_en": "A broken question mark?",
+   "g_vi": "Dấu hỏi bị gãy hả?",
+   "vi_only": 1,
+   "season": ""
+  },
+  {
+   "id": "N043",
+   "vi_q": "Câu hỏi nào bạn không bao giờ trả lời \"Rồi\" một cách thật thà được?",
+   "vi_a": "\"Bạn ngủ chưa?\"",
+   "en_q": "What question can you never honestly answer \"yes\" to?",
+   "en_a": "\"Are you asleep?\"",
+   "g_en": "\"Did you do your homework?\"",
+   "g_vi": "\"Con làm bài tập chưa?\" hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "M027",
+   "vi_q": "Tại sao quyển sách Toán lại buồn?",
+   "vi_a": "Vì nó có quá nhiều vấn đề",
+   "en_q": "Why was the math book sad?",
+   "en_a": "Because it had too many problems!",
+   "g_en": "Because nobody did its homework?",
+   "g_vi": "Vì chẳng ai làm bài tập cho nó hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "M028",
+   "vi_q": "Tại sao máy tính không bao giờ thấy đói?",
+   "vi_a": "Vì nó luôn có sẵn nhiều byte (nghe giống từ 'cắn' trong tiếng Anh)",
+   "en_q": "Why is a computer never hungry?",
+   "en_a": "Because it has plenty of bytes!",
+   "g_en": "Because it only eats chips?",
+   "g_vi": "Vì nó chỉ ăn khoai tây chiên hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "R140",
+   "vi_q": "Tại sao chim lại bay về phương Nam vào mùa đông?",
+   "vi_a": "Vì đi bộ quá xa",
+   "en_q": "Why do birds fly south for the winter?",
+   "en_a": "Walking takes too long",
+   "g_en": "Because they have GPS?",
+   "g_vi": "Vì chúng có GPS hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "R063",
+   "vi_q": "Tại sao con gà trống lại gáy vào buổi sáng?",
+   "vi_a": "Vì nó không có đồng hồ báo thức",
+   "en_q": "Why does a rooster crow in the morning?",
+   "en_a": "Because it has no alarm clock",
+   "g_en": "Because it is hungry?",
+   "g_vi": "Vì nó đói bụng hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "N035",
+   "vi_q": "Đàn chim đậu trên cành, thợ săn bắn cái rằm. Hỏi chết mấy con?",
+   "vi_a": "15 con",
+   "en_q": "",
+   "en_a": "15 (\"rằm\" = the fifteenth)",
+   "g_en": "They all flew away?",
+   "g_vi": "Bay hết rồi hả?",
+   "vi_only": 1,
+   "season": ""
+  },
+  {
+   "id": "R126",
+   "vi_q": "Cái gì nhảy cao hơn tòa nhà 10 tầng?",
+   "vi_a": "Mọi thứ, vì toà nhà đâu biết nhảy",
+   "en_q": "What jumps higher than a 10-story building?",
+   "en_a": "Anything. Buildings can't jump",
+   "g_en": "A kangaroo!",
+   "g_vi": "Con kangaroo!",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "R043",
+   "vi_q": "Vua gọi vợ bằng gì?",
+   "vi_a": "Gọi bằng miệng",
+   "en_q": "What does a king call his wife with?",
+   "en_a": "His mouth",
+   "g_en": "By phone?",
+   "g_vi": "Bằng điện thoại hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "R102",
+   "vi_q": "Nếu ném một hòn đá đỏ xuống Biển Đen thì nó sẽ thành gì?",
+   "vi_a": "Nó sẽ bị ướt",
+   "en_q": "If you throw a red stone into the Black Sea, what does it become?",
+   "en_a": "Wet",
+   "g_en": "It turns purple?",
+   "g_vi": "Nó thành màu tím hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "R090",
+   "vi_q": "Làm thế nào để thả một quả trứng xuống sàn bê tông mà không làm vỡ nó?",
+   "vi_a": "Sàn bê tông rất khó vỡ",
+   "en_q": "How to drop an egg onto a concrete floor without cracking it?",
+   "en_a": "Concrete floors don't crack easily",
+   "g_en": "Use a pillow?",
+   "g_vi": "Lót cái gối hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "N024",
+   "vi_q": "Con gì đầu dê mình ốc?",
+   "vi_a": "Con dốc",
+   "en_q": "",
+   "en_a": "A slope: \"d\" from dê + \"ốc\"",
+   "g_en": "A goat in a shell?",
+   "g_vi": "Con dê chui vỏ ốc hả?",
+   "vi_only": 1,
+   "season": ""
+  },
+  {
+   "id": "N036",
+   "vi_q": "Vì sao hươu cao cổ có cái cổ dài?",
+   "vi_a": "Vì đầu nó ở xa thân quá",
+   "en_q": "Why does a giraffe have such a long neck?",
+   "en_a": "Because its head is so far from its body",
+   "g_en": "To catch the Wi-Fi?",
+   "g_vi": "Để bắt sóng Wi-Fi hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "R089",
+   "vi_q": "Đỉnh núi nào cao nhất thế giới trước khi Everest được phát hiện?",
+   "vi_a": "Vẫn là Everest",
+   "en_q": "What was the highest mountain before Everest was discovered?",
+   "en_a": "Mount Everest",
+   "g_en": "Mount Fuji?",
+   "g_vi": "Núi Phú Sĩ hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "R163",
+   "vi_q": "Tại sao con cá không biết nói?",
+   "vi_a": "Vì nó ngậm nước suốt ngày",
+   "en_q": "Why can't fish talk?",
+   "en_a": "Because their mouth is always full of water",
+   "g_en": "Because it is shy?",
+   "g_vi": "Vì nó nhút nhát hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "R106",
+   "vi_q": "Làm sao để đặt một con voi vào tủ lạnh trong 3 bước?",
+   "vi_a": "Mở tủ, cho voi vào, đóng tủ",
+   "en_q": "How do you put an elephant in a fridge in 3 steps?",
+   "en_a": "Open it, put it in, close it",
+   "g_en": "Buy a bigger fridge?",
+   "g_vi": "Mua tủ lạnh to hơn hả?",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "N034",
+   "vi_q": "Sở thú bị cháy, con gì chạy ra đầu tiên?",
+   "vi_a": "Con người",
+   "en_q": "The zoo is on fire. Which animal runs out first?",
+   "en_a": "The humans",
+   "g_en": "The cheetah!",
+   "g_vi": "Con báo!",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "N100",
+   "vi_q": "Trước khi lên giường, thứ cuối cùng bạn nhấc ra là gì?",
+   "vi_a": "Đôi chân khỏi sàn nhà",
+   "en_q": "What is the last thing you take off before getting into bed?",
+   "en_a": "Your feet off the floor",
+   "g_en": "My socks!",
+   "g_vi": "Đôi tất!",
+   "vi_only": 0,
+   "season": ""
+  },
+  {
+   "id": "M033",
+   "vi_q": "Tại sao con gà mái lại băng qua đường?",
+   "vi_a": "Để sang bên kia đường",
+   "en_q": "Why did the chicken cross the road?",
+   "en_a": "To get to the other side!",
+   "g_en": "To buy some corn?",
+   "g_vi": "Để đi mua bắp hả?",
    "vi_only": 0,
    "season": ""
   }
@@ -2938,226 +2850,34 @@
   "M011",
   "M013",
   "M017",
-  {
-   "id": "R043",
-   "vi_q": "Vua gọi vợ bằng gì?",
-   "vi_a": "Gọi bằng miệng",
-   "en_q": "What does a king call his wife with?",
-   "en_a": "His mouth",
-   "g_en": "By phone?",
-   "g_vi": "Bằng điện thoại hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "R063",
-   "vi_q": "Tại sao con gà trống lại gáy vào buổi sáng?",
-   "vi_a": "Vì nó không có đồng hồ báo thức",
-   "en_q": "Why does a rooster crow in the morning?",
-   "en_a": "Because it has no alarm clock",
-   "g_en": "Because it is hungry?",
-   "g_vi": "Vì nó đói bụng hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "R089",
-   "vi_q": "Đỉnh núi nào cao nhất thế giới trước khi Everest được phát hiện?",
-   "vi_a": "Vẫn là Everest",
-   "en_q": "What was the highest mountain before Everest was discovered?",
-   "en_a": "Mount Everest",
-   "g_en": "Mount Fuji?",
-   "g_vi": "Núi Phú Sĩ hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "R090",
-   "vi_q": "Làm thế nào để thả một quả trứng xuống sàn bê tông mà không làm vỡ nó?",
-   "vi_a": "Sàn bê tông rất khó vỡ",
-   "en_q": "How to drop an egg onto a concrete floor without cracking it?",
-   "en_a": "Concrete floors don't crack easily",
-   "g_en": "Use a pillow?",
-   "g_vi": "Lót cái gối hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "R102",
-   "vi_q": "Nếu ném một hòn đá đỏ xuống Biển Đen thì nó sẽ thành gì?",
-   "vi_a": "Nó sẽ bị ướt",
-   "en_q": "If you throw a red stone into the Black Sea, what does it become?",
-   "en_a": "Wet",
-   "g_en": "It turns purple?",
-   "g_vi": "Nó thành màu tím hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "R105",
-   "vi_q": "Một người lái xe tải đi ngược chiều trên đường một chiều nhưng cảnh sát không bắt, tại sao?",
-   "vi_a": "Vì anh ta đang đi bộ",
-   "en_q": "A truck driver goes the wrong way down a one-way street past police. Why isn't he stopped?",
-   "en_a": "He was walking",
-   "g_en": "The police were sleeping?",
-   "g_vi": "Cảnh sát ngủ gật hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "R106",
-   "vi_q": "Làm sao để đặt một con voi vào tủ lạnh trong 3 bước?",
-   "vi_a": "Mở tủ, cho voi vào, đóng tủ",
-   "en_q": "How do you put an elephant in a fridge in 3 steps?",
-   "en_a": "Open it, put it in, close it",
-   "g_en": "Buy a bigger fridge?",
-   "g_vi": "Mua tủ lạnh to hơn hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "R126",
-   "vi_q": "Cái gì nhảy cao hơn tòa nhà 10 tầng?",
-   "vi_a": "Mọi thứ, vì toà nhà đâu biết nhảy",
-   "en_q": "What jumps higher than a 10-story building?",
-   "en_a": "Anything. Buildings can't jump",
-   "g_en": "A kangaroo!",
-   "g_vi": "Con kangaroo!",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "R140",
-   "vi_q": "Tại sao chim lại bay về phương Nam vào mùa đông?",
-   "vi_a": "Vì đi bộ quá xa",
-   "en_q": "Why do birds fly south for the winter?",
-   "en_a": "Walking takes too long",
-   "g_en": "Because they have GPS?",
-   "g_vi": "Vì chúng có GPS hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "R163",
-   "vi_q": "Tại sao con cá không biết nói?",
-   "vi_a": "Vì nó ngậm nước suốt ngày",
-   "en_q": "Why can't fish talk?",
-   "en_a": "Because their mouth is always full of water",
-   "g_en": "Because it is shy?",
-   "g_vi": "Vì nó nhút nhát hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "N024",
-   "vi_q": "Con gì đầu dê mình ốc?",
-   "vi_a": "Con dốc",
-   "en_q": "",
-   "en_a": "A slope: \"d\" from dê + \"ốc\"",
-   "g_en": "A goat in a shell?",
-   "g_vi": "Con dê chui vỏ ốc hả?",
-   "vi_only": 1,
-   "season": ""
-  },
-  {
-   "id": "N034",
-   "vi_q": "Sở thú bị cháy, con gì chạy ra đầu tiên?",
-   "vi_a": "Con người",
-   "en_q": "The zoo is on fire. Which animal runs out first?",
-   "en_a": "The humans",
-   "g_en": "The cheetah!",
-   "g_vi": "Con báo!",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "N035",
-   "vi_q": "Đàn chim đậu trên cành, thợ săn bắn cái rằm. Hỏi chết mấy con?",
-   "vi_a": "15 con",
-   "en_q": "",
-   "en_a": "15 (\"rằm\" = the fifteenth)",
-   "g_en": "They all flew away?",
-   "g_vi": "Bay hết rồi hả?",
-   "vi_only": 1,
-   "season": ""
-  },
-  {
-   "id": "N036",
-   "vi_q": "Vì sao hươu cao cổ có cái cổ dài?",
-   "vi_a": "Vì đầu nó ở xa thân quá",
-   "en_q": "Why does a giraffe have such a long neck?",
-   "en_a": "Because its head is so far from its body",
-   "g_en": "To catch the Wi-Fi?",
-   "g_vi": "Để bắt sóng Wi-Fi hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "N043",
-   "vi_q": "Câu hỏi nào bạn không bao giờ trả lời \"Rồi\" một cách thật thà được?",
-   "vi_a": "\"Bạn ngủ chưa?\"",
-   "en_q": "What question can you never honestly answer \"yes\" to?",
-   "en_a": "\"Are you asleep?\"",
-   "g_en": "\"Did you do your homework?\"",
-   "g_vi": "\"Con làm bài tập chưa?\" hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "N100",
-   "vi_q": "Trước khi lên giường, thứ cuối cùng bạn nhấc ra là gì?",
-   "vi_a": "Đôi chân khỏi sàn nhà",
-   "en_q": "What is the last thing you take off before getting into bed?",
-   "en_a": "Your feet off the floor",
-   "g_en": "My socks!",
-   "g_vi": "Đôi tất!",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "N109",
-   "vi_q": "Chữ gì mất đầu là hỏi, mất đuôi là trả lời?",
-   "vi_a": "Chữ \"tai\": bỏ đầu còn \"ai\", bỏ đuôi còn \"ta\"",
-   "en_q": "",
-   "en_a": "The word \"tai\": \"ai\" = who, \"ta\" = me",
-   "g_en": "A broken question mark?",
-   "g_vi": "Dấu hỏi bị gãy hả?",
-   "vi_only": 1,
-   "season": ""
-  },
-  {
-   "id": "M027",
-   "vi_q": "Tại sao quyển sách Toán lại buồn?",
-   "vi_a": "Vì nó có quá nhiều vấn đề",
-   "en_q": "Why was the math book sad?",
-   "en_a": "Because it had too many problems!",
-   "g_en": "Because nobody did its homework?",
-   "g_vi": "Vì chẳng ai làm bài tập cho nó hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "M028",
-   "vi_q": "Tại sao máy tính không bao giờ thấy đói?",
-   "vi_a": "Vì nó luôn có sẵn nhiều byte (nghe giống từ 'cắn' trong tiếng Anh)",
-   "en_q": "Why is a computer never hungry?",
-   "en_a": "Because it has plenty of bytes!",
-   "g_en": "Because it only eats chips?",
-   "g_vi": "Vì nó chỉ ăn khoai tây chiên hả?",
-   "vi_only": 0,
-   "season": ""
-  },
-  {
-   "id": "M033",
-   "vi_q": "Tại sao con gà mái lại băng qua đường?",
-   "vi_a": "Để sang bên kia đường",
-   "en_q": "Why did the chicken cross the road?",
-   "en_a": "To get to the other side!",
-   "g_en": "To buy some corn?",
-   "g_vi": "Để đi mua bắp hả?",
-   "vi_only": 0,
-   "season": ""
-  }
+  "K001",
+  "K002",
+  "K004",
+  "K005",
+  "K009",
+  "K012",
+  "K014",
+  "K016",
+  "K017",
+  "K019",
+  "K021",
+  "K028",
+  "K029",
+  "K030",
+  "K031",
+  "K033",
+  "K035",
+  "K036",
+  "K037",
+  "K038",
+  "K040",
+  "K041",
+  "K042",
+  "K043",
+  "K044",
+  "K045",
+  "K046",
+  "K048"
  ],
  "emoji": [
   {
