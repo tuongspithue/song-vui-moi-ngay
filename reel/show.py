@@ -391,6 +391,7 @@ def make_meo(th, out, D):
     t_rv = t_bz + 0.5; tr.put(sfx_ting(), t_rv); tr.put(sfx_win(), t_rv + 0.05)
     e = tr.put(a1, t_rv - 0.35, 'cat'); e = tr.put(a2, max(e, t_rv + 0.6) + 0.1, 'bot')
     t_end = e + 0.1; tr.put(lg * 0.9, t_end, 'cat'); total = t_end + 2.5
+    tr.put(music.calm_bgm(total, tr.speak, seed=4), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, f'MÈO ĐỐ · TẬP {C + 1}', '😺', total, env, tr.speak)
     q_card = card(r['vi_q'], '' if vo else r['en_q'], th[0], th[1], th[4], th[5], th[6], tail='left')
@@ -970,6 +971,7 @@ def _single(th, out, title, emoji, ask_text, qmain, qsub, amain, asub, a_vi, a_e
     t_rv = t_cd + think; tr.put(sfx_ting(), t_rv); tr.put(sfx_win(), t_rv + 0.05)
     e = tr.put(a1, t_rv + 0.1, 'cat'); e = tr.put(a2, e + 0.1, 'bot')
     t_end = e + 0.1; tr.put(lg * 0.9, t_end, 'cat'); total = t_end + 2.5
+    tr.put(music.calm_bgm(total, tr.speak, seed=3), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, f'{title} · TẬP {C + 1}', emoji, total, env, tr.speak)
     q_card = card(qmain, qsub, th[0], th[1], th[4], th[5], th[6], tail='left')
@@ -1119,6 +1121,7 @@ def make_vuatv(th, out, D):
     s2['rv'] = s2['cd'] + T2; tr.put(sfx_ting(), s2['rv'])
     outv = say('Ai giải được, gõ đáp án vào bình luận nhé!', CAT_VOICES, 'out', '+6%', '+22Hz')
     e = tr.put(outv, s2['rv'] + 0.2, 'cat'); tr.put(get_laugh(C, 1.6) * 0.8, e, 'cat'); t_end = s2['rv'] + 0.1; total = e + 1.9
+    tr.put(music.calm_bgm(total, tr.speak, seed=2), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, 'VUA TIẾNG VIỆT', '👑', total, env, tr.speak)
     c1 = card(q_main, q_sub, th[0], th[1], th[4], th[5], th[6], tail='left', top=q_top, maxh=700, max_size=76)
@@ -1183,6 +1186,7 @@ def make_emoji(th, out, D):
     t_rv = t_cd + THINK; tr.put(sfx_ting(), t_rv); tr.put(sfx_win(), t_rv + 0.05)
     e = tr.put(a1, t_rv + 0.25, 'cat'); e = tr.put(a2, e + 0.15, 'bot')
     t_end = e; tr.put(get_laugh(C, 1.8) * 0.8, t_end, 'cat'); total = t_end + 1.9
+    tr.put(music.calm_bgm(total, tr.speak, seed=1), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, f'ĐUỔI HÌNH BẮT CHỮ · TẬP {C + 1}', '🧩', total, env, tr.speak)
     chip = pill(f"{kv} · {len(words)} tiếng  ·  {ke}", 30, '#FFFFFF', th[5])
@@ -1259,6 +1263,7 @@ def _append_cta(out, th):
     a = say('Thích thử thách mỗi ngày? Bấm theo dõi Sống vui mỗi ngày nhé!', CAT_VOICES, 'cta', '+6%', '+22Hz')
     b = say('Follow us for a new challenge every day!', BOT_VOICES, 'ctab', '+0%', '-6Hz', robot=True)
     tr.put(sfx_pop(), 0.0); e = tr.put(a, 0.2, 'cat'); e = tr.put(b, e + 0.1, 'bot'); total = e + 1.3
+    tr.put(music.calm_bgm(total, tr.speak, seed=2), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, 'SỐNG VUI MỖI NGÀY', '🔔', total, env, tr.speak)
     c = card('Theo dõi Sống vui mỗi ngày', 'Follow for a new challenge every day!', th[0], th[1], th[4], th[5], th[6], maxh=520)

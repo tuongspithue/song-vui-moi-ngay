@@ -137,6 +137,18 @@ def tuan_bgm(total, speak, gain=0.22):
     return out * (1 - 0.55 * mask) * gain
 
 
+def calm_bgm(total, speak, gain=0.14, seed=3):
+    """Nhạc nền nhẹ nhàng, vui tai cho các loạt câu đố (nhỏ hơn để không át tiếng đếm giờ); hạ nhỏ khi có người nói, vào/ra êm."""
+    x = section(total, 100, False, 0, 1, False, seed=seed)[:int(total * SR)]
+    out = np.concatenate([x, np.zeros(max(0, int(total * SR) - len(x)))]); n = len(out); fi, fo = int(0.6 * SR), int(1.5 * SR)
+    out[:fi] *= np.linspace(0, 1, fi); out[-fo:] *= np.linspace(1, 0, fo)
+    mask = np.zeros(n)
+    for who in speak:
+        for a, b in speak[who]: mask[int(a * SR):int(b * SR)] = 1
+    k = int(0.08 * SR); mask = np.convolve(mask, np.ones(k) / k, 'same')
+    return out * (1 - 0.6 * mask) * gain
+
+
 def acc_ticks(sec, final=False):
     """Tiếng đếm dồn dập: tích tắc nhanh dần, tiếng bíp cao dần ở 3 giây cuối. final=True (màn cuối): thêm tiếng tim đập và tiếng vút căng thẳng."""
     out = np.zeros(int(SR * sec)); t, k = 0.15, 0
