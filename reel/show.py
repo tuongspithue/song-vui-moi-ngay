@@ -793,6 +793,53 @@ DUNGSAI = [
     ('Bộ xương cá mập làm bằng sụn.', "A shark's skeleton is made of cartilage.", True, 'Cá mập không có xương cứng mà có xương sụn nhẹ và dẻo.', 'Sharks have light, flexible cartilage instead of hard bone.'),
     ('Chuột túi con mới sinh chỉ nhỏ cỡ một hạt đậu.', 'A newborn kangaroo is only about the size of a bean.', True, 'Chuột túi con mới sinh dài khoảng 2 cm rồi bò vào túi mẹ.', "A newborn is about 2 cm long and crawls into its mother's pouch."),
     ('Trống đồng Đông Sơn là biểu tượng của nền văn hoá Đông Sơn.', 'The Dong Son bronze drum is a symbol of the Dong Son culture.', True, 'Trống đồng có hoa văn mặt trời, chim Lạc và cảnh sinh hoạt.', 'The drums show a sun pattern, Lac birds and scenes of daily life.'),
+    ('Một ngày trên Sao Kim dài hơn một năm trên Sao Kim.', 'A day on Venus is longer than a year on Venus.', True, 'Sao Kim tự quay rất chậm, mất khoảng 243 ngày Trái Đất cho một vòng.', 'Venus spins so slowly that one turn takes about 243 Earth days.'),
+    ('Sao Hải Vương có gió thổi nhanh hơn tốc độ âm thanh trên Trái Đất.', 'Neptune has winds faster than the speed of sound on Earth.', True, 'Gió trên Sao Hải Vương có thể gần 2.000 km mỗi giờ.', "Neptune's winds can approach 2,000 km per hour."),
+    ('Mặt Trời chiếm hơn 99% khối lượng của cả Hệ Mặt Trời.', "The Sun makes up over 99% of the Solar System's mass.", True, 'Tất cả các hành tinh cộng lại chưa đến 1%.', 'All the planets together make up less than 1%.'),
+    ('Mặt Trăng đang xa dần Trái Đất mỗi năm khoảng bốn xăng-ti-mét.', 'The Moon moves about four centimetres further from Earth each year.', True, 'Nó đang rất chậm rãi rời xa chúng ta.', 'It is drifting away slowly but surely.'),
+    ('Dấu chân phi hành gia trên Mặt Trăng có thể còn nguyên hàng triệu năm.', "Astronauts' footprints on the Moon could last millions of years.", True, 'Trên Mặt Trăng không có gió hay mưa để xóa chúng.', 'There is no wind or rain on the Moon to wipe them away.'),
+    ('Sét nóng hơn bề mặt Mặt Trời.', 'Lightning is hotter than the surface of the Sun.', True, 'Tia sét có thể lên tới khoảng 30.000 độ C.', 'A lightning bolt can reach about 30,000 degrees Celsius.'),
+    ('Bông tuyết thường có sáu cạnh.', 'Snowflakes usually have six sides.', True, 'Cách các phân tử nước xếp khi đóng băng tạo ra hình sáu cạnh.', 'The way water molecules freeze together makes six-sided shapes.'),
+    ('Cầu vồng thật ra là một vòng tròn đầy đủ.', 'A rainbow is really a full circle.', True, 'Từ mặt đất ta chỉ thấy được nửa vòng tròn.', 'From the ground we see only half of it.'),
+    ('Ngày thời khủng long ngắn hơn 24 giờ.', 'A day in the time of the dinosaurs was shorter than 24 hours.', True, 'Trái Đất quay chậm dần nên ngày dài dần ra.', 'Earth keeps slowing down, so days grow longer.'),
+    ('Nhật thực toàn phần xảy ra được vì Mặt Trời và Mặt Trăng trông to gần bằng nhau trên bầu trời.', 'Total solar eclipses happen because the Sun and Moon look about the same size in the sky.', True, 'Mặt Trời to gấp ~400 lần nhưng cũng xa gấp ~400 lần.', 'The Sun is ~400 times bigger but also ~400 times further.'),
+    ('Gấu Bắc Cực có bộ lông trong suốt, không phải màu trắng.', 'Polar bear fur is actually clear, not white.', True, 'Lông rỗng phản chiếu ánh sáng nên trông trắng, còn da gấu màu đen.', 'Hollow hairs scatter light so they look white; the skin is black.'),
+    ('Hà mã tiết ra chất màu đỏ cam giúp chống nắng cho da.', 'Hippos make a red-orange liquid that helps protect their skin from the sun.', True, 'Chất này còn giúp ngăn vi khuẩn.', 'It also helps block germs.'),
+    ('Hươu cao cổ có lưỡi màu xanh đen.', "A giraffe's tongue is bluish-black.", True, 'Màu sẫm giúp lưỡi không bị cháy nắng khi ăn lá trên cao.', 'The dark colour protects it from sunburn.'),
+    ('Dấu vân tay của gấu túi koala gần giống dấu vân tay người.', 'Koala fingerprints look almost like human ones.', True, 'Chúng giống đến mức khó phân biệt dưới kính hiển vi.', 'They are hard to tell apart under a microscope.'),
+    ('Ong mật nhảy múa để chỉ cho đồng bọn chỗ có hoa.', 'Honeybees dance to show friends where the flowers are.', True, 'Điệu nhảy cho biết cả hướng lẫn khoảng cách.', 'The dance shows both direction and distance.'),
+    ('Sao biển không có bộ não.', 'Starfish have no brain.', True, 'Chúng chỉ có mạng lưới dây thần kinh chạy khắp cơ thể.', 'They have a network of nerves instead.'),
+    ('Cá voi xanh lớn hơn cả khủng long lớn nhất từng biết.', 'The blue whale is bigger than any dinosaur we know of.', True, 'Nó là loài vật lớn nhất từng sống trên Trái Đất.', 'It is the largest animal ever to have lived.'),
+    ('Con quạ có thể nhận ra khuôn mặt người.', 'Crows can recognise human faces.', True, 'Quạ còn nhớ mặt người trêu chọc chúng trong nhiều năm.', 'They remember people who were unkind to them for years.'),
+    ('Rùa biển tìm về bãi biển nơi mình nở nhờ từ trường của Trái Đất.', "Sea turtles find their birth beach using Earth's magnetic field.", True, 'Chúng như mang theo một chiếc la bàn trong người.', 'They carry a kind of built-in compass.'),
+    ('Cá mập xuất hiện trước cả những cái cây đầu tiên trên Trái Đất.', 'Sharks appeared before the first trees on Earth.', True, 'Tổ tiên cá mập có mặt từ hơn 400 triệu năm trước.', 'Their ancestors date back over 400 million years.'),
+    ('Gián có thể sống thêm nhiều ngày sau khi mất đầu.', 'A cockroach can live for days after losing its head.', True, 'Nó thở qua các lỗ nhỏ trên thân nên chưa chết ngay.', 'It breathes through tiny holes in its body.'),
+    ('Chuồn chuồn đã bay lượn từ trước thời khủng long.', 'Dragonflies were flying before the dinosaurs.', True, 'Tổ tiên của chuồn chuồn có hơn 300 triệu năm tuổi.', 'Their ancestors are over 300 million years old.'),
+    ('Sâu bướm gần như tan thành chất lỏng bên trong kén trước khi thành bướm.', 'A caterpillar almost melts into liquid inside its cocoon before becoming a butterfly.', True, 'Sau đó cơ thể mới được tạo lại từ chất lỏng ấy.', 'Then a new body is built from it.'),
+    ('Cá ngựa đực là bên mang thai.', 'The male seahorse is the one that gets pregnant.', True, 'Cá ngựa cái đẻ trứng vào túi của cá đực.', "The female lays her eggs in the male's pouch."),
+    ('Mắt của mực khổng lồ to bằng cái đĩa ăn cơm.', "A giant squid's eye is as big as a dinner plate.", True, 'Đó là một trong những đôi mắt lớn nhất của mọi loài vật.', 'It is one of the largest eyes in the animal world.'),
+    ('Dâu tây có hạt nằm ở bên ngoài quả.', 'A strawberry has its seeds on the outside.', True, 'Những chấm nhỏ trên vỏ dâu chính là các hạt.', 'Those little dots are the seeds.'),
+    ('Ban đầu cà rốt thường có màu tím hoặc vàng.', 'Carrots were originally often purple or yellow.', True, 'Màu cam trở nên phổ biến về sau này.', 'Orange became popular later.'),
+    ('Người Maya và Aztec từng dùng hạt ca cao làm tiền.', 'The Maya and Aztecs used cacao beans as money.', True, 'Hạt ca cao là nguyên liệu làm sô-cô-la.', 'Cacao beans are what chocolate is made from.'),
+    ('Quả dứa mọc trên một cây cao như cây dừa.', 'Pineapples grow on tall trees like coconuts.', False, 'Dứa mọc sát mặt đất, trên một bụi cây thấp.', 'Pineapples grow close to the ground on a low plant.'),
+    ('Nải chuối mọc chúc xuống đất.', 'Banana bunches hang pointing down at the ground.', False, 'Buồng chuối quay ngược lên trời, vòng cong hướng lên.', 'Banana fingers curve upward toward the sky.'),
+    ('Bàn phím QWERTY sinh ra để người ta gõ nhanh nhất có thể.', 'The QWERTY keyboard was made so people could type as fast as possible.', False, 'Nó được thiết kế để các thanh chữ của máy đánh chữ ít bị kẹt.', 'It was designed to stop typewriter bars jamming.'),
+    ('Chiếc chuột máy tính đầu tiên có vỏ bằng gỗ.', 'The first computer mouse had a wooden shell.', True, 'Nó ra đời từ những năm 1960 và chỉ có một nút bấm.', 'It appeared in the 1960s with just one button.'),
+    ('Công ty Google lúc mới ra đời có tên là BackRub.', 'Google was originally called BackRub.', True, 'Cái tên Google được đổi ngay sau đó.', 'The name was changed soon afterwards.'),
+    ('Từ robot trong tiếng Anh bắt nguồn từ tiếng Séc, nghĩa là lao động cưỡng bức.', 'The word robot comes from a Czech word meaning forced labour.', True, 'Nó xuất hiện lần đầu trong một vở kịch thế kỷ 20.', 'It first appeared in a 20th-century play.'),
+    ('Hang Sơn Đoòng đủ lớn để chứa cả một dãy phố nhà cao tầng.', 'Son Doong Cave is big enough to hold a whole city block of tall buildings.', True, 'Bên trong hang còn có sông ngầm và cả rừng cây.', 'Inside there is an underground river and even a jungle.'),
+    ('Địa đạo Vịnh Mốc từng có em bé chào đời dưới lòng đất.', 'Babies were born inside the Vinh Moc Tunnels.', True, 'Cả làng từng sống dưới lòng đất, có cả phòng sinh.', 'A whole village lived underground, even with a birthing room.'),
+    ('Bãi biển Cửa Tùng ở Quảng Trị được mệnh danh là nữ hoàng của các bãi tắm.', 'Cua Tung Beach in Quang Tri is called the queen of beaches.', True, 'Nơi đây nổi tiếng với nước trong xanh và cát vàng mịn.', 'It is known for clear blue water and fine golden sand.'),
+    ('Cái tên Việt Nam chính thức xuất hiện từ thời vua Gia Long.', 'The name Viet Nam became official under Emperor Gia Long.', True, 'Đó là vào năm 1804.', 'That was in 1804.'),
+    ('Việt Nam là nước xuất khẩu cà phê lớn thứ hai thế giới.', "Vietnam is the world's second-largest coffee exporter.", True, 'Cà phê là một trong những nông sản nổi tiếng của nước ta.', 'Coffee is one of our best-known crops.'),
+    ('Tim người đập khoảng một trăm nghìn lần mỗi ngày.', 'The human heart beats about a hundred thousand times a day.', True, 'Nó không nghỉ ngay cả khi bạn ngủ.', 'It never rests, even while you sleep.'),
+    ('Bộ não chỉ nặng khoảng 2% cơ thể nhưng dùng tới 20% năng lượng.', 'The brain is only about 2% of your weight but uses about 20% of your energy.', True, 'Nó làm việc suốt ngày đêm.', 'It works around the clock.'),
+    ('Mỗi người có một dấu lưỡi riêng, giống như dấu vân tay.', 'Everyone has a unique tongue print, just like a fingerprint.', True, 'Hình dạng và hoa văn lưỡi của mỗi người đều khác nhau.', "Each tongue's shape and pattern is different."),
+    ('Da là cơ quan lớn nhất trên cơ thể người.', 'Skin is the largest organ of the human body.', True, 'Da nặng vài ký và bao phủ khắp cơ thể.', 'It weighs a few kilos and covers the whole body.'),
+    ('Có thể có mưa kim cương trên Sao Thiên Vương và Sao Hải Vương.', 'It may rain diamonds on Uranus and Neptune.', True, 'Các nhà khoa học cho rằng áp suất khổng lồ ép cacbon thành kim cương.', 'Scientists think huge pressure squeezes carbon into diamonds.'),
+    ('Hoa hướng dương non quay theo Mặt Trời suốt ngày.', 'Young sunflowers turn to follow the Sun all day.', True, 'Chúng xoay từ hướng đông sang tây rồi lại quay về.', 'They swing from east to west, then reset overnight.'),
+    ('Chuối chứa một chút chất phóng xạ tự nhiên, hoàn toàn vô hại.', 'Bananas contain a tiny amount of natural radioactivity, completely harmless.', True, 'Là do trong chuối có kali, một nguyên tố rất cần cho cơ thể.', 'It comes from potassium, which our bodies need.'),
+    ('Cây tre là loài cây mọc nhanh nhất thế giới, có loài cao thêm gần một mét mỗi ngày.', 'Some bamboo grows almost a metre in a single day.', True, 'Một số loài tre có tốc độ mọc nhanh kỷ lục.', 'Some bamboo species hold growth records.')
 ]
 ANH10 = [  # (nghĩa tiếng Việt, câu tiếng Anh, ghi chú)
     ("Bạn khỏe không?", "How are you?", ""), ("Cảm ơn bạn rất nhiều", "Thank you very much", ""), ("Xin lỗi, tôi đến muộn", "Sorry, I am late", ""),
@@ -1030,8 +1077,12 @@ def _vn_days():
     return int((time.time() + 7 * 3600) // 86400) - int(time.mktime(time.strptime('2026-11-18', '%Y-%m-%d')) // 86400)
 
 
+DS_OFF = set([9, 10, 20, 23, 34, 47, 48, 49, 50, 51, 60, 61, 62, 63, 64, 65, 66, 70, 71, 86, 87, 88, 92, 93, 94, 95, 96, 97, 98, 99, 100, 104, 108, 109, 110, 115, 116, 118])  # câu khô khan, không còn được chọn (giữ chỉ số để lịch sử cũ không lệch)
+DS_ON = [i for i in range(len(DUNGSAI)) if i not in DS_OFF]
+
+
 def make_dungsai(th, out, D):
-    _k = int(os.environ.get('RID') or (_vn_days() // 3 if os.environ.get('ROT') else KC)); i = spread_idx('ds', DUNGSAI, _k) if not os.environ.get('RID') else _k % len(DUNGSAI)
+    _k = int(os.environ.get('RID') or (_vn_days() // 3 if os.environ.get('ROT') else KC)); i = DS_ON[spread_idx('ds', DS_ON, _k)] if not os.environ.get('RID') else _k % len(DUNGSAI)
     vi, en, ok, ev, ee = DUNGSAI[i]
     ans = 'ĐÚNG' if ok else 'SAI'; ae = 'TRUE' if ok else 'FALSE'
     cap = (f"🤔 Đúng hay Sai? {vi}\n🤔 True or False? {en}\n\n⏱️ Bạn đoán mấy giây? Gõ ĐÚNG hoặc SAI trong bình luận!\n\n"
