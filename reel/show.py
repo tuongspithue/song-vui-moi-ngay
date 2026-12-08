@@ -1084,7 +1084,7 @@ def make_quyluat(th, out, D):
            "#SongVuiMoiNgay #QuyLuat #IQ #BrainTeaser #DoVui")
     global _HK; _HK = 'quyluat'
     return _single(th, out, 'QUY LUẬT NÀO ĐÂY?', '🔢', f'Quy luật nào đây? Mức {lv} trên 5. {nd}: {spoken}. {nx} tiếp theo là gì?', shown, f'Level {lv}/5 · What comes next?', str(ans), f'Quy luật: {rule}', f'{nx} tiếp theo là {ans}. Quy luật: {rule}.',
-                   f'The next one is {ans}!', min(THINK + 4, 12.0), cap, f'ql-{seq[0]}-{ans}', afg='#0B6B3A', header='ĐÁP ÁN · QUY LUẬT', top=f'{nx} tiếp theo?')
+                   f'The next one is {ans}!', min(THINK + 2, 10.0), cap, f'ql-{seq[0]}-{ans}', afg='#0B6B3A', header='ĐÁP ÁN · QUY LUẬT', top=f'{nx} tiếp theo?')
 
 
 def make_tienganh(th, out, D):
