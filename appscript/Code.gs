@@ -8,15 +8,15 @@
 var CFG = {
   GH_REPO: 'tuongspithue/song-vui-moi-ngay',
   WEEKDAY_TIMES: [[6, 30], [11, 45], [16, 30], [19, 30]],              // Thứ 2-6: 4 tin
-  WEEKEND_TIMES: [[6, 30], [11, 45], [16, 30], [19, 30], [21, 0]],     // Thứ 7, Chủ nhật: 5 tin
+  WEEKEND_TIMES: [[6, 30], [7, 30], [11, 45], [16, 30], [19, 30]],     // Thứ 7, Chủ nhật: 5 tin
   WEEK_PLAN: [
     ['quyluat', 'meo', 'odd', 'emoji'],
     ['vuatv', 'tienganh', 'emoji', 'odd'],
     ['vuatv', 'quyluat', 'odd', 'emoji'],
     ['meo', 'dungsai', 'odd', 'tienganh'],
     ['tienganh', 'vuatv', 'odd', 'emoji'],
-    ['quyluat', 'meo', 'emoji', 'odd', 'dungsai'],
-    ['dungsai', 'vuatv', 'quyluat', 'tienganh', 'meo']
+    ['quyluat', 'dungsai', 'meo', 'emoji', 'odd'],
+    ['dungsai', 'meo', 'vuatv', 'quyluat', 'tienganh']
   ],   // 30 tin/tuần, Thứ 2 ... Chủ nhật (khớp reel/show.py)
   EPOCH: '2026-11-23',                    // một ngày Thứ Hai
   THINK: 8,                               // số giây cho người xem suy nghĩ (4-12)

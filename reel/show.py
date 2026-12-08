@@ -45,7 +45,7 @@ ODD_PAIRS = [
 ]
 
 
-# Lịch tuần 30 bài (từ 9/12): Thứ 2-6 mỗi ngày 4 bài (6:30, 11:45, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 5 bài (thêm 21:00). Mỗi tuần (theo lượt xem YouTube 9/12): Tìm khác biệt 6, Đuổi hình 5, Vua Tiếng Việt 4, Mèo đố 4, Quy luật 4, 10 giây tiếng Anh 4, Đúng hay Sai 3.
+# Lịch tuần 30 bài (từ 9/12): Thứ 2-6 mỗi ngày 4 bài (6:30, 11:45, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 5 bài (thêm 7:30). Mỗi tuần (theo lượt xem YouTube 9/12): Tìm khác biệt 6, Đuổi hình 5, Vua Tiếng Việt 4, Mèo đố 4, Quy luật 4, 10 giây tiếng Anh 4, Đúng hay Sai 3.
 # Đuổi hình, Tìm khác biệt, tiếng Anh ưu tiên khung 16:30-21:00 (tốt nhất theo thống kê). PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
 WEEK_PLAN = [
     ['quyluat', 'meo', 'odd', 'emoji'],                 # Thứ 2
@@ -53,11 +53,11 @@ WEEK_PLAN = [
     ['vuatv', 'quyluat', 'odd', 'emoji'],               # Thứ 4
     ['meo', 'dungsai', 'odd', 'tienganh'],              # Thứ 5
     ['tienganh', 'vuatv', 'odd', 'emoji'],              # Thứ 6
-    ['quyluat', 'meo', 'emoji', 'odd', 'dungsai'],      # Thứ 7
-    ['dungsai', 'vuatv', 'quyluat', 'tienganh', 'meo'], # Chủ nhật
+    ['quyluat', 'dungsai', 'meo', 'emoji', 'odd'],      # Thứ 7
+    ['dungsai', 'meo', 'vuatv', 'quyluat', 'tienganh'], # Chủ nhật
 ]
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
-DAY_TIMES = [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(6, 30), (11, 45), (16, 30), (19, 30), (21, 0)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
+DAY_TIMES = [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(6, 30), (7, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
 KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt'}
 
 
