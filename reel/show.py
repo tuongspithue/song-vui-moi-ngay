@@ -45,19 +45,19 @@ ODD_PAIRS = [
 ]
 
 
-# Lịch tuần 23 bài (từ 9/12): Thứ 2-6 mỗi ngày 3 bài (6:30, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 4 bài (thêm 11:45). Giờ chọn theo thống kê lượt phát/giữ chân.
-# Đuổi hình và Tìm emoji khác biệt chiếm các khung đẹp nhất (16:30, 19:30). PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
+# Lịch tuần 30 bài (từ 9/12): Thứ 2-6 mỗi ngày 4 bài (6:30, 11:45, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 5 bài (thêm 21:00). Mỗi tuần: Tìm khác biệt 5, Đuổi hình 5, 10 giây tiếng Anh 5, Quy luật 4, Mèo đố 4, Đúng hay Sai 4, Vua Tiếng Việt 3.
+# Đuổi hình, Tìm khác biệt, tiếng Anh ưu tiên khung 16:30-21:00 (tốt nhất theo thống kê). PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
 WEEK_PLAN = [
-    ['tienganh', 'odd', 'emoji'],               # Thứ 2
-    ['quyluat', 'emoji', 'tienganh'],           # Thứ 3
-    ['dungsai', 'odd', 'meo'],                  # Thứ 4
-    ['tienganh', 'emoji', 'odd'],               # Thứ 5
-    ['vuatv', 'emoji', 'odd'],                  # Thứ 6
-    ['meo', 'quyluat', 'tienganh', 'emoji'],    # Thứ 7
-    ['dungsai', 'vuatv', 'quyluat', 'odd'],     # Chủ nhật
+    ['quyluat', 'meo', 'odd', 'emoji'],                 # Thứ 2
+    ['dungsai', 'tienganh', 'emoji', 'odd'],            # Thứ 3
+    ['vuatv', 'quyluat', 'tienganh', 'emoji'],          # Thứ 4
+    ['meo', 'dungsai', 'odd', 'tienganh'],              # Thứ 5
+    ['tienganh', 'vuatv', 'odd', 'emoji'],              # Thứ 6
+    ['quyluat', 'meo', 'emoji', 'odd', 'dungsai'],      # Thứ 7
+    ['dungsai', 'vuatv', 'quyluat', 'tienganh', 'meo'], # Chủ nhật
 ]
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
-DAY_TIMES = [[(6, 30), (16, 30), (19, 30)]] * 5 + [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
+DAY_TIMES = [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(6, 30), (11, 45), (16, 30), (19, 30), (21, 0)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
 KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt'}
 
 
