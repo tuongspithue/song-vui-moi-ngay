@@ -488,11 +488,11 @@ def make_odd(th, out, D):
     audio, env = tr.mix(total)
     st = Stage(th, f'TÌM EMOJI KHÁC BIỆT · TẬP {C + 1}', '🔍', total, env, tr.speak, char_y=1460, char_size=190)
     sub = pill('Bạn tìm ra trong vài giây?  Can you spot it?', 28, '#FFFFFF', th[5])
-    GX, GY, GS = 100, 395, 880
+    GX, GY, GS = 70, 385, 940
     panel = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); ImageDraw.Draw(panel).rounded_rectangle((0, 0, GS + 59, GS + 59), 50, fill=(255, 255, 255, 215))
     lab = M.font(th[0], 26, th[1])
     for li, lv in enumerate(levels):
-        n = lv['n']; cs = GS / n; sz = int(cs * 0.78)
+        n = lv['n']; cs = GS / n; sz = int(cs * 0.94)
         lv['cs'], lv['sz'] = cs, sz
         full = Image.new('RGBA', (GS, GS), (0, 0, 0, 0))
         for r in range(n):
@@ -532,8 +532,8 @@ def make_odd(th, out, D):
                 d = ImageDraw.Draw(im); rr = cs * (0.62 + 0.08 * math.sin(v * 12)); d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline='#FF3B30', width=10)
                 M.paste_emoji(im, lv['b'], cx, cy, int(sz * (1 + 0.35 * ease_back(v / 0.25))))
             d = ImageDraw.Draw(im); left = max(0, 1 - max(0, t - lv['cdstart']) / lv['dur'])  # thanh thời gian
-            d.rounded_rectangle((GX, 1298, GX + GS, 1322), 12, fill=(255, 255, 255, 150))
-            if left > 0: d.rounded_rectangle((GX, 1298, GX + max(24, GS * left), 1322), 12, fill='#FF3B30' if left < 0.3 else th[6])
+            d.rounded_rectangle((GX, 1337, GX + GS, 1359), 12, fill=(255, 255, 255, 150))
+            if left > 0: d.rounded_rectangle((GX, 1337, GX + max(24, GS * left), 1359), 12, fill='#FF3B30' if left < 0.3 else th[6])
             paste_c(im, lv['tag'], W / 2, 1460 if li < 3 else 1385, 0.6 + 0.4 * ease_back(u / 0.3))
             if li == 3: paste_c(im, hint4, W / 2, 1460, ease_back((u - 0.5) / 0.3))
         else:
@@ -547,7 +547,7 @@ def make_odd(th, out, D):
     encode(draw, total, audio, out, shots=(0.2, L[0]['t0'] + 2, L[0]['t1'] + 0.6, L[1]['t0'] + 2, L[2]['t0'] + 2, L[3]['t0'] + 3, L[3]['t1'] - 0.5, t_end + 1.5))
     bs = lambda x: x.split('|')[0]
     return (f"🔍 Tìm emoji khác biệt: {' · '.join(bs(lv['a']) + bs(lv['b']) if bs(lv['a']) != bs(lv['b']) else bs(lv['a']) for lv in levels)} (4 màn khó dần)\n4 màn khó dần, màn cuối dành cho bạn tự tìm. Tìm ra thì bình luận hàng và cột nhé!\n"
-            "Spot the odd emoji! 4 levels, the last one is all yours. Comment the row and column when you find it!\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + '+' + lv['b'] for lv in levels) + '@%d,%d' % (levels[3]['pos'][1] + 1, levels[3]['pos'][0] + 1)
+            "Spot the odd emoji! 4 levels, the last one is all yours. Comment the row and column when you find it!\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + '+' + lv['b'] for lv in levels) + '@%d,%d,%d' % (levels[3]['pos'][1] + 1, levels[3]['pos'][0] + 1, levels[3]['n'])
 
 # ------------------------------------------------------------------ Câu hỏi của tuần: công bố lời giải màn 4 "Tìm emoji khác biệt" và câu 2 "Vua Tiếng Việt" trong tuần
 def _tuan_items(D):
@@ -557,8 +557,8 @@ def _tuan_items(D):
         cid = str(e.get('id') or '').replace('+cta', ''); k = e.get('kind')
         try:
             if k == 'odd' and '@' in cid:
-                segs, pos = cid[4:].split('@'); a, b = segs.split('-')[-1].split('+'); r, c = pos.split(',')
-                odd.append({'k': 'odd', 'a': a, 'b': b, 'row': int(r), 'col': int(c)})
+                segs, pos = cid[4:].split('@'); a, b = segs.split('-')[-1].split('+'); pp = pos.split(','); r, c = pp[0], pp[1]
+                odd.append({'k': 'odd', 'a': a, 'b': b, 'row': int(r), 'col': int(c), 'n': int(pp[2]) if len(pp) > 2 else 8})
             elif k == 'vuatv' and cid.startswith('vtv-'):
                 q = next((x for x in _vtv_data()['sx'] if x['id'] == cid.split('-')[-1]), None)
                 if q: vtv.append({'k': 'card', 'tag': 'VUA TIẾNG VIỆT', 'emo': '👑', 'ask': f"Vua Tiếng Việt! Chủ đề {q['topic']}.", 'qmain': ' '.join(q['letters']),
@@ -591,7 +591,7 @@ def _tuan_items(D):
 
 
 def make_tuan(th, out, D):
-    items = _tuan_items(D); n_ = len(items); G = 8; GX, GY, GS = 100, 395, 880; cs = GS / G; sz = int(cs * 0.78)
+    items = _tuan_items(D); n_ = len(items); GX, GY, GS = 70, 385, 940
     tr = Track()
     intro = say(hook('tuan').replace('IQ siêu khó', f'IQ {n_} câu siêu khó'), CAT_VOICES, 'in', '+6%', '+22Hz')
     tr.put(sfx_pop(), 0.0); e = tr.put(intro, 0.25, 'cat'); t = e + 0.5; segs = []
@@ -614,12 +614,14 @@ def make_tuan(th, out, D):
     audio, env = tr.mix(total)
     st = Stage(th, f'THỬ THÁCH IQ · {n_} CÂU SIÊU KHÓ', '🧠', total, env, tr.speak, char_y=1460, char_size=190)
     panel = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); ImageDraw.Draw(panel).rounded_rectangle((0, 0, GS + 59, GS + 59), 50, fill=(255, 255, 255, 215))
-    lab = M.font(th[0], 26, th[1]); lay = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); d4 = ImageDraw.Draw(lay)
-    for k in range(G):
-        d4.text((30 + k * cs + cs / 2, 15), str(k + 1), font=lab, fill=th[6], anchor='mm'); d4.text((15, 30 + k * cs + cs / 2), str(k + 1), font=lab, fill=th[6], anchor='mm')
+    lab = M.font(th[0], 26, th[1])
     for i, sg in enumerate(segs):
         it = sg['it']
         if it['k'] == 'odd':
+            G = it.get('n', 8); cs = GS / G; sz = int(cs * 0.94); sg['cs'], sg['sz'] = cs, sz
+            lay = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); d4 = ImageDraw.Draw(lay); sg['lay'] = lay
+            for k in range(G):
+                d4.text((30 + k * cs + cs / 2, 15), str(k + 1), font=lab, fill=th[6], anchor='mm'); d4.text((15, 30 + k * cs + cs / 2), str(k + 1), font=lab, fill=th[6], anchor='mm')
             full = Image.new('RGBA', (GS, GS), (0, 0, 0, 0))
             for r in range(G):
                 for c in range(G): M.paste_emoji(full, it['b'] if (c, r) == (it['col'] - 1, it['row'] - 1) else it['a'], c * cs + cs / 2, r * cs + cs / 2, sz)
@@ -643,14 +645,14 @@ def make_tuan(th, out, D):
             if it['k'] == 'odd':
                 im.alpha_composite(panel, (GX - 30, GY - 30))
                 if t < sg['rv']:
-                    im.alpha_composite(sg['full'], (GX, GY)); im.alpha_composite(lay, (GX - 30, GY - 30))
+                    im.alpha_composite(sg['full'], (GX, GY)); im.alpha_composite(sg['lay'], (GX - 30, GY - 30))
                     if t >= sg['cd']:
-                        left = max(0, 1 - (t - sg['cd']) / sg['NT']); d = ImageDraw.Draw(im); d.rounded_rectangle((GX, 1298, GX + GS, 1322), 12, fill=(255, 255, 255, 150))
-                        if left > 0: d.rounded_rectangle((GX, 1298, GX + max(24, GS * left), 1322), 12, fill='#FF3B30' if left < 0.3 else th[6])
+                        left = max(0, 1 - (t - sg['cd']) / sg['NT']); d = ImageDraw.Draw(im); d.rounded_rectangle((GX, 1337, GX + GS, 1359), 12, fill=(255, 255, 255, 150))
+                        if left > 0: d.rounded_rectangle((GX, 1337, GX + max(24, GS * left), 1359), 12, fill='#FF3B30' if left < 0.3 else th[6])
                         over = '🤔'; cat = '😼'
                 else:
-                    v = t - sg['rv']; im.alpha_composite(sg['dim'], (GX, GY)); im.alpha_composite(lay, (GX - 30, GY - 30))
-                    cx, cy = GX + (it['col'] - 1) * cs + cs / 2, GY + (it['row'] - 1) * cs + cs / 2
+                    v = t - sg['rv']; im.alpha_composite(sg['dim'], (GX, GY)); im.alpha_composite(sg['lay'], (GX - 30, GY - 30))
+                    cs, sz = sg['cs'], sg['sz']; cx, cy = GX + (it['col'] - 1) * cs + cs / 2, GY + (it['row'] - 1) * cs + cs / 2
                     d = ImageDraw.Draw(im); rr = cs * (0.62 + 0.08 * math.sin(v * 12)); d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline='#FF3B30', width=10)
                     M.paste_emoji(im, it['b'], cx, cy, int(sz * (1 + 0.35 * ease_back(v / 0.25))))
                     paste_c(im, sg['res'], W / 2, 1385, ease_back((v - 0.3) / 0.3)); cat = '😸'; over = '👏'
