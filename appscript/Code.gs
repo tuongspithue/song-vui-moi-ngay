@@ -217,7 +217,7 @@ function SETUP_TRIGGERS() {
     var hm = all[k];
     ScriptApp.newTrigger('POST_NOW').timeBased().atHour(hm[0]).nearMinute(hm[1]).everyDays(1).inTimezone('Asia/Ho_Chi_Minh').create();
   });
-  _log('Đã cài ' + Object.keys(all).length + ' mốc giờ: Thứ 2-6 4 tin/ngày, Thứ 7 + Chủ nhật 5 tin/ngày (30 tin/tuần)');
+  _log('Đã cài ' + Object.keys(all).length + ' mốc giờ: Thứ 2-6 3 tin/ngày, Thứ 7 + Chủ nhật 4 tin/ngày (23 tin/tuần)');
 }
 function SHOW_LOG() { Logger.log(_props().getProperty('LOG')); }
 
