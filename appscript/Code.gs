@@ -4,12 +4,13 @@
  *  Các tab: CAU_DO (câu đố + câu Robot đoán sai), EMOJI (đuổi hình bắt chữ), CAU_NOI (câu nói vui, đưa vào chú thích).
  *  Thêm/sửa/xoá dòng thoải mái; bỏ tích cột "Dùng" = tạm không đăng; bot luôn chọn dòng có "Số lần đã đăng" thấp nhất.
  *  Cột "Mùa" (dd/MM-dd/MM, ví dụ 19/11-20/11): dòng đó chỉ đăng trong khoảng ngày ấy và được ưu tiên đăng trước.
- *  Lịch tuần 30 tin: Thứ 2-6 mỗi ngày 4 tin, Thứ 7 và Chủ nhật mỗi ngày 5 tin. 7 loạt (Tìm emoji khác biệt, 10 giây tiếng Anh, Mèo đố, Quy luật nào đây, Đúng hay sai, Đuổi hình bắt chữ, Vua Tiếng Việt) xoay vòng liên tục theo thứ tự tin. Mỗi tin cũng được đăng vào Tin (Story). */
+ *  Lịch tuần 23 tin: Thứ 2-6 mỗi ngày 3 tin, Thứ 7 và Chủ nhật mỗi ngày 4 tin. 7 loạt (Tìm emoji khác biệt, 10 giây tiếng Anh, Mèo đố, Quy luật nào đây, Đúng hay sai, Đuổi hình bắt chữ, Vua Tiếng Việt) xoay vòng liên tục theo thứ tự tin. Mỗi tin cũng được đăng vào Tin (Story). */
 var CFG = {
   GH_REPO: 'tuongspithue/song-vui-moi-ngay',
-  WEEKDAY_TIMES: [[6, 30], [11, 45], [16, 30], [19, 30]],              // Thứ 2-6: 4 tin
-  WEEKEND_TIMES: [[5, 0], [6, 30], [11, 45], [16, 30], [19, 30]],     // Thứ 7, Chủ nhật: 5 tin
-  ROTATION: ['odd', 'tienganh', 'meo', 'quyluat', 'dungsai', 'emoji', 'vuatv'],   // 30 tin/tuần xoay vòng 7 loạt (khớp reel/show.py)
+  WEEKDAY_TIMES: [[6, 30], [16, 30], [19, 30]],                        // Thứ 2-6: 3 tin
+  WEEKEND_TIMES: [[6, 30], [11, 45], [16, 30], [19, 30]],              // Thứ 7, Chủ nhật: 4 tin
+  WEEK_PLAN: [['tienganh', 'odd', 'emoji'], ['quyluat', 'emoji', 'tienganh'], ['dungsai', 'odd', 'meo'], ['tienganh', 'emoji', 'odd'], ['vuatv', 'emoji', 'odd'],
+    ['meo', 'quyluat', 'tienganh', 'emoji'], ['dungsai', 'vuatv', 'quyluat', 'odd']],   // 23 tin/tuần, Thứ 2 ... Chủ nhật (khớp reel/show.py)
   EPOCH: '2026-11-23',                    // một ngày Thứ Hai
   THINK: 8,                               // số giây cho người xem suy nghĩ (4-12)
   EVENT: 'dang_tin'
@@ -152,10 +153,9 @@ function _today() {
   return { day: day, wd: wd, hm: hm, times: wd < 5 ? CFG.WEEKDAY_TIMES : CFG.WEEKEND_TIMES };
 }
 
-/** Loạt của bài thứ idx trong ngày (từ 0): tin thứ n của tuần -> ROTATION[(tuần*30 + n) % 7]. */
+/** Loạt của bài thứ idx trong ngày (từ 0) theo WEEK_PLAN. */
 function _kindAt(day, idx) {
-  var wk = Math.floor(day / 7), wd = ((day % 7) + 7) % 7, n = wd < 5 ? 4 * wd : 20 + 5 * (wd - 5);
-  return CFG.ROTATION[(wk * 30 + n + idx) % CFG.ROTATION.length];
+  return CFG.WEEK_PLAN[((day % 7) + 7) % 7][idx];
 }
 
 /** Loạt ứng với giờ hiện tại (mốc gần nhất của hôm nay, trong 45 phút); null nếu hôm nay không có tin ở giờ này. */
@@ -303,7 +303,7 @@ function _api(op, a) {
     case 'triggers': return ScriptApp.getProjectTriggers().map(function (x) { return { fn: x.getHandlerFunction(), type: String(x.getEventType()) }; });
     case 'setupTriggers': SETUP_TRIGGERS(); return ScriptApp.getProjectTriggers().length;
     case 'log': return JSON.parse(_props().getProperty('LOG') || '[]');
-    case 'info': return { token: !!_props().getProperty('GH_TOKEN'), page: !!_props().getProperty('PAGE_ID'), tz: Session.getScriptTimeZone(), schedule: { weekday: CFG.WEEKDAY_TIMES, weekend: CFG.WEEKEND_TIMES, rotation: CFG.ROTATION, epoch: CFG.EPOCH } };
+    case 'info': return { token: !!_props().getProperty('GH_TOKEN'), page: !!_props().getProperty('PAGE_ID'), tz: Session.getScriptTimeZone(), schedule: { weekday: CFG.WEEKDAY_TIMES, weekend: CFG.WEEKEND_TIMES, plan: CFG.WEEK_PLAN, epoch: CFG.EPOCH } };
   }
   throw new Error('Lệnh không hợp lệ: ' + op);
 }

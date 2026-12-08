@@ -45,18 +45,25 @@ ODD_PAIRS = [
 ]
 
 
-# Lịch tuần: 30 bài = Thứ 2-6 mỗi ngày 4 bài, Thứ 7 và Chủ nhật mỗi ngày 5 bài. 7 loạt xoay vòng liên tục theo thứ tự bài (không loạt nào lặp trong cùng một ngày).
-# PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
-ROTATION = ['odd', 'tienganh', 'meo', 'quyluat', 'dungsai', 'emoji', 'vuatv']
+# Lịch tuần 23 bài (từ 9/12): Thứ 2-6 mỗi ngày 3 bài (6:30, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 4 bài (thêm 11:45). Giờ chọn theo thống kê lượt phát/giữ chân.
+# Đuổi hình và Tìm emoji khác biệt chiếm các khung đẹp nhất (16:30, 19:30). PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
+WEEK_PLAN = [
+    ['tienganh', 'odd', 'emoji'],               # Thứ 2
+    ['quyluat', 'emoji', 'tienganh'],           # Thứ 3
+    ['dungsai', 'odd', 'meo'],                  # Thứ 4
+    ['tienganh', 'emoji', 'odd'],               # Thứ 5
+    ['vuatv', 'emoji', 'odd'],                  # Thứ 6
+    ['meo', 'quyluat', 'tienganh', 'emoji'],    # Thứ 7
+    ['dungsai', 'vuatv', 'quyluat', 'odd'],     # Chủ nhật
+]
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
-DAY_TIMES = [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(5, 0), (6, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
+DAY_TIMES = [[(6, 30), (16, 30), (19, 30)]] * 5 + [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
 KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt'}
 
 
 def slot_kind(day, idx):
     """Loạt của bài thứ idx (từ 0) trong ngày `day` (số ngày kể từ WEEK_EPOCH)."""
-    wk, wd = divmod(day, 7)
-    return ROTATION[(wk * 30 + (4 * wd if wd < 5 else 20 + 5 * (wd - 5)) + idx) % len(ROTATION)]
+    return WEEK_PLAN[day % 7][idx]
 
 
 def _epoch_day():
@@ -969,42 +976,18 @@ def spread_idx(name, items, kc, gap=12):
 
 
 def _ql_pool(k):
-    """Toàn bộ dãy số khác nhau của mức k (đã xáo cố định) để không lặp lại sớm."""
-    P = []
-    if k == 0:
-        for a in range(2, 10):
-            for d in range(2, 8): s = [a + d * i for i in range(5)]; P.append((s[:4], s[4], f'cộng thêm {d} mỗi lần', 1))
-    elif k == 1:
-        for a in range(1, 8):
-            for q in (2, 3, 4, 5):
-                s = [a * q ** i for i in range(5)]
-                if s[4] <= 1500: P.append((s[:4], s[4], f'nhân với {q} mỗi lần', 2))
-    elif k == 2:
-        for a in range(1, 11): s = [(a + i) ** 2 for i in range(5)]; P.append((s[:4], s[4], 'các số chính phương liên tiếp', 3))
-        for a in range(1, 6): s = [(a + i) ** 3 for i in range(5)]; P.append((s[:4], s[4], 'các số lập phương liên tiếp', 3))
-        for a in range(1, 7): s = [(a + i) * (a + i + 1) // 2 for i in range(5)]; P.append((s[:4], s[4], 'các số tam giác liên tiếp (1, 3, 6, 10...)', 3))
-    elif k == 3:
-        for x in range(1, 6):
-            for y in range(2, 10):
-                if x == y: continue
-                s = [x, y]
-                while len(s) < 6: s.append(s[-1] + s[-2])
-                P.append((s[:5], s[5], 'mỗi số bằng tổng hai số đứng trước', 4))
-    else:
-        for a in range(3, 10):
-            for d1 in range(2, 6):
-                for d2 in range(1, 4):
-                    s = [a]
-                    for i in range(5): s.append(s[-1] + (d1 if i % 2 == 0 else -d2))
-                    P.append((s[:5], s[5], f'lần lượt cộng {d1}, trừ {d2}', 5))
-    random.Random(1000 + k).shuffle(P)
-    return P
+    """Kho dãy mức k (0..4), xem reel/ql_pool.py."""
+    import ql_pool
+    return ql_pool.pool(k)
 
 
 def quyluat(seed):
-    """Dãy số theo quy luật, tự tính đáp án: (dãy hiển thị, đáp án, mô tả quy luật, mức khó). Mỗi mức duyệt hết kho dãy rồi mới lặp (≥ 100 ngày)."""
-    k = seed % 5; P = _ql_pool(k)
-    return P[(seed // 5) % len(P)]
+    """Dãy theo quy luật, tự tính đáp án: (dãy hiển thị, đáp án, mô tả quy luật, mức khó). Mức theo PATTERN (mức 1 ít, mức 3-4 nhiều); mỗi mức duyệt hết kho rồi mới lặp."""
+    import ql_pool
+    k = ql_pool.PATTERN[seed % len(ql_pool.PATTERN)] - 1; P = _ql_pool(k)
+    n_k = sum(1 for x in ql_pool.PATTERN if x - 1 == k)
+    c = sum(1 for j in range(seed % len(ql_pool.PATTERN)) if ql_pool.PATTERN[j] - 1 == k)
+    return P[((seed // len(ql_pool.PATTERN)) * n_k + c) % len(P)]
 
 
 def _single(th, out, title, emoji, ask_text, qmain, qsub, amain, asub, a_vi, a_en, think, caption, cid, afg='#0B6B3A', header='ĐÁP ÁN · ANSWER', top=None, bot_slow=False):
@@ -1094,13 +1077,14 @@ def make_dungsai(th, out, D):
 
 def make_quyluat(th, out, D):
     seq, ans, rule, lv = quyluat(int(os.environ.get('RID') or (_vn_days() // 3 if os.environ.get('ROT') else KC)))
+    isnum = all(isinstance(x, int) for x in seq); nd, nx = ('Dãy số', 'Số') if isnum else ('Dãy chữ cái và ký hiệu', 'Phần tử')
     shown = ',  '.join(str(x) for x in seq) + ',  ?'
     spoken = ', '.join(str(x) for x in seq)
-    cap = (f"🔢 Quy luật nào đây? {shown} (mức {lv}/5)\n\n⏱️ Số tiếp theo là gì? Gõ đáp án trong bình luận!\n\n"
+    cap = (f"🔢 Quy luật nào đây? {shown} (mức {lv}/5)\n\n⏱️ {nx} tiếp theo là gì? Gõ đáp án trong bình luận!\n\n"
            "#SongVuiMoiNgay #QuyLuat #IQ #BrainTeaser #DoVui")
     global _HK; _HK = 'quyluat'
-    return _single(th, out, 'QUY LUẬT NÀO ĐÂY?', '🔢', f'Quy luật nào đây? Mức {lv} trên 5. Dãy số: {spoken}. Số tiếp theo là gì?', shown, f'Level {lv}/5 · What comes next?', str(ans), f'Quy luật: {rule}', f'Số tiếp theo là {ans}. Quy luật: {rule}.',
-                   f'The next number is {ans}!', min(THINK + 2, 10.0), cap, f'ql-{seq[0]}-{ans}', afg='#0B6B3A', header='ĐÁP ÁN · QUY LUẬT', top='Số tiếp theo?')
+    return _single(th, out, 'QUY LUẬT NÀO ĐÂY?', '🔢', f'Quy luật nào đây? Mức {lv} trên 5. {nd}: {spoken}. {nx} tiếp theo là gì?', shown, f'Level {lv}/5 · What comes next?', str(ans), f'Quy luật: {rule}', f'{nx} tiếp theo là {ans}. Quy luật: {rule}.',
+                   f'The next one is {ans}!', min(THINK + 4, 12.0), cap, f'ql-{seq[0]}-{ans}', afg='#0B6B3A', header='ĐÁP ÁN · QUY LUẬT', top=f'{nx} tiếp theo?')
 
 
 def make_tienganh(th, out, D):

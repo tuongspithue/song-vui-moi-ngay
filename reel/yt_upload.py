@@ -24,7 +24,12 @@ def main():
     if r.status_code != 200: print('YouTube: lỗi khởi tạo', r.status_code, r.text[:300]); return 1
     u = requests.put(r.headers['Location'], headers={'Content-Type': 'video/mp4'}, data=data, timeout=600)
     if u.status_code not in (200, 201): print('YouTube: lỗi tải lên', u.status_code, u.text[:300]); return 1
-    print('YouTube: đã đăng', u.json().get('id'), body['status']['privacyStatus']); return 0
+    vid_id = u.json().get('id'); real = '?'
+    try:  # đọc lại trạng thái thật: video của dự án chưa kiểm định bị YouTube khóa riêng tư dù yêu cầu công khai
+        g = requests.get('https://www.googleapis.com/youtube/v3/videos', params={'part': 'status', 'id': vid_id}, headers=h, timeout=60).json()
+        real = g['items'][0]['status'].get('privacyStatus', '?') + ('/' + g['items'][0]['status'].get('uploadStatus', ''))
+    except Exception as e: real = 'không đọc được: ' + str(e)[:80]
+    print('YouTube: đã đăng', vid_id, 'yêu cầu', body['status']['privacyStatus'], '→ thực tế', real); return 0
 
 
 if __name__ == '__main__':
