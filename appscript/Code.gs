@@ -11,8 +11,8 @@ var CFG = {
   WEEKEND_TIMES: [[6, 30], [11, 45], [16, 30], [19, 30], [21, 0]],     // Thứ 7, Chủ nhật: 5 tin
   WEEK_PLAN: [
     ['quyluat', 'meo', 'odd', 'emoji'],
-    ['dungsai', 'tienganh', 'emoji', 'odd'],
-    ['vuatv', 'quyluat', 'tienganh', 'emoji'],
+    ['vuatv', 'tienganh', 'emoji', 'odd'],
+    ['vuatv', 'quyluat', 'odd', 'emoji'],
     ['meo', 'dungsai', 'odd', 'tienganh'],
     ['tienganh', 'vuatv', 'odd', 'emoji'],
     ['quyluat', 'meo', 'emoji', 'odd', 'dungsai'],

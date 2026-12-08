@@ -45,12 +45,12 @@ ODD_PAIRS = [
 ]
 
 
-# Lịch tuần 30 bài (từ 9/12): Thứ 2-6 mỗi ngày 4 bài (6:30, 11:45, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 5 bài (thêm 21:00). Mỗi tuần: Tìm khác biệt 5, Đuổi hình 5, 10 giây tiếng Anh 5, Quy luật 4, Mèo đố 4, Đúng hay Sai 4, Vua Tiếng Việt 3.
+# Lịch tuần 30 bài (từ 9/12): Thứ 2-6 mỗi ngày 4 bài (6:30, 11:45, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 5 bài (thêm 21:00). Mỗi tuần (theo lượt xem YouTube 9/12): Tìm khác biệt 6, Đuổi hình 5, Vua Tiếng Việt 4, Mèo đố 4, Quy luật 4, 10 giây tiếng Anh 4, Đúng hay Sai 3.
 # Đuổi hình, Tìm khác biệt, tiếng Anh ưu tiên khung 16:30-21:00 (tốt nhất theo thống kê). PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
 WEEK_PLAN = [
     ['quyluat', 'meo', 'odd', 'emoji'],                 # Thứ 2
-    ['dungsai', 'tienganh', 'emoji', 'odd'],            # Thứ 3
-    ['vuatv', 'quyluat', 'tienganh', 'emoji'],          # Thứ 4
+    ['vuatv', 'tienganh', 'emoji', 'odd'],              # Thứ 3
+    ['vuatv', 'quyluat', 'odd', 'emoji'],               # Thứ 4
     ['meo', 'dungsai', 'odd', 'tienganh'],              # Thứ 5
     ['tienganh', 'vuatv', 'odd', 'emoji'],              # Thứ 6
     ['quyluat', 'meo', 'emoji', 'odd', 'dungsai'],      # Thứ 7
