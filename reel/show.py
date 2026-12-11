@@ -508,7 +508,7 @@ def make_odd(th, out, D):
         d4.text((15, 30 + k * cs4 + cs4 / 2), str(k + 1), font=lab, fill=th[6], anchor='mm')
     levels[3]['labels'] = lay
     endc = card('Bạn tìm được mấy màn?', 'Màn 4: bình luận hàng và cột nhé!', th[0], th[1], th[4], th[5], th[6], maxh=420)
-    tz = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); fz = pill('Theo dõi để không lỡ!', 36, th[6], '#FFFFFF', '🔔')
+    tz = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); fz = pill(CTA_PILLS[C % len(CTA_PILLS)], 36, th[6], '#FFFFFF', '🔔')
     hint4 = pill('Gõ hàng, cột vào bình luận!', 26, '#FFFFFF', th[5], '💬')
 
     def draw(t):
@@ -1263,7 +1263,7 @@ def make_emoji(th, out, D):
     g_card = card(g_en, g_vi, BOT_FONT, None, BOT_FILL, BOT_FG, BOT_SUB, w=600, maxh=250, tail='right', max_size=48, sub_ratio=0.74)
     m_card = card(q['en'], q['mean'], M.TAGFONT, None, '#FFFFFF', '#0B6B3A', '#1971C2', maxh=max(170, 1196 - top), max_size=46, sub_ratio=0.8)
     MY = top + (m_card.height - 192) / 2; GY2 = min(1090, top + 16 + (g_card.height - 192) / 2)
-    end_p = pill('Theo dõi để không lỡ!', 29, th[6], '#FFFFFF', '🔔')
+    end_p = pill(CTA_PILLS[C % len(CTA_PILLS)], 29, th[6], '#FFFFFF', '🔔')
 
     def draw(t):
         im = st.base(t)
@@ -1294,17 +1294,52 @@ def make_emoji(th, out, D):
             f"👇 Bạn đoán ra không?\n\n#SongVuiMoiNgay #DuoiHinhBatChu #EmojiQuiz #TiengViet #HocTiengAnh"), q['id']
 
 
+# Lời kêu gọi theo dõi/đăng ký, xoay vòng theo từng video. Mỗi câu đánh một tâm lý: báo đáp (vui thì tiếp sức cho mèo),
+# việc nhỏ ai cũng làm được, sợ lỡ mất (FOMO), khen người xem rồi mời thử sức khó hơn, thói quen mỗi ngày, cùng chia sẻ với bạn bè.
+CTAS = [
+    dict(vi='Bạn thấy vui thì bấm theo dõi, để tiếp thêm động lực cho mèo sáng tạo sản phẩm hấp dẫn hơn nữa nhé, meo meo!',
+         en='If this made you smile, follow us. It gives our cat the energy to create even better fun for you!',
+         title='Vui thì tiếp sức cho Mèo nhé!', sub='Follow to power up our creative cat!',
+         cap='😻 Bạn thấy vui thì theo dõi Trang để tiếp thêm động lực cho Mèo sáng tạo những thử thách hấp dẫn hơn nhé, meo meo!'),
+    dict(vi='Chỉ một cú bấm theo dõi nhỏ xíu thôi, mà mèo có thêm cả núi sức mạnh làm video mới cho bạn đó, meo!',
+         en='Just one tiny tap on follow gives us a mountain of energy for new videos!',
+         title='Một cú bấm, ngàn niềm vui!', sub='One tiny tap, a mountain of fun!',
+         cap='🐾 Chỉ một cú bấm Theo dõi thôi, Mèo có thêm cả núi sức mạnh làm video mới cho bạn. Cảm ơn bạn nhiều nhé!'),
+    dict(vi='Mỗi ngày mèo nghĩ ra một thử thách mới. Theo dõi để bạn luôn là người chơi đầu tiên, đừng để lỡ nha, meo meo!',
+         en='A brand new challenge every day. Follow to be the first to play. Do not miss out!',
+         title='Mỗi ngày một thử thách mới!', sub='Be the first to play. Follow now!',
+         cap='🔔 Mỗi ngày Mèo có một thử thách mới. Theo dõi Trang để bạn luôn là người chơi đầu tiên, đừng để lỡ nhé!'),
+    dict(vi='Bạn vừa chơi giỏi lắm luôn! Theo dõi mèo để thử sức với những thử thách khó hơn và vui hơn nữa nhé!',
+         en='You played so well! Follow us for even trickier and funnier challenges!',
+         title='Bạn giỏi lắm! Chơi tiếp nhé?', sub='You are good! Ready for more?',
+         cap='🏆 Bạn chơi giỏi lắm! Theo dõi Trang để thử sức với những thử thách khó hơn và vui hơn mỗi ngày nhé!'),
+    dict(vi='Cùng mèo tập thể dục cho não mỗi ngày nhé. Theo dõi để giữ thói quen vui này, mình cùng nhau giỏi lên, meo!',
+         en='Let us train your brain together every day. Follow to keep the fun habit going!',
+         title='Mỗi ngày tập cho não một chút', sub='A little brain workout every day',
+         cap='🧠 Mỗi ngày cùng Mèo tập thể dục cho não một chút. Theo dõi Trang để giữ thói quen vui này, mình cùng nhau giỏi lên nhé!'),
+    dict(vi='Mèo làm video này bằng cả trái tim đó. Nếu bạn thích, hãy theo dõi và rủ bạn bè cùng chơi để mèo có thêm động lực nhé, meo meo!',
+         en='Made with love. If you like it, follow us and invite a friend to play along!',
+         title='Rủ bạn bè cùng chơi nhé!', sub='Follow and invite a friend!',
+         cap='💞 Mèo làm video này bằng cả trái tim. Nếu bạn thích, hãy theo dõi Trang và rủ bạn bè cùng chơi để Mèo có thêm động lực nhé!'),
+]
+CTA_PILLS = ['Theo dõi để không lỡ!', 'Theo dõi để tiếp sức cho Mèo!', 'Theo dõi, mai Mèo có thử thách mới!']
+
+
+def _cta_pick():
+    return CTAS[(KC * 7 + C) % len(CTAS)]
+
+
 def _append_cta(out, th):
     """Màn kêu gọi theo dõi/đăng ký (mỗi tuần một lần ở mỗi loạt) nối vào cuối video."""
-    tr = Track()
-    a = say('Thích thử thách mỗi ngày? Bấm theo dõi Sống vui mỗi ngày nhé!', CAT_VOICES, 'cta', '+6%', '+22Hz')
-    b = say('Follow us for a new challenge every day!', BOT_VOICES, 'ctab', '+0%', '-6Hz', robot=True)
+    tr = Track(); V = _cta_pick()
+    a = say(V['vi'], CAT_VOICES, 'cta', '+6%', '+22Hz')
+    b = say(V['en'], BOT_VOICES, 'ctab', '+0%', '-6Hz', robot=True)
     tr.put(sfx_pop(), 0.0); e = tr.put(a, 0.2, 'cat'); e = tr.put(b, e + 0.1, 'bot'); total = e + 1.3
     tr.put(music.calm_bgm(total, tr.speak, seed=2), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, 'SỐNG VUI MỖI NGÀY', '🔔', total, env, tr.speak)
-    c = card('Theo dõi Sống vui mỗi ngày', 'Follow for a new challenge every day!', th[0], th[1], th[4], th[5], th[6], maxh=520)
-    p1 = pill('Bấm Theo dõi Trang Facebook', 38, th[6], '#FFFFFF', '🔔'); p2 = pill('Đăng ký kênh YouTube Tin Tường TV', 32, '#FFFFFF', th[5], '▶️')
+    c = card(V['title'], V['sub'], th[0], th[1], th[4], th[5], th[6], maxh=520)
+    p1 = pill('Bấm Theo dõi Trang Sống vui mỗi ngày', 34, th[6], '#FFFFFF', '🔔'); p2 = pill('Đăng ký kênh YouTube Tin Tường TV', 32, '#FFFFFF', th[5], '▶️')
 
     def draw(t):
         im = st.base(t)
@@ -1318,6 +1353,7 @@ def _append_cta(out, th):
                     '[0:a]aresample=44100[a0];[1:a]aresample=44100[a1];[0:v][a0][1:v][a1]concat=n=2:v=1:a=1[v][a]', '-map', '[v]', '-map', '[a]',
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', j], check=True)
     os.replace(j, out)
+    return V
 
 
 def build(kind, c, D):
@@ -1336,8 +1372,8 @@ def build(kind, c, D):
     cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
     if D.get('cta') or kind == 'tuan':  # mỗi tuần một lần ở mỗi loạt: thêm màn kêu gọi theo dõi
         try:
-            _append_cta(out, th); cid = str(cid) + '+cta'
-            head, tags = cap.rsplit('\n\n#', 1); cap = f"{head}\n\n🔔 Theo dõi Trang Sống vui mỗi ngày để không lỡ thử thách mới nhé!\n\n#{tags}"
+            V = _append_cta(out, th); cid = str(cid) + '+cta'
+            head, tags = cap.rsplit('\n\n#', 1); cap = f"{head}\n\n{V['cap']}\n▶️ Đăng ký kênh YouTube Tin Tường TV để xem thêm nhé!\n\n#{tags}"
         except Exception as e: print('CTA lỗi', e)
     if D.get('q_vi'):  # câu nói vui của ngày đưa vào chú thích
         qs = f"😹 Mèo Vui: “{str(D['q_vi']).strip()}”" + (f"\n🤖 Robot Tây: “{str(D['q_en']).strip()}”" if D.get('q_en') else '')
