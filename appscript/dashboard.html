@@ -205,7 +205,8 @@ const KINDS={
  tuan:{n:'Thử thách IQ',e:'🏆',c:'#64748b'},thu:{n:'Thử thách',e:'⚡',c:'#64748b'}
 };
 const ROT=['odd','tienganh','meo','quyluat','dungsai','emoji','vuatv'];
-const WD=[[[6,30],[11,45],[16,30],[19,30]],[[5,0],[6,30],[11,45],[16,30],[19,30]]];
+const WD=[[[6,30],[11,45],[16,30],[19,30]],[[6,30],[7,30],[11,45],[16,30],[19,30]]];
+const PLAN=[['quyluat','meo','odd','emoji'],['vuatv','tienganh','emoji','odd'],['vuatv','quyluat','odd','emoji'],['meo','dungsai','odd','tienganh'],['tienganh','vuatv','odd','emoji'],['quyluat','dungsai','meo','emoji','odd'],['dungsai','meo','vuatv','quyluat','tienganh']]; // khớp WEEK_PLAN trong Code.gs và reel/show.py
 const EPOCH=Date.UTC(2026,10,23), DAYN=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
 let RUNS_OK=true,S={}, CFG={paused:false,disabled:[],quiet:{on:false,from:23,to:5}}, CFGSHA=null, TOK='apps-script',USER='',SHEETURL='', logN=30, wOff=0, bank={};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -213,7 +214,7 @@ const vn=(ms=Date.now())=>new Date(ms+7*3600e3);
 const pad=n=>String(n).padStart(2,'0');
 function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='toast on'+(bad?' bad':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='toast',3600)}
 function srv(op,a){return new Promise((res,rej)=>{google.script.run.withSuccessHandler(r=>r&&r.ok?res(r.d):rej(new Error(r?r.e:'Lỗi không rõ'))).withFailureHandler(e=>rej(new Error(e.message||String(e)))).api(op,a||{})})}
-function kindOf(day,idx){const w=Math.floor(day/7),wd=((day%7)+7)%7,base=wd<5?4*wd:20+5*(wd-5);return ROT[(((w*30+base+idx)%7)+7)%7]}
+function kindOf(day,idx){return PLAN[((day%7)+7)%7][idx]}
 function dayNum(d){return Math.floor((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-EPOCH)/864e5)}
 function times(day){return WD[((day%7)+7)%7<5?0:1]}
 function ago(ms){const m=Math.round((Date.now()-ms)/6e4);if(m<1)return'vừa xong';if(m<60)return m+' phút trước';const h=Math.floor(m/60);if(h<24)return h+' giờ '+(m%60)+' phút trước';return Math.floor(h/24)+' ngày trước'}
@@ -289,7 +290,7 @@ function renderSched(){
   $('#legend').innerHTML=ROT.map(chip).join('');
 }
 function renderSys(){
-  $('#sysinfo').innerHTML=`Repo: <a href="https://github.com/${REPO}" target="_blank" rel="noopener">${REPO}</a><br>Lịch: 30 bài/tuần, 7 loạt xen kẽ (Thứ 2–6: 4 bài/ngày · Thứ 7, CN: 5 bài/ngày, thêm 5:00 sáng).<br>Bộ kích hoạt: Google Apps Script gọi GitHub Actions theo giờ; bảng này đổi <code>config.json</code> để tạm dừng/tắt loạt/im lặng.<br>Tài khoản: ${esc(USER||'—')} · <a href="${esc(SHEETURL)}" target="_blank" rel="noopener">Mở Google Sheet ↗</a><br>Bộ đếm hiện tại: ${S.counter??'–'} · Làm mới: ${new Date().toLocaleTimeString('vi-VN')}`;
+  $('#sysinfo').innerHTML=`Repo: <a href="https://github.com/${REPO}" target="_blank" rel="noopener">${REPO}</a><br>Lịch: 30 bài/tuần (Thứ 2–6: 4 bài/ngày lúc 6:30 · 11:45 · 16:30 · 19:30; Thứ 7, CN: 5 bài/ngày, thêm 7:30). Chủ nhật 8:15 thêm video Thử thách IQ tuần.<br>Bộ kích hoạt: Google Apps Script gọi GitHub Actions theo giờ; bảng này đổi <code>config.json</code> để tạm dừng/tắt loạt/im lặng.<br>Tài khoản: ${esc(USER||'—')} · <a href="${esc(SHEETURL)}" target="_blank" rel="noopener">Mở Google Sheet ↗</a><br>Bộ đếm hiện tại: ${S.counter??'–'} · Làm mới: ${new Date().toLocaleTimeString('vi-VN')}`;
 }
 
 /* ---------- Lần chạy ---------- */
