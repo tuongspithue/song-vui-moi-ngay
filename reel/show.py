@@ -53,12 +53,12 @@ WEEK_PLAN = [
     ['vuatv', 'quyluat', 'odd', 'emoji'],               # Thứ 4
     ['meo', 'dungsai', 'odd', 'tienganh'],              # Thứ 5
     ['tienganh', 'vuatv', 'odd', 'emoji'],              # Thứ 6
-    ['quyluat', 'dungsai', 'meo', 'emoji', 'odd'],      # Thứ 7
-    ['dungsai', 'meo', 'vuatv', 'quyluat', 'tienganh'], # Chủ nhật
+    ['quyluat', 'cups', 'meo', 'emoji', 'odd'],         # Thứ 7
+    ['dungsai', 'cups', 'vuatv', 'quyluat', 'tienganh'], # Chủ nhật
 ]
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
 DAY_TIMES = [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(6, 30), (7, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
-KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt'}
+KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt', 'cups': 'Tìm mèo dưới ly'}
 
 
 def slot_kind(day, idx):
@@ -1039,6 +1039,7 @@ HOOKS = {
               'Cô giáo Ngữ văn nhìn thấy là mỉm cười ngay!', 'Thử xem bạn có làm Vua Tiếng Việt được không!', 'Hai câu thôi, nhưng không dễ đâu!', 'Đừng vội, nghĩ kỹ rồi hãy trả lời!'],
     'meo': ['Câu đố này làm Robot Tây vò đầu bứt tai!', 'Bạn nhanh hơn Robot Tây không?', 'Nghe thì dễ, nghĩ mới khó!', 'Đố bạn đấy, đừng nhìn đáp án nhé!',
             'Robot Tây đoán sai mất rồi, còn bạn thì sao?', 'Thử vận may đầu óc nào!', 'Mèo Vui đố, bạn dám thử không?', 'Đoán đúng thì bạn cực kỳ nhanh trí!'],
+    'cups': ['Mắt bạn có theo kịp mấy cái ly không?', 'Chú vật nhỏ trốn dưới ly nào đây?', 'Đừng chớp mắt, ly đang chạy đấy!', 'Robot Tây đoán sai mất rồi, còn bạn thì sao?', 'Nhìn thật kỹ, ly nào giấu bí mật?', 'Thử tài theo dõi cùng Mèo Vui nào!'],
     'dungsai': ['Bạn có chắc mình biết điều này?', 'Nhiều người tin sai điều này đấy!', 'Đúng hay sai? Phải suy nghĩ nhanh nhé!', 'Kiến thức quen mà dễ nhầm!',
                 'Thử xem trực giác của bạn chuẩn không!', 'Đừng tin vội, hãy suy nghĩ!', 'Ai cũng tưởng biết, nhưng chưa chắc!', 'Một câu nhanh, đúng hay sai?'],
     'quyluat': ['Bạn nhìn ra quy luật trong mấy giây?', 'Dãy số này giấu một bí mật!', 'Thử thách IQ trong tích tắc!', 'Giỏi toán mới nhìn ra nhanh được!',
@@ -1294,6 +1295,178 @@ def make_emoji(th, out, D):
             f"👇 Bạn đoán ra không?\n\n#SongVuiMoiNgay #DuoiHinhBatChu #EmojiQuiz #TiengViet #HocTiengAnh"), q['id']
 
 
+# ------------------------------------------------------------------ Tìm mèo dưới ly (Cup Shuffle): 5 màn, đảo nhanh dần, Robot Tây đoán sai bị búa bong bóng
+# Ly kiểu cốc tròn có quai nhỏ + dải sọc (khác bản gốc hình thang); bảng màu kẹo ngọt.
+_CUPC = ['#FF6B6B', '#20C5B5', '#FFB020', '#8E6CF0', '#FF7EB6', '#5BC236']
+_CUPS = {}
+_ITEMS = [('chú mèo', '😺', 'MÈO'), ('chú cún', '🐶', 'CÚN'), ('chú thỏ', '🐰', 'THỎ'), ('chú gấu trúc', '🐼', 'GẤU TRÚC'), ('chú cáo', '🦊', 'CÁO'),
+          ('chú gà con', '🐥', 'GÀ CON'), ('chú khỉ', '🐵', 'KHỈ'), ('chú ếch', '🐸', 'ẾCH'), ('chú cánh cụt', '🐧', 'CÁNH CỤT'),
+          ('chú kỳ lân', '🦄', 'KỲ LÂN'), ('chú vịt', '🦆', 'VỊT'), ('chú chuột hamster', '🐹', 'HAMSTER')]
+_SAME = ['#20C5B5', '#FF7EB6', '#FFB020']
+_NUMW = ['một', 'hai', 'ba', 'bốn', 'năm', 'sáu']
+
+
+def _cup_img(w, col):
+    if (w, col) in _CUPS: return _CUPS[(w, col)]
+    h = int(w * 1.1); pad = int(w * 0.32); im = Image.new('RGBA', (w + 2 * pad, h + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    rgb = M.hexrgb(col); dark = tuple(int(c * 0.72) for c in rgb); light = tuple(min(255, int(c * 1.22) + 22) for c in rgb)
+    x0, y0 = pad, 12
+    d.ellipse((x0 + w * 0.80, y0 + h * 0.22, x0 + w * 1.28, y0 + h * 0.66), outline=dark, width=max(8, int(w * 0.07)))  # quai cốc
+    d.rounded_rectangle((x0 + w * 0.04, y0 + h * 0.18, x0 + w * 0.96, y0 + h), int(w * 0.30), fill=rgb)                    # thân tròn đáy
+    d.rectangle((x0 + w * 0.04, y0 + h * 0.18, x0 + w * 0.96, y0 + h * 0.52), fill=rgb)
+    d.polygon([(x0 + w * 0.04, y0 + h * 0.52), (x0 + w * 0.96, y0 + h * 0.52), (x0 + w * 0.90, y0 + h * 0.62), (x0 + w * 0.10, y0 + h * 0.62)], fill=rgb)
+    d.rectangle((x0 + w * 0.02, y0 + h * 0.60, x0 + w * 0.98, y0 + h * 0.70), fill=(255, 255, 255, 235))                     # dải sọc trắng
+    d.rectangle((x0 + w * 0.02, y0 + h * 0.70, x0 + w * 0.98, y0 + h * 0.76), fill=light)
+    d.ellipse((x0 + w * 0.02, y0 + h * 0.10, x0 + w * 0.98, y0 + h * 0.27), fill=dark)                                       # miệng ly
+    d.ellipse((x0 + w * 0.10, y0 + h * 0.135, x0 + w * 0.90, y0 + h * 0.24), fill=tuple(int(c * 0.5) for c in rgb))
+    d.rounded_rectangle((x0 + w * 0.12, y0 + h * 0.32, x0 + w * 0.24, y0 + h * 0.56), int(w * 0.06), fill=light)             # vệt sáng
+    _CUPS[(w, col)] = im
+    return im
+
+
+def _hammer(phi, alpha=1.0):
+    """Búa bong bóng. phi = độ so với phương ngang (0 = đầu búa ngang trục, hướng sang trái)."""
+    L = 360; a = math.radians(phi); hx, hy = -L * math.cos(a), -L * math.sin(a)
+    S = 900; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = S // 2
+    d.line((c, c, c + hx, c + hy), fill='#A0612B', width=30)
+    r = 95; cx, cy = c + hx, c + hy
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill='#74C0FC', outline='#1C7ED6', width=8)
+    d.ellipse((cx - r * 0.55, cy - r * 0.6, cx - r * 0.15, cy - r * 0.2), fill=(255, 255, 255, 200))
+    if alpha < 1: im.putalpha(im.getchannel('A').point(lambda v: int(v * alpha)))
+    return im
+
+
+def make_cups(th, out, D):
+    rg = random.Random(KC * 53 + 7)
+    names = [_ITEMS[0]] + rg.sample(_ITEMS[1:], 4)
+    extra = KC % 3
+    base = [dict(n=3, m=3, d0=0.70, think=3.0, same=False, gag=False), dict(n=4, m=5, d0=0.55, think=3.0, same=False, gag=True),
+            dict(n=4, m=7, d0=0.45, think=3.5, same=True, gag=False), dict(n=5, m=8, d0=0.36, think=3.5, same=True, gag=True),
+            dict(n=6, m=11, d0=0.27, think=4.0, same=True, gag=False)]
+    CR, CP = '+6%', '+22Hz'
+    tr = Track(); tr.put(sfx_pop(), 0.0)
+    e = tr.put(say(hook('cups') + ' Tìm chú vật nhỏ trốn dưới ly nào!', CAT_VOICES, 'in', CR, CP), 0.25, 'cat'); t = e + 0.2
+    R = []
+    for r, B in enumerate(base):
+        n, m, d0, think = B['n'], B['m'] + (extra if r else 0), B['d0'], B['think']; nm, em, up = names[r]
+        while True:
+            cat0 = rg.randrange(n); occ = list(range(n)); sw = []
+            for k in range(m):
+                i = occ.index(cat0) if rg.random() < 0.65 else rg.randrange(n)
+                j = rg.choice([x for x in range(n) if x != i]); sw.append((i, j)); occ[i], occ[j] = occ[j], occ[i]
+            fs = occ.index(cat0)
+            if fs != cat0: break
+        line = [f'Màn một. Tìm {nm} nào!', f'Màn hai. Tìm {nm}. Nhanh hơn nhé!', f'Màn ba. Các ly giờ giống hệt nhau. Tìm {nm} nào!',
+                f'Màn bốn. Tìm {nm}. Nhanh hơn nữa!', f'Màn cuối. Tìm {nm}. Siêu nhanh!'][r]
+        t0 = t; tr.put(sfx_whoosh(), t); e = tr.put(say(line, CAT_VOICES, f'r{r}', CR, CP), t + 0.1, 'cat'); t_lift = e + 0.2
+        tr.put(sfx_pop(), t_lift); tr.put(sfx_pop(), t_lift + 1.3)
+        tt = t_lift + 1.7; swl = []
+        for k, (i, j) in enumerate(sw):
+            d = d0 * (1 - 0.4 * k / max(1, m - 1)); swl.append((tt, d, i, j)); tr.put(sfx_whoosh() * 0.45, tt); tt += d + 0.04
+        t_th = tt + 0.25; tr.put(M.synth_ticks(think), t_th); t_rv = t_th + think; G = None
+        if B['gag']:
+            ws = rg.choice([x for x in range(n) if x != fs]); g0 = t_rv + 0.1
+            tr.put(say('Is it this one? Beep!', BOT_VOICES, f'g{r}', '+0%', '-6Hz', robot=True), g0 + 0.5, 'bot')
+            G = dict(ws=ws, g0=g0, open=g0 + 0.6, hs=g0 + 1.7, hit=g0 + 1.95, ret=g0 + 3.0, end=g0 + 3.5)
+            tr.put(sfx_buzz(), G['hit']); tr.put(sfx_pop(), G['hit'])
+            tr.put(say('Ouch! My circuits!', BOT_VOICES, f'o{r}', '+0%', '-6Hz', robot=True), G['hit'] + 0.15, 'bot')
+            t_rv = G['end'] + 0.1
+        tr.put(sfx_ting(), t_rv); tr.put(sfx_win(), t_rv + 0.05)
+        e = tr.put(say(f'Ly số {_NUMW[fs]}! Là {nm}!', CAT_VOICES, f'a{r}', CR, CP), t_rv + 0.1, 'cat')
+        if r == 4: e = tr.put(say('Beep boop, I lost track of everything!', BOT_VOICES, 'a5', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
+        R.append(dict(n=n, cat0=cat0, fs=fs, sw=swl, t0=t0, t_lift=t_lift, t_th=t_th, t_rv=t_rv, think=think, t_end=e + 0.9, G=G, same=B['same'], nm=nm, em=em, up=up,
+                      col=_SAME[(r - 2) % 3] if B['same'] else None)); t = e + 0.9
+    lg = get_laugh(C, 2.4); t_end = t; tr.put(lg * 0.9, t_end, 'cat'); total = t_end + 2.7
+    R[-1]['t_end'] = total + 1
+    tr.put(music.calm_bgm(total, tr.speak, seed=3), 0.0)
+    audio, env = tr.mix(total)
+    st = Stage(th, f'TÌM MÈO DƯỚI LY · #{KC + 1}', '🥤', total, env, tr.speak)
+    labels = [pill(str(k + 1), 44, '#FFFFFF', th[5]) for k in range(6)]
+    tags = ['', ' · NHANH HƠN', ' · LY GIỐNG HỆT!', ' · NHANH NỮA!', ' · SIÊU NHANH!']
+    banners = [pill(f'MÀN {i + 1}/5 · TÌM {q["up"]}{tags[i]}', 34, th[6], '#FFFFFF', q['em']) for i, q in enumerate(R)]
+    revp = [pill(f'LY SỐ {q["fs"] + 1}!', 54, '#2BAE66', '#FFFFFF', q['em']) for q in R]
+    cdl = pill('Bình luận số ly bạn chọn!', 32, '#FFFFFF', th[5]); bonk = pill('BỐP!', 76, '#F03E3E', '#FFFFFF')
+    end_p = pill('Bạn tìm ra hết chưa?', 44, th[6], '#FFFFFF', '⏱️'); nxt = teaser(); end_e = pill(f'{nxt[0]} · {nxt[1]}', 32, '#FFFFFF', th[5], '⏰')
+    YT = 850
+
+    def sx(n, s): sp = min(300, 940 / n); return W / 2 + (s - (n - 1) / 2) * sp
+
+    def draw(t):
+        im = st.base(t)
+        r = 0
+        for k, q in enumerate(R):
+            if t >= q['t0']: r = k
+        q = R[r]; n = q['n']; sp = min(300, 940 / n); cw = int(min(210, sp * 0.74)); chh = int(cw * 1.1); G = q['G']
+        occ = list(range(n)); cur = None
+        for (s0, d, i, j) in q['sw']:
+            if t >= s0 + d: occ[i], occ[j] = occ[j], occ[i]
+            else:
+                if t >= s0: cur = (s0, d, i, j)
+                break
+        pos = {c: [sx(n, s), 0.0] for s, c in enumerate(occ)}
+        if cur:
+            s0, d, i, j = cur; p = ease((t - s0) / d); a, b = occ[i], occ[j]; arc = min(90, abs(i - j) * 42 + 30) * math.sin(math.pi * p)
+            pos[a] = [sx(n, i) + (sx(n, j) - sx(n, i)) * p, arc]; pos[b] = [sx(n, j) + (sx(n, i) - sx(n, j)) * p, -arc * 0.6]
+        lift = 0.0; tl = q['t_lift']
+        if tl <= t < tl + 0.35: lift = ease((t - tl) / 0.35)
+        elif tl + 0.35 <= t < tl + 1.15: lift = 1.0
+        elif tl + 1.15 <= t < tl + 1.5: lift = 1 - ease((t - tl - 1.15) / 0.35)
+        elif t >= q['t_rv']: lift = ease_back((t - q['t_rv']) / 0.4)
+        wl = 0.0; wc = None
+        if G:
+            wc = occ[G['ws']] if t >= q['sw'][-1][0] else None
+            if G['open'] <= t < G['ret']: wl = 0.8 * ease((t - G['open']) / 0.3)
+            elif G['ret'] <= t < G['ret'] + 0.35: wl = 0.8 * (1 - ease((t - G['ret']) / 0.35))
+        for c in sorted(pos, key=lambda c: pos[c][1]):
+            x, arc = pos[c]; lf = min(1.0, lift) if c == q['cat0'] else 0.0
+            if c == q['cat0'] and lf > 0.02: M.paste_emoji(im, q['em'], x, YT - cw * 0.42, int(cw * 0.85))
+            if c == wc and wl > 0.02: M.paste_emoji(im, '💨', x, YT - cw * 0.35, int(cw * 0.6))
+            col = q['col'] or _CUPC[c]
+            paste_c(im, _cup_img(cw, col), x, YT - chh / 2 - (lf if c != wc else wl) * chh * 1.1 - arc)
+            ImageDraw.Draw(im).ellipse((x - cw * 0.5, YT + 2, x + cw * 0.5, YT + 18), fill=(0, 0, 0, 50))
+        if q['t_th'] <= t:
+            for s in range(n): paste_c(im, labels[s], sx(n, s), YT + 80, 1.0)
+        if t >= q['t_rv'] and t < q['t_end']: paste_c(im, revp[r], W / 2, 330, ease_back((t - q['t_rv']) / 0.3)); confetti(im, t - q['t_rv'], C + r)
+        else: paste_c(im, banners[r], W / 2, 330, 0.8 + 0.2 * ease_back((t - q['t0']) / 0.3))
+        hamr = None; botx = boty = None; over = '🤔' if q['t_th'] <= t < q['t_rv'] else '👏' if t >= q['t_rv'] else None; bsize = None
+        if G and G['g0'] <= t < G['ret'] + 0.5:
+            xt = sx(n, G['ws']); yt = YT - chh - 130; hx0, hy0 = 830, 1330
+            if t < G['g0'] + 0.55: p = ease((t - G['g0']) / 0.55); botx = hx0 + (xt - hx0) * p; boty = hy0 + (yt - hy0) * p - 160 * math.sin(math.pi * p)
+            elif t < G['ret']: botx, boty = xt, yt + 8 * math.sin(t * 9)
+            else: p = ease((t - G['ret']) / 0.5); botx = xt + (hx0 - xt) * p; boty = yt + (hy0 - yt) * p - 120 * math.sin(math.pi * p)
+            bsize = 230
+            over = '❓' if G['open'] <= t < G['hit'] else '💫' if G['hit'] <= t < G['ret'] else None
+            if G['hs'] - 0.3 <= t < G['ret']:
+                if t < G['hs']: phi = 110 - 35 * ease((t - (G['hs'] - 0.3)) / 0.3)
+                elif t < G['hit']: phi = 75 * (1 - ((t - G['hs']) / (G['hit'] - G['hs'])) ** 2)
+                else: phi = 0
+                hm = _hammer(phi); pvx, pvy = xt + 360, boty - 20
+                if t >= G['hit']: botx += 10 * math.sin((t - G['hit']) * 50) * max(0, 1 - (t - G['hit']) / 0.5)
+                hamr = (hm, pvx, pvy)
+            if G['hit'] <= t < G['ret']: paste_c(im, bonk, xt, boty - 165, ease_back((t - G['hit']) / 0.2))
+        if q['t_th'] <= t < (G['g0'] if G else q['t_rv']):
+            u = t - q['t_th']; frac = u - int(u)
+            paste_c(im, ring(1 - u / q['think'], max(1, int(math.ceil(q['think'] - u))), st.th[6], '#FFFFFF'), W / 2, 1330, 1 + 0.16 * max(0, 1 - frac / 0.22))
+            paste_c(im, cdl, W / 2, 1150)
+        if t >= t_end:
+            u = t - t_end; paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3))
+        cat = '😺' if t < q['t_th'] else '😼' if t < q['t_rv'] else '😹' if t >= t_end else '😸'
+        st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0)
+        if botx is None: st.char(im, 'bot', '🤖', t, over=over)
+        else: st.char(im, 'bot', '🤖', t, over=over, x=botx, y=boty, size=bsize)
+        if hamr: _paste_clip(im, hamr[0], hamr[1], hamr[2])
+        return im
+
+    g1, g3 = R[1]['G'], R[3]['G']
+    encode(draw, total, audio, out, shots=(R[0]['t_lift'] + 0.7, R[1]['sw'][1][0] + 0.15, g1['open'] + 0.5, g1['hit'] + 0.3, R[2]['sw'][2][0] + 0.1, g3['hit'] + 0.3, R[4]['sw'][3][0] + 0.1, R[4]['t_rv'] + 0.6))
+    cap = ("🥤 Tìm mèo dưới ly! Nhìn thật kỹ, theo dõi chú vật nhỏ trốn dưới ly nào, rồi bình luận số ly nhé.\n"
+           "🥤 Cup Shuffle! Watch the cups and tell us which one hides the animal.\n\n"
+           "⏱️ 5 màn, nhanh dần và khó dần! Mỗi màn bình luận số ly bạn chọn nhé.\n\n"
+           "#SongVuiMoiNgay #TimMeoDuoiLy #CupShuffle #ThuThachMat #BrainTeaser")
+    return cap, f'cups-{KC % 9}-' + ''.join(str(q['fs']) for q in R)
+
+
+
 # Lời kêu gọi theo dõi/đăng ký, xoay vòng theo từng video. Mỗi câu đánh một tâm lý: báo đáp (vui thì tiếp sức cho mèo),
 # việc nhỏ ai cũng làm được, sợ lỡ mất (FOMO), khen người xem rồi mời thử sức khó hơn, thói quen mỗi ngày, cùng chia sẻ với bạn bè.
 CTAS = [
@@ -1369,7 +1542,7 @@ def build(kind, c, D):
     th = list(M.THEMES[(C * 5) % len(M.THEMES)])
     if th[0] in ('Pacifico.ttf', 'DancingScript.ttf', 'Lobster.ttf', 'Pattaya.ttf'): th[0], th[1] = 'Baloo2.ttf', 700  # chữ đố cần dễ đọc
     out = f'{WORK}/final.mp4'
-    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
+    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'cups': make_cups, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
     if D.get('cta') or kind == 'tuan':  # mỗi tuần một lần ở mỗi loạt: thêm màn kêu gọi theo dõi
         try:
             V = _append_cta(out, th); cid = str(cid) + '+cta'

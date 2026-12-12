@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: 'Loạt: meo | odd | emoji | tienganh | quyluat | dungsai | vuatv'
+        description: 'Loạt: meo | odd | emoji | tienganh | quyluat | dungsai | vuatv | cups'
         default: 'odd'
       counter:
         description: 'Số thứ tự câu (bộ đếm của loạt)'

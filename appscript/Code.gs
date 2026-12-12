@@ -15,8 +15,8 @@ var CFG = {
     ['vuatv', 'quyluat', 'odd', 'emoji'],
     ['meo', 'dungsai', 'odd', 'tienganh'],
     ['tienganh', 'vuatv', 'odd', 'emoji'],
-    ['quyluat', 'dungsai', 'meo', 'emoji', 'odd'],
-    ['dungsai', 'meo', 'vuatv', 'quyluat', 'tienganh']
+    ['quyluat', 'cups', 'meo', 'emoji', 'odd'],
+    ['dungsai', 'cups', 'vuatv', 'quyluat', 'tienganh']
   ],   // 30 tin/tuần, Thứ 2 ... Chủ nhật (khớp reel/show.py)
   EPOCH: '2026-11-23',                    // một ngày Thứ Hai
   THINK: 8,                               // số giây cho người xem suy nghĩ (4-12)
@@ -209,6 +209,8 @@ function POST_ODD() { return _send(false, true, 'odd'); }
 function POST_TIENGANH() { return _send(false, true, 'tienganh'); }
 function POST_QUYLUAT() { return _send(false, true, 'quyluat'); }
 function POST_DUNGSAI() { return _send(false, true, 'dungsai'); }
+function POST_CUPS() { return _send(false, true, 'cups'); }
+function PREVIEW_CUPS() { return _send(true, false, 'cups'); }
 function POST_VUATV() { return _send(false, true, 'vuatv'); }
 function PREVIEW_VUATV() { return _send(true, false, 'vuatv'); }
 /** Thử thách IQ siêu khó của tuần (tự chạy 08:15 sáng Chủ nhật bằng GitHub Actions tuan.yml): lời giải màn 4 Tìm emoji khác biệt + câu 2 Vua Tiếng Việt trong tuần. */
