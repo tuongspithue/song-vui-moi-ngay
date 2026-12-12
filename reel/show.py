@@ -1320,6 +1320,7 @@ def _cup_img(w, col):
     d.ellipse((x0 + w * 0.02, y0 + h * 0.10, x0 + w * 0.98, y0 + h * 0.27), fill=dark)                                       # miệng ly
     d.ellipse((x0 + w * 0.10, y0 + h * 0.135, x0 + w * 0.90, y0 + h * 0.24), fill=tuple(int(c * 0.5) for c in rgb))
     d.rounded_rectangle((x0 + w * 0.12, y0 + h * 0.32, x0 + w * 0.24, y0 + h * 0.56), int(w * 0.06), fill=light)             # vệt sáng
+    im = im.transpose(Image.FLIP_TOP_BOTTOM)  # úp ly xuống
     _CUPS[(w, col)] = im
     return im
 
