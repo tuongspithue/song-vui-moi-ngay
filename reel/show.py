@@ -1297,7 +1297,7 @@ def make_emoji(th, out, D):
 
 # ------------------------------------------------------------------ Tìm mèo dưới ly (Cup Shuffle): 5 màn, đảo nhanh dần, Robot Tây đoán sai bị búa bong bóng
 # Ly kiểu cốc tròn có quai nhỏ + dải sọc (khác bản gốc hình thang); bảng màu kẹo ngọt.
-_CUPC = ['#FF6B6B', '#20C5B5', '#FFB020', '#8E6CF0', '#FF7EB6', '#5BC236']
+_CUPC = ['#FF6B6B', '#20C5B5', '#FFB020', '#8E6CF0', '#FF7EB6', '#5BC236', '#3B8BEB', '#FF8A3D', '#E85BD0', '#14B8A6']
 _CUPS = {}
 _ITEMS = [('chú mèo', '😺', 'MÈO'), ('chú cún', '🐶', 'CÚN'), ('chú thỏ', '🐰', 'THỎ'), ('chú gấu trúc', '🐼', 'GẤU TRÚC'), ('chú cáo', '🦊', 'CÁO'),
           ('chú gà con', '🐥', 'GÀ CON'), ('chú khỉ', '🐵', 'KHỈ'), ('chú ếch', '🐸', 'ẾCH'), ('chú cánh cụt', '🐧', 'CÁNH CỤT'),
@@ -1341,6 +1341,7 @@ def make_cups(th, out, D):
     rg = random.Random(KC * 53 + 7)
     names = [_ITEMS[0]] + rg.sample(_ITEMS[1:], 4)
     extra = KC % 3
+    pal = rg.sample(_CUPC, 6); sm = rg.sample(_CUPC, 3)  # màu ly đổi theo từng video
     base = [dict(n=3, m=3, d0=0.70, think=3.0, same=False, gag=False), dict(n=4, m=5, d0=0.55, think=3.0, same=False, gag=True),
             dict(n=4, m=7, d0=0.45, think=3.5, same=True, gag=False), dict(n=5, m=8, d0=0.36, think=3.5, same=True, gag=True),
             dict(n=6, m=11, d0=0.27, think=4.0, same=True, gag=False)]
@@ -1376,7 +1377,7 @@ def make_cups(th, out, D):
         e = tr.put(say(f'Ly số {_NUMW[fs]}! Là {nm}!', CAT_VOICES, f'a{r}', CR, CP), t_rv + 0.1, 'cat')
         if r == 4: e = tr.put(say('Beep boop, I lost track of everything!', BOT_VOICES, 'a5', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
         R.append(dict(n=n, cat0=cat0, fs=fs, sw=swl, t0=t0, t_lift=t_lift, t_th=t_th, t_rv=t_rv, think=think, t_end=e + 0.9, G=G, same=B['same'], nm=nm, em=em, up=up,
-                      col=_SAME[(r - 2) % 3] if B['same'] else None)); t = e + 0.9
+                      col=sm[(r - 2) % 3] if B['same'] else None)); t = e + 0.9
     lg = get_laugh(C, 2.4); t_end = t; tr.put(lg * 0.9, t_end, 'cat'); total = t_end + 2.7
     R[-1]['t_end'] = total + 1
     tr.put(music.calm_bgm(total, tr.speak, seed=3), 0.0)
@@ -1422,7 +1423,7 @@ def make_cups(th, out, D):
             x, arc = pos[c]; lf = min(1.0, lift) if c == q['cat0'] else 0.0
             if c == q['cat0'] and lf > 0.02: M.paste_emoji(im, q['em'], x, YT - cw * 0.42, int(cw * 0.85))
             if c == wc and wl > 0.02: M.paste_emoji(im, '💨', x, YT - cw * 0.35, int(cw * 0.6))
-            col = q['col'] or _CUPC[c]
+            col = q['col'] or pal[c]
             paste_c(im, _cup_img(cw, col), x, YT - chh / 2 - (lf if c != wc else wl) * chh * 1.1 - arc)
             ImageDraw.Draw(im).ellipse((x - cw * 0.5, YT + 2, x + cw * 0.5, YT + 18), fill=(0, 0, 0, 50))
         if q['t_th'] <= t:
