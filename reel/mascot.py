@@ -39,6 +39,16 @@ def _hat(d, S, name, b=0.27, w=0.2, hw=0.37):
         d.pieslice((( 0.5 - w) * S, (b - 0.24) * S, (0.5 + w) * S, (b + 0.14) * S), 180, 360, fill='#E64980', outline='#C2255C')
         d.rounded_rectangle(((0.5 - w) * S, (b - 0.025) * S, (0.5 + w) * S, (b + 0.05) * S), 12, fill='#C2255C')
         d.ellipse((0.455 * S, (b - 0.27) * S, 0.545 * S, (b - 0.19) * S), fill='#FFFFFF', outline='#DEE2E6')
+    elif name == 'santa':
+        d.pieslice(((0.5 - w) * S, (b - 0.25) * S, (0.5 + w) * S, (b + 0.13) * S), 180, 360, fill='#E03131', outline='#A61E1E')
+        d.polygon([f(0.5 + w * 0.2, b - 0.2), f(0.5 + w * 1.15, b - 0.12), f(0.5 + w * 0.8, b - 0.02)], fill='#E03131', outline='#A61E1E')
+        d.rounded_rectangle(((0.5 - w * 1.05) * S, (b - 0.03) * S, (0.5 + w * 1.05) * S, (b + 0.055) * S), 14, fill='#FFFFFF', outline='#DEE2E6')
+        d.ellipse(((0.5 + w * 1.0) * S, (b - 0.1) * S, (0.5 + w * 1.4) * S, (b - 0.03) * S), fill='#FFFFFF', outline='#DEE2E6')
+    elif name == 'nonla':
+        d.polygon([f(0.5 - w * 1.45, b + 0.04), f(0.5, b - 0.25), f(0.5 + w * 1.45, b + 0.04)], fill='#F3E3B3', outline='#C9A64E')
+        for k in (0.35, 0.65): d.line([f(0.5 - w * 1.45 * k, b + 0.04 - (1 - k) * 0.29), f(0.5 + w * 1.45 * k, b + 0.04 - (1 - k) * 0.29)], fill='#D4B96A', width=4)
+        d.line([f(0.5 - w * 0.75, b + 0.045), f(0.5 - w * 0.55, b + 0.15)], fill='#E03131', width=8)
+        d.line([f(0.5 + w * 0.75, b + 0.045), f(0.5 + w * 0.55, b + 0.15)], fill='#E03131', width=8)
     elif name == 'sunhat':
         d.pieslice(((0.5 - w * 0.75) * S, (b - 0.22) * S, (0.5 + w * 0.75) * S, (b + 0.07) * S), 180, 360, fill='#F2D58A', outline='#C9A64E')
         d.ellipse(((0.5 - w * 1.5) * S, (b - 0.02) * S, (0.5 + w * 1.5) * S, (b + 0.08) * S), fill='#F2D58A', outline='#C9A64E', width=4)
@@ -137,7 +147,7 @@ def cat(mood='😺', k=0.0, size=270, outfit=0):
     d.ellipse((0.30 * S, 0.58 * S, 0.70 * S, 0.84 * S), fill=CREAM)
     for sx in (0.22, 0.78):  # má hồng
         d.ellipse((sx * S - 34, 0.64 * S - 20, sx * S + 34, 0.64 * S + 20), fill=(255, 143, 163, 120))
-    hat, face, neck = OUTFITS[outfit % len(OUTFITS)]
+    hat, face, neck = outfit if isinstance(outfit, tuple) else OUTFITS[outfit % len(OUTFITS)]
     _hat(d, S, hat, 0.27, 0.2, 0.37)
     ex = (0.36, 0.64); ey = 0.52
     if mood == '🙀':  # hoảng
@@ -180,7 +190,7 @@ def bot(mood='🤖', k=0.0, size=270, outfit=0):
     d.line([f(0.5, 0.26), f(0.5, 0.10)], fill='#6B7685', width=14); d.ellipse((0.43 * S, 0.02 * S, 0.57 * S, 0.14 * S), fill='#FA5252', outline='#C92A2A', width=5)
     for x0, x1 in ((0.07, 0.19), (0.81, 0.93)): d.rounded_rectangle((x0 * S, 0.44 * S, x1 * S, 0.68 * S), 24, fill='#E03131', outline='#A61E1E', width=5)
     d.rounded_rectangle((0.16 * S, 0.24 * S, 0.84 * S, 0.88 * S), 70, fill='#B8C2CF', outline='#6B7685', width=7)
-    hat, face, neck = OUTFITS[outfit % len(OUTFITS)]
+    hat, face, neck = outfit if isinstance(outfit, tuple) else OUTFITS[outfit % len(OUTFITS)]
     _hat(d, S, hat, 0.26, 0.22, 0.34)
     if hat in ('headphones', 'flower'): d.line([f(0.5, 0.26), f(0.5, 0.10)], fill='#6B7685', width=14); d.ellipse((0.43 * S, 0.02 * S, 0.57 * S, 0.14 * S), fill='#FA5252', outline='#C92A2A', width=5)
     d.rounded_rectangle((0.24 * S, 0.34 * S, 0.76 * S, 0.60 * S), 44, fill='#1B2A3D')

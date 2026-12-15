@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make as M
 import music
+import season
 
 W, H, FPS, SR, WORK = 1080, 1920, 30, M.SR, M.WORK
 KIND = os.environ.get('KIND', 'meo')
@@ -18,6 +19,7 @@ BOT_VOICES = ['en-US-GuyNeural', 'en-US-AndrewNeural', 'en-GB-SoniaNeural']
 BOT_FONT = 'ChakraPetch-Bold.ttf'
 BOT_FILL, BOT_FG, BOT_SUB = '#10243E', '#E6FBFF', '#7FE9FF'
 
+SEASON = None  # dịp đặc biệt đang bật (do build() đặt); None = giao diện thường
 THINK = 8.0  # số giây cho người xem suy nghĩ (Apps Script có thể gửi data.think để đổi)
 GUESS_DEFAULT = ('Hmm... is it a banana?', 'Hừm… là quả chuối hả?')
 KINDS = {  # mã: (tên Việt, tên Anh, câu Mèo hỏi)
@@ -284,6 +286,9 @@ _MC = {}
 def outfit_of(who):
     """Bộ đồ theo ngày (giờ Việt Nam): Mèo và Robot mỗi ngày một kiểu, hai bạn không bao giờ trùng nhau."""
     import mascot
+    if SEASON:  # dịp đặc biệt: Mèo và Robot mặc đồ theo dịp
+        i = 0 if who == 'cat' else 1
+        return (SEASON['hat'][i], None, SEASON['neck'][i])
     n = len(mascot.OUTFITS)
     ov = os.environ.get('OUTFIT')
     day = int(ov) if ov not in (None, '') else _vn_days()
@@ -306,6 +311,11 @@ class Stage:
         self.bg = gradient(th[2], th[3])
         rng = random.Random(C * 7 + 1)
         pool = list(th[7]) + list(M.EXTRA_EMOJI)
+        self.S = SEASON; self.fxp = None
+        if self.S:  # nền và hiệu ứng theo dịp đặc biệt
+            pool = season.chars(self.S['float']); self.fxp = season.make_particles(self.S, KC * 7 + C)
+            self.deco_top, self.deco_bot = season.build_deco(self.S, M)
+            self.greet = pill(self.S['greet'], 30, '#FFFFFF', self.S['accent'], self.S['emoji'])
         self.float = [(rng.choice(pool), rng.uniform(0, W), rng.uniform(0, H), rng.uniform(40, 110), rng.uniform(70, 130), rng.uniform(0, 6.28)) for _ in range(12)]
         dark = M.lum(M.hexrgb(th[2])) < 110
         self.ink = '#FFFFFF' if dark else th[5]
@@ -323,6 +333,10 @@ class Stage:
         for ch, x, y, sp, sz, ph in self.float:  # emoji trôi nhẹ lên trên
             yy = (y - sp * t) % (H + 200) - 100; xx = x + 26 * math.sin(t * 0.9 + ph)
             M.paste_emoji(im, ch, xx, yy, int(sz), alpha=0.28)
+        if self.S:
+            season.draw_fx(im, t, self.S, self.fxp, M)
+            im.alpha_composite(self.deco_top, (0, 0)); im.alpha_composite(self.deco_bot, (0, H - 230))
+            paste_c(im, self.greet, W / 2, 112 + 4 * math.sin(t * 2.4), 0.8 + 0.2 * ease_back(t / 0.5))
         d = ImageDraw.Draw(im)
         d.rounded_rectangle((100, 150, W - 100, 164), 7, fill=(255, 255, 255, 110))
         d.rounded_rectangle((100, 150, 100 + (W - 200) * min(1, t / self.total), 164), 7, fill=self.th[6])
@@ -1533,8 +1547,10 @@ def _append_cta(out, th):
 
 def build(kind, c, D):
     """Dựng video cho một loạt. Trả về (đường dẫn video, chú thích, mã nội dung)."""
-    global C, THINK, KC
+    global C, THINK, KC, SEASON
     C = int(c); D = D or {}
+    SEASON = season.active(); _MC.clear()
+    if SEASON: print('Dịp đặc biệt:', SEASON['name'])
     try: KC = int(D.get('kcount'))
     except Exception: KC = C
     try: THINK = float(min(12, max(4, float(D.get('think') or THINK))))
@@ -1543,6 +1559,8 @@ def build(kind, c, D):
     music.STYLE = KC * 13 + sum(map(ord, kind)) * 7  # mỗi video một cách phối nhạc nền khác nhau
     th = list(M.THEMES[(C * 5) % len(M.THEMES)])
     if th[0] in ('Pacifico.ttf', 'DancingScript.ttf', 'Lobster.ttf', 'Pattaya.ttf'): th[0], th[1] = 'Baloo2.ttf', 700  # chữ đố cần dễ đọc
+    if SEASON:  # đổi màu nền, màu nhấn theo dịp
+        th[2], th[3], th[6] = SEASON['bg'][0], SEASON['bg'][1], SEASON['accent']
     out = f'{WORK}/final.mp4'
     cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'cups': make_cups, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
     if D.get('cta') or kind == 'tuan':  # mỗi tuần một lần ở mỗi loạt: thêm màn kêu gọi theo dõi
@@ -1550,6 +1568,11 @@ def build(kind, c, D):
             V = _append_cta(out, th); cid = str(cid) + '+cta'
             head, tags = cap.rsplit('\n\n#', 1); cap = f"{head}\n\n{V['cap']}\n▶️ Đăng ký kênh YouTube Tin Tường TV để xem thêm nhé!\n\n#{tags}"
         except Exception as e: print('CTA lỗi', e)
+    if SEASON:  # lời chúc theo dịp trong chú thích
+        try:
+            head, tags = cap.rsplit('\n\n#', 1)
+            cap = f"{head}\n\n{SEASON['emoji']} {SEASON['greet']}! · {SEASON['en']}\n\n#{tags} " + ' '.join('#' + x for x in SEASON['tags'].split())
+        except Exception as e: print('Lời chúc lỗi', e)
     if D.get('q_vi'):  # câu nói vui của ngày đưa vào chú thích
         qs = f"😹 Mèo Vui: “{str(D['q_vi']).strip()}”" + (f"\n🤖 Robot Tây: “{str(D['q_en']).strip()}”" if D.get('q_en') else '')
         head, tags = cap.rsplit('\n\n#', 1); cap = f"{head}\n\n{qs}\n\n#{tags}"
