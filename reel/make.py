@@ -545,15 +545,16 @@ def main():
         open(f'{WORK}/caption.txt', 'w', encoding='utf8').write(caption)
         try:  # bản để đăng thủ công lên YouTube Shorts: tiêu đề (tối đa 100 ký tự) + mô tả
             first = next((l.strip() for l in caption.splitlines() if l.strip()), 'Sống vui mỗi ngày')
-            ttl = (first[:88] + ' #Shorts').strip()
-            open(f'{WORK}/youtube.txt', 'w', encoding='utf8').write('TIÊU ĐỀ:\n' + ttl + '\n\nMÔ TẢ:\n' + caption + '\n\n#Shorts\n')
+            lng = bool(getattr(show, 'IS_LONG', False))  # video dài (ngang): không gắn #Shorts
+            ttl = (first[:98] if lng else first[:88] + ' #Shorts').strip()
+            open(f'{WORK}/youtube.txt', 'w', encoding='utf8').write('TIÊU ĐỀ:\n' + ttl + '\n\nMÔ TẢ:\n' + caption + ('\n' if lng else '\n\n#Shorts\n'))
         except Exception as e: print('youtube.txt lỗi', e)
         print('Tin số', c, 'loạt', kind, cid); print(caption)
         if PREVIEW:
             print('PREVIEW: không đăng, không đổi trạng thái.'); return
         if not (PAGE_ID and TOKEN):
             sys.exit('Thiếu page_id hoặc secret FB_PAGE_TOKEN_SVMN')
-        vid = publish(st, c, now, out, caption, {'kind': kind, 'id': cid}, None)
+        vid = publish(st, c, now, out, caption, {'kind': kind, 'id': cid}, None, long=bool(getattr(show, 'IS_LONG', False)))
         if kind == 'meo' and D.get('va'):  # nguồn cho Bảng vàng ở câu đố sau
             st['board_src'] = {'video': vid, 'ans': str(D['va']), 't': now}; save_state(st)
         return
@@ -713,20 +714,27 @@ def post_story(out):
         print('Story lỗi (bỏ qua)', e)
 
 
-def publish(st, c, now, out, caption, hist, answer_text):
-    """Đăng Reel, ghi trạng thái, bình luận các đáp án còn chờ của bản cũ."""
-    # 3) đăng Reel
-    r = requests.post(f'{GV}/{PAGE_ID}/video_reels', data={'upload_phase': 'start', 'access_token': TOKEN}, timeout=60)
-    print(r.status_code, r.text[:300]); r.raise_for_status()
-    vid, up = r.json()['video_id'], r.json()['upload_url']
-    size = os.path.getsize(out)
-    with open(out, 'rb') as fh:
+def publish(st, c, now, out, caption, hist, answer_text, long=False):
+    """Đăng Reel (hoặc video dài ngang lên Trang), ghi trạng thái, bình luận các đáp án còn chờ của bản cũ."""
+    if long:  # video dài 16:9: đăng như video thường của Trang (không phải Reel), không đăng Story
+        first = next((l.strip() for l in caption.splitlines() if l.strip()), 'Sống vui mỗi ngày')
+        with open(out, 'rb') as fh:
+            r = requests.post(f'{GV}/{PAGE_ID}/videos', data={'description': caption, 'title': first[:100], 'published': 'true', 'access_token': TOKEN}, files={'source': fh}, timeout=1800)
+        print('Video dài', r.status_code, r.text[:300]); r.raise_for_status()
+        vid = r.json()['id']; post_id = vid
+    else:
+      # 3) đăng Reel
+      r = requests.post(f'{GV}/{PAGE_ID}/video_reels', data={'upload_phase': 'start', 'access_token': TOKEN}, timeout=60)
+      print(r.status_code, r.text[:300]); r.raise_for_status()
+      vid, up = r.json()['video_id'], r.json()['upload_url']
+      size = os.path.getsize(out)
+      with open(out, 'rb') as fh:
         u = requests.post(up, headers={'Authorization': 'OAuth ' + TOKEN, 'offset': '0', 'file_size': str(size)}, data=fh, timeout=600)
-    print(u.status_code, u.text[:200]); u.raise_for_status()
-    fin = requests.post(f'{GV}/{PAGE_ID}/video_reels', data={'upload_phase': 'finish', 'video_id': vid, 'access_token': TOKEN,
+      print(u.status_code, u.text[:200]); u.raise_for_status()
+      fin = requests.post(f'{GV}/{PAGE_ID}/video_reels', data={'upload_phase': 'finish', 'video_id': vid, 'access_token': TOKEN,
                         'video_state': 'PUBLISHED', 'description': caption}, timeout=120)
-    print(fin.status_code, fin.text[:300]); fin.raise_for_status()
-    post_id = (fin.json() or {}).get('post_id') or ''
+      print(fin.status_code, fin.text[:300]); fin.raise_for_status()
+      post_id = (fin.json() or {}).get('post_id') or ''
     for _ in range(12):
         s = requests.get(f'{GV}/{vid}', params={'fields': 'status', 'access_token': TOKEN}, timeout=30).json()
         print(s)
@@ -742,7 +750,7 @@ def publish(st, c, now, out, caption, hist, answer_text):
     st['pending'] = pend
     save_state(st)
     set_cover(vid, out)   # ảnh bìa = khung câu hỏi, không bao giờ là khung đáp án
-    post_story(out)       # đăng thêm vào Tin (Story) của Trang
+    if not long: post_story(out)       # đăng thêm vào Tin (Story) của Trang (video dài ngang thì bỏ qua)
     new_pending = []
     for item in pend:
         ok = False

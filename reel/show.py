@@ -19,6 +19,7 @@ BOT_VOICES = ['en-US-GuyNeural', 'en-US-AndrewNeural', 'en-GB-SoniaNeural']
 BOT_FONT = 'ChakraPetch-Bold.ttf'
 BOT_FILL, BOT_FG, BOT_SUB = '#10243E', '#E6FBFF', '#7FE9FF'
 
+IS_LONG = False  # True = khung ngang 1920x1080 (video dài), False = khung dọc 1080x1920 (Reel/Shorts)
 SEASON = None  # dịp đặc biệt đang bật (do build() đặt); None = giao diện thường
 THINK = 8.0  # số giây cho người xem suy nghĩ (Apps Script có thể gửi data.think để đổi)
 GUESS_DEFAULT = ('Hmm... is it a banana?', 'Hừm… là quả chuối hả?')
@@ -196,6 +197,13 @@ def ease_back(p):
 def ease(p): p = min(1, max(0, p)); return 1 - (1 - p) ** 3
 
 
+def set_format(long):
+    """Đổi khung hình: video dài (ngang 1920x1080) hoặc Reel/Shorts (dọc 1080x1920). Gọi trước khi dựng."""
+    global W, H, IS_LONG
+    IS_LONG = bool(long); W, H = (1920, 1080) if long else (1080, 1920)
+    season.W, season.H = W, H
+
+
 def gradient(c1, c2):
     a, b = np.array(M.hexrgb(c1), float), np.array(M.hexrgb(c2), float)
     t = np.linspace(0, 1, H)[:, None]
@@ -335,12 +343,12 @@ class Stage:
             M.paste_emoji(im, ch, xx, yy, int(sz), alpha=0.28)
         if self.S:
             season.draw_fx(im, t, self.S, self.fxp, M)
-            im.alpha_composite(self.deco_top, (0, 0)); im.alpha_composite(self.deco_bot, (0, H - 230))
-            paste_c(im, self.greet, W / 2, 112 + 4 * math.sin(t * 2.4), 0.8 + 0.2 * ease_back(t / 0.5))
-        d = ImageDraw.Draw(im)
-        d.rounded_rectangle((100, 150, W - 100, 164), 7, fill=(255, 255, 255, 110))
-        d.rounded_rectangle((100, 150, 100 + (W - 200) * min(1, t / self.total), 164), 7, fill=self.th[6])
-        paste_c(im, self.title, W / 2, 240, 0.7 + 0.3 * ease_back(t / 0.3))
+            im.alpha_composite(self.deco_top, (0, 0)); im.alpha_composite(self.deco_bot, (0, H - 230)) if not IS_LONG else im.alpha_composite(self.deco_bot, (0, H - 230))
+            paste_c(im, self.greet, 330 if IS_LONG else W / 2, (74 if IS_LONG else 112) + 4 * math.sin(t * 2.4), 0.8 + 0.2 * ease_back(t / 0.5))
+        d = ImageDraw.Draw(im); by = 30 if IS_LONG else 150
+        d.rounded_rectangle((100, by, W - 100, by + 14), 7, fill=(255, 255, 255, 110))
+        d.rounded_rectangle((100, by, 100 + (W - 200) * min(1, t / self.total), by + 14), 7, fill=self.th[6])
+        paste_c(im, self.title, W / 2, 84 if IS_LONG else 240, 0.7 + 0.3 * ease_back(t / 0.3))
         return im
 
     def char(self, im, who, ch, t, over=None, x=None, y=None, size=None, boost=1.0):
@@ -443,8 +451,8 @@ def make_meo(th, out, D):
         if t_cd <= t < t_g:
             u = t - t_cd; n = max(1, int(math.ceil(THINK - u))); frac = u - int(u)
             rg = ring(1 - u / THINK, n, st.th[6], '#FFFFFF')
-            paste_c(im, rg, W / 2, 1330, 1 + 0.16 * max(0, 1 - frac / 0.22))
-            paste_c(im, cdl, W / 2, 1150)
+            paste_c(im, rg, W / 2, 950 if L else 1330, (0.85 if L else 1) * (1 + 0.16 * max(0, 1 - frac / 0.22)))
+            paste_c(im, cdl, W / 2, 790 if L else 1150)
         if t >= t_end:
             u = t - t_end
             paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3))
@@ -605,7 +613,9 @@ def _tuan_items(D):
 
 
 def make_tuan(th, out, D):
-    items = _tuan_items(D); n_ = len(items); GX, GY, GS = 70, 385, 940
+    items = _tuan_items(D); n_ = len(items); L = IS_LONG
+    GX, GY, GS = (960, 150, 830) if L else (70, 385, 940)
+    TAGP, CARDP, RINGP, RESP = ((410, 200), (1380, 560), (410, 470), (410, 650)) if L else ((W / 2, 330), (W / 2, 760), (W / 2, 1230), (W / 2, 1385))
     tr = Track()
     intro = say(hook('tuan').replace('IQ siêu khó', f'IQ {n_} câu siêu khó'), CAT_VOICES, 'in', '+6%', '+22Hz')
     tr.put(sfx_pop(), 0.0); e = tr.put(intro, 0.25, 'cat'); t = e + 0.5; segs = []
@@ -626,7 +636,7 @@ def make_tuan(th, out, D):
     e = tr.put(outv, t_end + 0.1, 'cat'); tr.put(get_laugh(C, 1.6) * 0.8, e, 'cat'); total = e + 1.9
     tr.put(music.tuan_bgm(total, tr.speak), 0.0)  # nhạc nền vui vẻ
     audio, env = tr.mix(total)
-    st = Stage(th, f'THỬ THÁCH IQ · {n_} CÂU SIÊU KHÓ', '🧠', total, env, tr.speak, char_y=1460, char_size=190)
+    st = Stage(th, f'THỬ THÁCH IQ · {n_} CÂU SIÊU KHÓ', '🧠', total, env, tr.speak, char_y=840 if L else 1460, char_size=250 if L else 190)
     panel = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); ImageDraw.Draw(panel).rounded_rectangle((0, 0, GS + 59, GS + 59), 50, fill=(255, 255, 255, 215))
     lab = M.font(th[0], 26, th[1])
     for i, sg in enumerate(segs):
@@ -644,43 +654,45 @@ def make_tuan(th, out, D):
             sg['res'] = pill(f"Hàng {it['row']}  ·  Cột {it['col']}", 52, '#2BAE66', '#FFFFFF', '✅')
         else:
             sg['tag'] = pill(f"CÂU {i + 1}/{n_} · {it['tag']}", 30, th[6], '#FFFFFF', it['emo'])
-            sg['q'] = card(it['qmain'], it['qsub'], th[0], th[1], th[4], th[5], th[6], top=it['qtop'], maxh=700, max_size=96, sub_ratio=0.45)
-            sg['a'] = card(it['amain'], it['asub'], th[0], th[1], '#FFFFFF', '#0B6B3A' if it['amain'] != 'SAI' else '#C92A2A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', maxh=700, max_size=110)
-    ic = card(f'Thử thách IQ {n_} câu siêu khó', f'IQ challenge · {n_} super hard questions', th[0], th[1], th[4], th[5], th[6], maxh=520)
-    end_p = pill(f'Bạn giải được mấy/{n_} câu?', 44, th[6], '#FFFFFF', '🧠'); end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); CY = 760
+            sg['q'] = card(it['qmain'], it['qsub'], th[0], th[1], th[4], th[5], th[6], top=it['qtop'], maxh=820 if L else 700, max_size=96, sub_ratio=0.45, w=900 if L else 940)
+            sg['a'] = card(it['amain'], it['asub'], th[0], th[1], '#FFFFFF', '#0B6B3A' if it['amain'] != 'SAI' else '#C92A2A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', maxh=820 if L else 700, max_size=110, w=900 if L else 940)
+    ic = card(f'Thử thách IQ {n_} câu siêu khó', f'IQ challenge · {n_} super hard questions', th[0], th[1], th[4], th[5], th[6], maxh=520, w=1100 if L else 940)
+    end_p = pill(f'Bạn giải được mấy/{n_} câu?', 44, th[6], '#FFFFFF', '🧠'); end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); CY = CARDP[1]; BARY = GY + GS + 14 if L else 1337
 
     def draw(t):
         im = st.base(t); cat = '😺'; over = None
         if t < segs[0]['t0']:
-            paste_c(im, ic, W / 2, 760, 0.93 + 0.07 * ease_back(t / 0.32))
+            paste_c(im, ic, W / 2, 520 if L else 760, 0.93 + 0.07 * ease_back(t / 0.32))
         elif t < t_end:
             sg = max((s_ for s_ in segs if t >= s_['t0']), key=lambda s_: s_['t0']); u = t - sg['t0']; it = sg['it']
-            paste_c(im, sg['tag'], W / 2, 330, ease_back(u / 0.3))
+            paste_c(im, sg['tag'], TAGP[0], TAGP[1], ease_back(u / 0.3))
             if it['k'] == 'odd':
                 im.alpha_composite(panel, (GX - 30, GY - 30))
                 if t < sg['rv']:
                     im.alpha_composite(sg['full'], (GX, GY)); im.alpha_composite(sg['lay'], (GX - 30, GY - 30))
                     if t >= sg['cd']:
-                        left = max(0, 1 - (t - sg['cd']) / sg['NT']); d = ImageDraw.Draw(im); d.rounded_rectangle((GX, 1337, GX + GS, 1359), 12, fill=(255, 255, 255, 150))
-                        if left > 0: d.rounded_rectangle((GX, 1337, GX + max(24, GS * left), 1359), 12, fill='#FF3B30' if left < 0.3 else th[6])
+                        left = max(0, 1 - (t - sg['cd']) / sg['NT']); d = ImageDraw.Draw(im); d.rounded_rectangle((GX, BARY, GX + GS, BARY + 22), 12, fill=(255, 255, 255, 150))
+                        if left > 0: d.rounded_rectangle((GX, BARY, GX + max(24, GS * left), BARY + 22), 12, fill='#FF3B30' if left < 0.3 else th[6])
+                        if L:
+                            fr_ = (t - sg['cd']) % 1.0; paste_c(im, ring(left, max(1, int(math.ceil(sg['NT'] * left))), st.th[6], '#FFFFFF'), RINGP[0], RINGP[1], 1 + 0.16 * max(0, 1 - fr_ / 0.22))
                         over = '🤔'; cat = '😼'
                 else:
                     v = t - sg['rv']; im.alpha_composite(sg['dim'], (GX, GY)); im.alpha_composite(sg['lay'], (GX - 30, GY - 30))
                     cs, sz = sg['cs'], sg['sz']; cx, cy = GX + (it['col'] - 1) * cs + cs / 2, GY + (it['row'] - 1) * cs + cs / 2
                     d = ImageDraw.Draw(im); rr = cs * (0.62 + 0.08 * math.sin(v * 12)); d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline='#FF3B30', width=10)
                     M.paste_emoji(im, it['b'], cx, cy, int(sz * (1 + 0.35 * ease_back(v / 0.25))))
-                    paste_c(im, sg['res'], W / 2, 1385, ease_back((v - 0.3) / 0.3)); cat = '😸'; over = '👏'
+                    paste_c(im, sg['res'], RESP[0], RESP[1], ease_back((v - 0.3) / 0.3)); cat = '😸'; over = '👏'
             elif t < sg['rv']:
-                paste_c(im, sg['q'], W / 2, CY, 0.93 + 0.07 * ease_back(u / 0.32)); over = '🤔'
+                paste_c(im, sg['q'], CARDP[0], CY, 0.93 + 0.07 * ease_back(u / 0.32)); over = '🤔'
                 if t >= sg['cd']:
                     v_ = t - sg['cd']; fr = v_ - int(v_)
-                    paste_c(im, ring(1 - v_ / sg['NT'], max(1, int(math.ceil(sg['NT'] - v_))), st.th[6], '#FFFFFF'), W / 2, 1230, 1 + 0.16 * max(0, 1 - fr / 0.22)); cat = '😼'
+                    paste_c(im, ring(1 - v_ / sg['NT'], max(1, int(math.ceil(sg['NT'] - v_))), st.th[6], '#FFFFFF'), RINGP[0], RINGP[1], 1 + 0.16 * max(0, 1 - fr / 0.22)); cat = '😼'
             else:
-                paste_c(im, sg['a'], W / 2, CY, 0.5 + 0.5 * ease_back((t - sg['rv']) / 0.32)); confetti(im, t - sg['rv'], C + 3); cat = '😸'; over = '👏'
+                paste_c(im, sg['a'], CARDP[0], CY, 0.5 + 0.5 * ease_back((t - sg['rv']) / 0.32)); confetti(im, t - sg['rv'], C + 3); cat = '😸'; over = '👏'
         else:
             u = t - t_end
-            paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3)); cat = '😹'
-        st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0, x=200); st.char(im, 'bot', '🤖', t, over=over, x=880)
+            paste_c(im, end_p, W / 2, 440 if L else 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 540 if L else 1135, ease_back((u - 0.15) / 0.3)); cat = '😹'
+        st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0, x=250 if L else 200); st.char(im, 'bot', '🤖', t, over=over, x=640 if L else 880)
         return im
 
     s0 = segs[0]; sl = segs[-1]
@@ -1036,7 +1048,7 @@ def _single(th, out, title, emoji, ask_text, qmain, qsub, amain, asub, a_vi, a_e
             paste_c(im, ring(1 - u / think, max(1, int(math.ceil(think - u))), st.th[6], '#FFFFFF'), W / 2, 1330, 1 + 0.16 * max(0, 1 - frac / 0.22))
             paste_c(im, cdl, W / 2, 1150)
         if t >= t_end:
-            u = t - t_end; paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3))
+            u = t - t_end; paste_c(im, end_p, W / 2, 880 if L else 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 970 if L else 1135, ease_back((u - 0.15) / 0.3))
         cat = '😺' if t < t_cd else '😼' if t < t_rv else '😸' if t < t_end else '😹'
         st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0)
         st.char(im, 'bot', '🤖', t, over='🤔' if t_cd <= t < t_rv else '👏' if t >= t_rv else None)
@@ -1396,23 +1408,25 @@ def make_cups(th, out, D):
     R[-1]['t_end'] = total + 1
     tr.put(music.calm_bgm(total, tr.speak, seed=3), 0.0)
     audio, env = tr.mix(total)
-    st = Stage(th, f'TÌM MÈO DƯỚI LY · #{KC + 1}', '🥤', total, env, tr.speak)
+    L = IS_LONG
+    st = Stage(th, f'TÌM MÈO DƯỚI LY · #{KC + 1}', '🥤', total, env, tr.speak, char_y=850 if L else 1330, char_size=230 if L else 270)
+    SPC = 1500 if L else 940; BANY = 175 if L else 330; CX0, BX0 = (300, 1620) if L else (250, 830)
     labels = [pill(str(k + 1), 44, '#FFFFFF', th[5]) for k in range(6)]
     tags = ['', ' · NHANH HƠN', ' · LY GIỐNG HỆT!', ' · NHANH NỮA!', ' · SIÊU NHANH!']
     banners = [pill(f'MÀN {i + 1}/5 · TÌM {q["up"]}{tags[i]}', 34, th[6], '#FFFFFF', q['em']) for i, q in enumerate(R)]
     revp = [pill(f'LY SỐ {q["fs"] + 1}!', 54, '#2BAE66', '#FFFFFF', q['em']) for q in R]
     cdl = pill('Bình luận số ly bạn chọn!', 32, '#FFFFFF', th[5]); bonk = pill('BỐP!', 76, '#F03E3E', '#FFFFFF')
     end_p = pill('Bạn tìm ra hết chưa?', 44, th[6], '#FFFFFF', '⏱️'); nxt = teaser(); end_e = pill(f'{nxt[0]} · {nxt[1]}', 32, '#FFFFFF', th[5], '⏰')
-    YT = 850
+    YT = 640 if L else 850
 
-    def sx(n, s): sp = min(300, 940 / n); return W / 2 + (s - (n - 1) / 2) * sp
+    def sx(n, s): sp = min(300, SPC / n); return W / 2 + (s - (n - 1) / 2) * sp
 
     def draw(t):
         im = st.base(t)
         r = 0
         for k, q in enumerate(R):
             if t >= q['t0']: r = k
-        q = R[r]; n = q['n']; sp = min(300, 940 / n); cw = int(min(210, sp * 0.74)); chh = int(cw * 1.1); G = q['G']
+        q = R[r]; n = q['n']; sp = min(300, SPC / n); cw = int(min(210, sp * 0.74)); chh = int(cw * 1.1); G = q['G']
         occ = list(range(n)); cur = None
         for (s0, d, i, j) in q['sw']:
             if t >= s0 + d: occ[i], occ[j] = occ[j], occ[i]
@@ -1442,11 +1456,11 @@ def make_cups(th, out, D):
             ImageDraw.Draw(im).ellipse((x - cw * 0.5, YT + 2, x + cw * 0.5, YT + 18), fill=(0, 0, 0, 50))
         if q['t_th'] <= t:
             for s in range(n): paste_c(im, labels[s], sx(n, s), YT + 80, 1.0)
-        if t >= q['t_rv'] and t < q['t_end']: paste_c(im, revp[r], W / 2, 330, ease_back((t - q['t_rv']) / 0.3)); confetti(im, t - q['t_rv'], C + r)
-        else: paste_c(im, banners[r], W / 2, 330, 0.8 + 0.2 * ease_back((t - q['t0']) / 0.3))
+        if t >= q['t_rv'] and t < q['t_end']: paste_c(im, revp[r], W / 2, BANY, ease_back((t - q['t_rv']) / 0.3)); confetti(im, t - q['t_rv'], C + r)
+        else: paste_c(im, banners[r], W / 2, BANY, 0.8 + 0.2 * ease_back((t - q['t0']) / 0.3))
         hamr = None; botx = boty = None; over = '🤔' if q['t_th'] <= t < q['t_rv'] else '👏' if t >= q['t_rv'] else None; bsize = None
         if G and G['g0'] <= t < G['ret'] + 0.5:
-            xt = sx(n, G['ws']); yt = YT - chh - 130; hx0, hy0 = 830, 1330
+            xt = sx(n, G['ws']); yt = YT - chh - 130; hx0, hy0 = BX0, (850 if L else 1330)
             if t < G['g0'] + 0.55: p = ease((t - G['g0']) / 0.55); botx = hx0 + (xt - hx0) * p; boty = hy0 + (yt - hy0) * p - 160 * math.sin(math.pi * p)
             elif t < G['ret']: botx, boty = xt, yt + 8 * math.sin(t * 9)
             else: p = ease((t - G['ret']) / 0.5); botx = xt + (hx0 - xt) * p; boty = yt + (hy0 - yt) * p - 120 * math.sin(math.pi * p)
@@ -1467,8 +1481,8 @@ def make_cups(th, out, D):
         if t >= t_end:
             u = t - t_end; paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3))
         cat = '😺' if t < q['t_th'] else '😼' if t < q['t_rv'] else '😹' if t >= t_end else '😸'
-        st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0)
-        if botx is None: st.char(im, 'bot', '🤖', t, over=over)
+        st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0, x=CX0)
+        if botx is None: st.char(im, 'bot', '🤖', t, over=over, x=BX0)
         else: st.char(im, 'bot', '🤖', t, over=over, x=botx, y=boty, size=bsize)
         if hamr: _paste_clip(im, hamr[0], hamr[1], hamr[2])
         return im
@@ -1526,14 +1540,15 @@ def _append_cta(out, th):
     tr.put(sfx_pop(), 0.0); e = tr.put(a, 0.2, 'cat'); e = tr.put(b, e + 0.1, 'bot'); total = e + 1.3
     tr.put(music.calm_bgm(total, tr.speak, seed=2), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
-    st = Stage(th, 'SỐNG VUI MỖI NGÀY', '🔔', total, env, tr.speak)
-    c = card(V['title'], V['sub'], th[0], th[1], th[4], th[5], th[6], maxh=520)
+    L = IS_LONG
+    st = Stage(th, 'SỐNG VUI MỖI NGÀY', '🔔', total, env, tr.speak, char_y=840 if L else 1330, char_size=250 if L else 270)
+    c = card(V['title'], V['sub'], th[0], th[1], th[4], th[5], th[6], maxh=520, w=1100 if L else 940)
     p1 = pill('Bấm Theo dõi Trang Sống vui mỗi ngày', 34, th[6], '#FFFFFF', '🔔'); p2 = pill('Đăng ký kênh YouTube Tin Tường TV', 32, '#FFFFFF', th[5], '▶️')
 
     def draw(t):
         im = st.base(t)
-        paste_c(im, c, W / 2, 700, 0.93 + 0.07 * ease_back(t / 0.32)); paste_c(im, p1, W / 2, 1010, ease_back((t - 0.3) / 0.3)); paste_c(im, p2, W / 2, 1100, ease_back((t - 0.5) / 0.3))
-        st.char(im, 'cat', '😹', t, boost=1.5); st.char(im, 'bot', '🤖', t, over='👏')
+        paste_c(im, c, W / 2, 420 if L else 700, 0.93 + 0.07 * ease_back(t / 0.32)); paste_c(im, p1, W / 2, 700 if L else 1010, ease_back((t - 0.3) / 0.3)); paste_c(im, p2, W / 2, 790 if L else 1100, ease_back((t - 0.5) / 0.3))
+        st.char(im, 'cat', '😹', t, boost=1.5, x=300 if L else 250); st.char(im, 'bot', '🤖', t, over='👏', x=1620 if L else 830)
         return im
 
     cp = f'{WORK}/cta.mp4'; encode(draw, total, audio, cp, shots=())
@@ -1543,6 +1558,19 @@ def _append_cta(out, th):
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', j], check=True)
     os.replace(j, out)
     return V
+
+
+LONG_KINDS = ('tuan', 'cups')  # các loạt đã có khung ngang (video dài)
+
+
+def want_long(kind, D):
+    """Loạt này lần này dựng video dài (ngang) hay Reel/Shorts (dọc)? Ép bằng data.long hoặc biến LONG; tuần luôn là video dài;
+    Tìm mèo dưới ly đăng xen kẽ: lần chẵn là bản short, lần lẻ là bản dài."""
+    if kind not in LONG_KINDS: return False
+    v = D.get('long', os.environ.get('LONG', ''))
+    if str(v).strip() != '': return truthy(v)
+    if kind == 'tuan': return True
+    return KC % 2 == 1
 
 
 def build(kind, c, D):
@@ -1556,6 +1584,7 @@ def build(kind, c, D):
     try: THINK = float(min(12, max(4, float(D.get('think') or THINK))))
     except Exception: pass
     os.makedirs(WORK, exist_ok=True); M.ensure_fonts()
+    set_format(want_long(kind, D)); print('Khung hình:', 'ngang (video dài)' if IS_LONG else 'dọc (Reel/Shorts)')
     music.STYLE = KC * 13 + sum(map(ord, kind)) * 7  # mỗi video một cách phối nhạc nền khác nhau
     th = list(M.THEMES[(C * 5) % len(M.THEMES)])
     if th[0] in ('Pacifico.ttf', 'DancingScript.ttf', 'Lobster.ttf', 'Pattaya.ttf'): th[0], th[1] = 'Baloo2.ttf', 700  # chữ đố cần dễ đọc
@@ -1568,6 +1597,7 @@ def build(kind, c, D):
             V = _append_cta(out, th); cid = str(cid) + '+cta'
             head, tags = cap.rsplit('\n\n#', 1); cap = f"{head}\n\n{V['cap']}\n▶️ Đăng ký kênh YouTube Tin Tường TV để xem thêm nhé!\n\n#{tags}"
         except Exception as e: print('CTA lỗi', e)
+    if IS_LONG: cid = str(cid) + '+long'
     if SEASON:  # lời chúc theo dịp trong chú thích
         try:
             head, tags = cap.rsplit('\n\n#', 1)
