@@ -1571,7 +1571,7 @@ def build(kind, c, D):
     if SEASON:  # lời chúc theo dịp trong chú thích
         try:
             head, tags = cap.rsplit('\n\n#', 1)
-            cap = f"{head}\n\n{SEASON['emoji']} {SEASON['greet']}! · {SEASON['en']}\n\n#{tags} " + ' '.join('#' + x for x in SEASON['tags'].split())
+            cap = f"{head}\n\n{SEASON['emoji']} {SEASON['greet'].rstrip('!')}! · {SEASON['en']}\n\n#{tags} " + ' '.join('#' + x for x in SEASON['tags'].split())
         except Exception as e: print('Lời chúc lỗi', e)
     if D.get('q_vi'):  # câu nói vui của ngày đưa vào chú thích
         qs = f"😹 Mèo Vui: “{str(D['q_vi']).strip()}”" + (f"\n🤖 Robot Tây: “{str(D['q_en']).strip()}”" if D.get('q_en') else '')
