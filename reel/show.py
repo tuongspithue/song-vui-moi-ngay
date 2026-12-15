@@ -345,7 +345,7 @@ class Stage:
             season.draw_fx(im, t, self.S, self.fxp, M)
             im.alpha_composite(self.deco_top, (0, 0)); im.alpha_composite(self.deco_bot, (0, H - 230)) if not IS_LONG else im.alpha_composite(self.deco_bot, (0, H - 230))
             paste_c(im, self.greet, 330 if IS_LONG else W / 2, (74 if IS_LONG else 112) + 4 * math.sin(t * 2.4), 0.8 + 0.2 * ease_back(t / 0.5))
-        d = ImageDraw.Draw(im); by = 30 if IS_LONG else 150
+        d = ImageDraw.Draw(im); by = 12 if IS_LONG else 150
         d.rounded_rectangle((100, by, W - 100, by + 14), 7, fill=(255, 255, 255, 110))
         d.rounded_rectangle((100, by, 100 + (W - 200) * min(1, t / self.total), by + 14), 7, fill=self.th[6])
         paste_c(im, self.title, W / 2, 84 if IS_LONG else 240, 0.7 + 0.3 * ease_back(t / 0.3))
@@ -451,8 +451,8 @@ def make_meo(th, out, D):
         if t_cd <= t < t_g:
             u = t - t_cd; n = max(1, int(math.ceil(THINK - u))); frac = u - int(u)
             rg = ring(1 - u / THINK, n, st.th[6], '#FFFFFF')
-            paste_c(im, rg, W / 2, 950 if L else 1330, (0.85 if L else 1) * (1 + 0.16 * max(0, 1 - frac / 0.22)))
-            paste_c(im, cdl, W / 2, 790 if L else 1150)
+            paste_c(im, rg, W / 2, 985 if L else 1330, (0.75 if L else 1) * (1 + 0.16 * max(0, 1 - frac / 0.22)))
+            paste_c(im, cdl, W / 2, 855 if L else 1150)
         if t >= t_end:
             u = t - t_end
             paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3))
@@ -1410,23 +1410,23 @@ def make_cups(th, out, D):
     audio, env = tr.mix(total)
     L = IS_LONG
     st = Stage(th, f'TÌM MÈO DƯỚI LY · #{KC + 1}', '🥤', total, env, tr.speak, char_y=850 if L else 1330, char_size=230 if L else 270)
-    SPC = 1500 if L else 940; BANY = 175 if L else 330; CX0, BX0 = (300, 1620) if L else (250, 830)
+    SPC = 1500 if L else 940; BANY = 165 if L else 330; CX0, BX0 = (200, 1720) if L else (250, 830); SPM, CWM = (380, 270) if L else (300, 210)
     labels = [pill(str(k + 1), 44, '#FFFFFF', th[5]) for k in range(6)]
     tags = ['', ' · NHANH HƠN', ' · LY GIỐNG HỆT!', ' · NHANH NỮA!', ' · SIÊU NHANH!']
     banners = [pill(f'MÀN {i + 1}/5 · TÌM {q["up"]}{tags[i]}', 34, th[6], '#FFFFFF', q['em']) for i, q in enumerate(R)]
     revp = [pill(f'LY SỐ {q["fs"] + 1}!', 54, '#2BAE66', '#FFFFFF', q['em']) for q in R]
     cdl = pill('Bình luận số ly bạn chọn!', 32, '#FFFFFF', th[5]); bonk = pill('BỐP!', 76, '#F03E3E', '#FFFFFF')
     end_p = pill('Bạn tìm ra hết chưa?', 44, th[6], '#FFFFFF', '⏱️'); nxt = teaser(); end_e = pill(f'{nxt[0]} · {nxt[1]}', 32, '#FFFFFF', th[5], '⏰')
-    YT = 640 if L else 850
+    YT = 700 if L else 850
 
-    def sx(n, s): sp = min(300, SPC / n); return W / 2 + (s - (n - 1) / 2) * sp
+    def sx(n, s): sp = min(SPM, SPC / n); return W / 2 + (s - (n - 1) / 2) * sp
 
     def draw(t):
         im = st.base(t)
         r = 0
         for k, q in enumerate(R):
             if t >= q['t0']: r = k
-        q = R[r]; n = q['n']; sp = min(300, SPC / n); cw = int(min(210, sp * 0.74)); chh = int(cw * 1.1); G = q['G']
+        q = R[r]; n = q['n']; sp = min(SPM, SPC / n); cw = int(min(CWM, sp * 0.74)); chh = int(cw * 1.1); G = q['G']
         occ = list(range(n)); cur = None
         for (s0, d, i, j) in q['sw']:
             if t >= s0 + d: occ[i], occ[j] = occ[j], occ[i]
