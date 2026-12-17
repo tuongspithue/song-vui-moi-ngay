@@ -451,8 +451,8 @@ def make_meo(th, out, D):
         if t_cd <= t < t_g:
             u = t - t_cd; n = max(1, int(math.ceil(THINK - u))); frac = u - int(u)
             rg = ring(1 - u / THINK, n, st.th[6], '#FFFFFF')
-            paste_c(im, rg, W / 2, 985 if L else 1330, (0.75 if L else 1) * (1 + 0.16 * max(0, 1 - frac / 0.22)))
-            paste_c(im, cdl, W / 2, 855 if L else 1150)
+            paste_c(im, rg, W / 2, 1330, 1 + 0.16 * max(0, 1 - frac / 0.22))
+            paste_c(im, cdl, W / 2, 1150)
         if t >= t_end:
             u = t - t_end
             paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3))
@@ -1048,7 +1048,7 @@ def _single(th, out, title, emoji, ask_text, qmain, qsub, amain, asub, a_vi, a_e
             paste_c(im, ring(1 - u / think, max(1, int(math.ceil(think - u))), st.th[6], '#FFFFFF'), W / 2, 1330, 1 + 0.16 * max(0, 1 - frac / 0.22))
             paste_c(im, cdl, W / 2, 1150)
         if t >= t_end:
-            u = t - t_end; paste_c(im, end_p, W / 2, 880 if L else 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 970 if L else 1135, ease_back((u - 0.15) / 0.3))
+            u = t - t_end; paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3))
         cat = '😺' if t < t_cd else '😼' if t < t_rv else '😸' if t < t_end else '😹'
         st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0)
         st.char(im, 'bot', '🤖', t, over='🤔' if t_cd <= t < t_rv else '👏' if t >= t_rv else None)
@@ -1476,10 +1476,10 @@ def make_cups(th, out, D):
             if G['hit'] <= t < G['ret']: paste_c(im, bonk, xt, boty - 165, ease_back((t - G['hit']) / 0.2))
         if q['t_th'] <= t < (G['g0'] if G else q['t_rv']):
             u = t - q['t_th']; frac = u - int(u)
-            paste_c(im, ring(1 - u / q['think'], max(1, int(math.ceil(q['think'] - u))), st.th[6], '#FFFFFF'), W / 2, 1330, 1 + 0.16 * max(0, 1 - frac / 0.22))
-            paste_c(im, cdl, W / 2, 1150)
+            paste_c(im, ring(1 - u / q['think'], max(1, int(math.ceil(q['think'] - u))), st.th[6], '#FFFFFF'), W / 2, 985 if L else 1330, (0.75 if L else 1) * (1 + 0.16 * max(0, 1 - frac / 0.22)))
+            paste_c(im, cdl, W / 2, 855 if L else 1150)
         if t >= t_end:
-            u = t - t_end; paste_c(im, end_p, W / 2, 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 1135, ease_back((u - 0.15) / 0.3))
+            u = t - t_end; paste_c(im, end_p, W / 2, 880 if L else 1050, ease_back(u / 0.3)); paste_c(im, end_e, W / 2, 970 if L else 1135, ease_back((u - 0.15) / 0.3))
         cat = '😺' if t < q['t_th'] else '😼' if t < q['t_rv'] else '😹' if t >= t_end else '😸'
         st.char(im, 'cat', cat, t, boost=1.5 if t >= t_end else 1.0, x=CX0)
         if botx is None: st.char(im, 'bot', '🤖', t, over=over, x=BX0)
