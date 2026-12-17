@@ -1065,7 +1065,7 @@ HOOKS = {
               'Cô giáo Ngữ văn nhìn thấy là mỉm cười ngay!', 'Thử xem bạn có làm Vua Tiếng Việt được không!', 'Hai câu thôi, nhưng không dễ đâu!', 'Đừng vội, nghĩ kỹ rồi hãy trả lời!'],
     'meo': ['Câu đố này làm Robot Tây vò đầu bứt tai!', 'Bạn nhanh hơn Robot Tây không?', 'Nghe thì dễ, nghĩ mới khó!', 'Đố bạn đấy, đừng nhìn đáp án nhé!',
             'Robot Tây đoán sai mất rồi, còn bạn thì sao?', 'Thử vận may đầu óc nào!', 'Mèo Vui đố, bạn dám thử không?', 'Đoán đúng thì bạn cực kỳ nhanh trí!'],
-    'cups': ['Mắt bạn có theo kịp mấy cái ly không?', 'Chú vật nhỏ trốn dưới ly nào đây?', 'Đừng chớp mắt, ly đang chạy đấy!', 'Robot Tây đoán sai mất rồi, còn bạn thì sao?', 'Nhìn thật kỹ, ly nào giấu bí mật?', 'Thử tài theo dõi cùng Mèo Vui nào!'],
+    'cups': ['Mèo Vui vừa giấu một bí mật dưới cái ly. Bạn đoán ra không?', 'Ba, hai, một, xáo ly! Bạn có bắt kịp không?', 'Mèo Vui thách bạn: mắt bạn nhanh hơn tay mèo không?', 'Có một bạn nhỏ đang trốn. Ly nào giấu bạn ấy đây?', 'Chỉ cần nhìn thật kỹ là bạn thắng. Sẵn sàng chưa?', 'Robot Tây tự tin lắm, nhưng bạn thì sao nhỉ?', 'Ly chạy nhanh lắm đó, đừng rời mắt nhé!', 'Ai theo dõi giỏi, giơ tay lên! Thử nhé!', 'Năm màn chơi, càng lúc càng nhanh. Bạn trụ được mấy màn?', 'Bí mật nằm dưới một cái ly. Chọn đúng là thắng!', 'Thử xem trí nhớ mắt của bạn cỡ nào nào!', 'Mèo Vui xáo ly đây, nhìn kỹ nha!'],
     'dungsai': ['Bạn có chắc mình biết điều này?', 'Nhiều người tin sai điều này đấy!', 'Đúng hay sai? Phải suy nghĩ nhanh nhé!', 'Kiến thức quen mà dễ nhầm!',
                 'Thử xem trực giác của bạn chuẩn không!', 'Đừng tin vội, hãy suy nghĩ!', 'Ai cũng tưởng biết, nhưng chưa chắc!', 'Một câu nhanh, đúng hay sai?'],
     'quyluat': ['Bạn nhìn ra quy luật trong mấy giây?', 'Dãy số này giấu một bí mật!', 'Thử thách IQ trong tích tắc!', 'Giỏi toán mới nhìn ra nhanh được!',
@@ -1373,7 +1373,7 @@ def make_cups(th, out, D):
             dict(n=6, m=11, d0=0.27, think=4.0, same=True, gag=False)]
     CR, CP = '+6%', '+22Hz'
     tr = Track(); tr.put(sfx_pop(), 0.0)
-    e = tr.put(say(hook('cups') + ' Tìm chú vật nhỏ trốn dưới ly nào!', CAT_VOICES, 'in', CR, CP), 0.25, 'cat'); t = e + 0.2
+    e = tr.put(say(hook('cups'), CAT_VOICES, 'in', CR, CP), 0.25, 'cat'); t = e + 0.2
     R = []
     for r, B in enumerate(base):
         n, m, d0, think = B['n'], B['m'] + (extra if r else 0), B['d0'], B['think']; nm, em, up = names[r]
