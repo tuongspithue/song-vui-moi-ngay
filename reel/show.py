@@ -1327,7 +1327,11 @@ _CUPC = ['#FF6B6B', '#20C5B5', '#FFB020', '#8E6CF0', '#FF7EB6', '#5BC236', '#3B8
 _CUPS = {}
 _ITEMS = [('chú mèo', '😺', 'MÈO'), ('chú cún', '🐶', 'CÚN'), ('chú thỏ', '🐰', 'THỎ'), ('chú gấu trúc', '🐼', 'GẤU TRÚC'), ('chú cáo', '🦊', 'CÁO'),
           ('chú gà con', '🐥', 'GÀ CON'), ('chú khỉ', '🐵', 'KHỈ'), ('chú ếch', '🐸', 'ẾCH'), ('chú cánh cụt', '🐧', 'CÁNH CỤT'),
-          ('chú kỳ lân', '🦄', 'KỲ LÂN'), ('chú vịt', '🦆', 'VỊT'), ('chú chuột hamster', '🐹', 'HAMSTER')]
+          ('chú kỳ lân', '🦄', 'KỲ LÂN'), ('chú vịt', '🦆', 'VỊT'), ('chú chuột hamster', '🐹', 'HAMSTER'),
+          ('viên kim cương', '💎', 'KIM CƯƠNG'), ('túi tiền', '💰', 'TÚI TIỀN'), ('tờ tiền', '💵', 'TỜ TIỀN'), ('hộp quà', '🎁', 'HỘP QUÀ'),
+          ('chiếc vương miện', '👑', 'VƯƠNG MIỆN'), ('chiếc cúp vàng', '🏆', 'CÚP VÀNG'), ('chiếc nhẫn', '💍', 'NHẪN'), ('chìa khóa vàng', '🔑', 'CHÌA KHÓA'),
+          ('ngôi sao', '⭐', 'NGÔI SAO'), ('quả táo', '🍎', 'QUẢ TÁO'), ('chiếc bánh vòng', '🍩', 'BÁNH VÒNG'), ('quả bóng bay', '🎈', 'BÓNG BAY'),
+          ('viên ngọc', '🔮', 'VIÊN NGỌC'), ('miếng pizza', '🍕', 'PIZZA')]
 _SAME = ['#20C5B5', '#FF7EB6', '#FFB020']
 _NUMW = ['một', 'hai', 'ba', 'bốn', 'năm', 'sáu']
 
@@ -1365,7 +1369,10 @@ def _hammer(phi, alpha=1.0):
 
 def make_cups(th, out, D):
     rg = random.Random(KC * 53 + 7)
-    names = [_ITEMS[0]] + rg.sample(_ITEMS[1:], 4)
+    kinds_ = [x for x in range(len(_ITEMS))]; pick_ = rg.sample(kinds_, 5)
+    if not any(k < 12 for k in pick_[:3]): pick_[0] = rg.randrange(12)  # luôn có ít nhất một bạn thú trong ba màn đầu
+    if not any(k >= 12 for k in pick_): pick_[rg.randrange(1, 5)] = rg.randrange(12, len(_ITEMS))  # và ít nhất một báu vật
+    names = [_ITEMS[k] for k in pick_]
     extra = KC % 3
     pal = rg.sample(_CUPC, 6); sm = rg.sample(_CUPC, 3)  # màu ly đổi theo từng video
     base = [dict(n=3, m=3, d0=0.70, think=3.0, same=False, gag=False), dict(n=4, m=5, d0=0.55, think=3.0, same=False, gag=True),
@@ -1489,8 +1496,8 @@ def make_cups(th, out, D):
 
     g1, g3 = R[1]['G'], R[3]['G']
     encode(draw, total, audio, out, shots=(R[0]['t_lift'] + 0.7, R[1]['sw'][1][0] + 0.15, g1['open'] + 0.5, g1['hit'] + 0.3, R[2]['sw'][2][0] + 0.1, g3['hit'] + 0.3, R[4]['sw'][3][0] + 0.1, R[4]['t_rv'] + 0.6))
-    cap = ("🥤 Tìm mèo dưới ly! Nhìn thật kỹ, theo dõi chú vật nhỏ trốn dưới ly nào, rồi bình luận số ly nhé.\n"
-           "🥤 Cup Shuffle! Watch the cups and tell us which one hides the animal.\n\n"
+    cap = ("🥤 Tìm mèo dưới ly! Nhìn thật kỹ, theo dõi xem ly nào đang giấu báu vật, rồi bình luận số ly nhé.\n"
+           "🥤 Cup Shuffle! Watch the cups and tell us which one hides the treasure.\n\n"
            "⏱️ 5 màn, nhanh dần và khó dần! Mỗi màn bình luận số ly bạn chọn nhé.\n\n"
            "#SongVuiMoiNgay #TimMeoDuoiLy #CupShuffle #ThuThachMat #BrainTeaser")
     return cap, f'cups-{KC % 9}-' + ''.join(str(q['fs']) for q in R)
