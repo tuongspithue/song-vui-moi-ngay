@@ -153,3 +153,21 @@ def build_deco(S, M):
     M.paste_emoji(bot, c[0], 105, 140, 190); M.paste_emoji(bot, c[-1], 235, 185, 110)
     M.paste_emoji(bot, c[0], W - 105, 140, 190); M.paste_emoji(bot, c[-1], W - 235, 185, 110)
     return top, bot
+
+
+# các phối màu nền thay thế cho từng dịp: (màu trên, màu dưới, màu nhấn). Mỗi video chọn một bộ khác nhau.
+ALTS = {
+    'xmas': [('#1E8E5A', '#0B4F3A', '#C92A2A'), ('#B3202A', '#6B0F1A', '#1E8E5A'), ('#0B1D4D', '#1C4E9C', '#F59F00'), ('#7DD3FC', '#1E6FD9', '#C92A2A'),
+             ('#F59F00', '#B5380F', '#1E8E5A'), ('#3B1C6B', '#C2255C', '#F59F00'), ('#0F766E', '#134E4A', '#F43F5E'), ('#FDE68A', '#16A34A', '#C92A2A')],
+    'newyear': [('#1B1464', '#6C2BD9', '#F59F00'), ('#0B1D4D', '#D97706', '#FDE047'), ('#134E4A', '#BE185D', '#FDE047'), ('#111827', '#7C3AED', '#22D3EE')],
+    'tet': [('#E03131', '#FFB703', '#A61E1E'), ('#9B1C1C', '#E03131', '#FFB703'), ('#FF8FB1', '#FFB703', '#A61E1E'), ('#FFB703', '#E8590C', '#A61E1E')],
+    'trungthu': [('#1E1B4B', '#5B21B6', '#F59F00'), ('#0B1D4D', '#1D4ED8', '#FDE047'), ('#312E81', '#DB2777', '#FDE047')],
+    'valentine': [('#FF8FB1', '#E64980', '#AD1457'), ('#9D174D', '#F43F5E', '#FDE68A'), ('#FBCFE8', '#A855F7', '#BE185D')],
+    'halloween': [('#2B1B4F', '#E8590C', '#E8590C'), ('#111827', '#7C3AED', '#F97316'), ('#14532D', '#7E22CE', '#F97316')],
+    'children': [('#74C0FC', '#FFD43B', '#E8590C'), ('#FF8FB1', '#FFD43B', '#1971C2'), ('#69DB7C', '#4DABF7', '#E8590C')],
+}
+
+
+def pick_bg(s, salt):
+    a = ALTS.get(s['key'])
+    return a[salt % len(a)] if a else (s['bg'][0], s['bg'][1], s['accent'])
