@@ -128,6 +128,7 @@ pre.cap{white-space:pre-wrap;font:13px/1.55 'Be Vietnam Pro',sans-serif;backgrou
       <div class="item" style="padding-top:0"><div><b>Tự động đăng theo lịch</b><div class="muted">Tắt để dừng toàn bộ bài theo lịch (bài đăng tay vẫn chạy).</div></div><label class="sw" style="margin-left:auto"><input type="checkbox" id="cfg-run"><span></span></label></div>
       <div class="item"><div><b>Giờ im lặng</b><div class="muted">Không đăng trong khung giờ này (giờ Việt Nam).</div></div><label class="sw" style="margin-left:auto"><input type="checkbox" id="cfg-q"><span></span></label></div>
       <div class="row2" style="margin-top:10px" id="qrow"><span class="muted">Từ</span><input type="number" id="cfg-qf" min="0" max="23" style="width:80px"><span class="muted">giờ đến</span><input type="number" id="cfg-qt" min="0" max="23" style="width:80px"><span class="muted">giờ</span></div>
+      <div class="item"><div><b>Video dài (khung ngang)</b><div class="muted">Tắt để Tìm mèo dưới ly và Thử thách IQ tuần chỉ đăng bản dọc (Shorts/Reel). Bật lại là tự đăng xen kẽ.</div></div><label class="sw" style="margin-left:auto"><input type="checkbox" id="cfg-long"><span></span></label></div>
       <div class="row2" style="margin-top:14px"><button class="btn" id="saveCfg">💾 Lưu cấu hình</button><span class="muted" id="cfgNote">Thay đổi có hiệu lực từ bài kế tiếp.</span></div>
     </div>
     <div class="card">
@@ -208,7 +209,7 @@ const ROT=['odd','tienganh','meo','quyluat','dungsai','emoji','vuatv','cups'];
 let WD=[[[6,30],[11,45],[16,30],[19,30]],[[6,30],[7,30],[11,45],[16,30],[19,30]]];
 let PLAN=[['quyluat','meo','odd','emoji'],['vuatv','tienganh','emoji','odd'],['vuatv','quyluat','odd','emoji'],['meo','dungsai','odd','tienganh'],['tienganh','vuatv','odd','emoji'],['quyluat','cups','meo','emoji','odd'],['dungsai','cups','vuatv','quyluat','tienganh']]; // giá trị dự phòng; lịch thật được nạp từ Apps Script (CFG) trong loadSched()
 let EPOCH=Date.UTC(2026,10,23); const DAYN=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
-let RUNS_OK=true,S={}, CFG={paused:false,disabled:[],quiet:{on:false,from:23,to:5}}, CFGSHA=null, TOK='apps-script',USER='',SHEETURL='', logN=30, wOff=0, bank={};
+let RUNS_OK=true,S={}, CFG={paused:false,long:true,disabled:[],quiet:{on:false,from:23,to:5}}, CFGSHA=null, TOK='apps-script',USER='',SHEETURL='', logN=30, wOff=0, bank={};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const vn=(ms=Date.now())=>new Date(ms+7*3600e3);
 const pad=n=>String(n).padStart(2,'0');
@@ -289,7 +290,7 @@ function renderKinds(){
    <div class="acts"><button class="btn ghost sm" data-prev="${k}">▶ Xem thử</button><button class="btn sm" data-post="${k}">🚀 Đăng ngay</button></div></div>`}).join('');
 }
 function renderCfg(){
-  $('#cfg-run').checked=!CFG.paused;const q=CFG.quiet||{};$('#cfg-q').checked=!!q.on;$('#cfg-qf').value=q.from??23;$('#cfg-qt').value=q.to??5;$('#qrow').style.opacity=q.on?1:.45;
+  $('#cfg-run').checked=!CFG.paused;$('#cfg-long').checked=CFG.long!==false;const q=CFG.quiet||{};$('#cfg-q').checked=!!q.on;$('#cfg-qf').value=q.from??23;$('#cfg-qt').value=q.to??5;$('#qrow').style.opacity=q.on?1:.45;
 }
 function renderSched(){
   const base=vn(Date.now()+wOff*7*864e5),dn=dayNum(base),mon=dn-(((dn%7)+7)%7),today=dayNum(vn()),nowM=vn().getUTCHours()*60+vn().getUTCMinutes(),nx=nextSlot();
@@ -367,7 +368,7 @@ async function saveCfg(){
   if(!TOK){toast('Cần nhập khóa trong Cài đặt',true);return go('set')}
   const b=$('#saveCfg');b.disabled=true;b.innerHTML='<span class="spin"></span>Đang lưu';
   try{
-    CFG.paused=!$('#cfg-run').checked;CFG.quiet={on:$('#cfg-q').checked,from:+$('#cfg-qf').value,to:+$('#cfg-qt').value};
+    CFG.paused=!$('#cfg-run').checked;CFG.long=$('#cfg-long').checked;CFG.quiet={on:$('#cfg-q').checked,from:+$('#cfg-qf').value,to:+$('#cfg-qt').value};
     CFG.disabled=$$('[data-dis]').filter(i=>!i.checked).map(i=>i.dataset.dis);
     await srv('saveCfg',{cfg:CFG});
     toast('Đã lưu cấu hình ✔');render();

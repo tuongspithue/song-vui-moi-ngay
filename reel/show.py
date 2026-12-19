@@ -1576,6 +1576,9 @@ def want_long(kind, D):
     if kind not in LONG_KINDS: return False
     v = D.get('long', os.environ.get('LONG', ''))
     if str(v).strip() != '': return truthy(v)
+    try:  # công tắc "Video dài" ở bảng điều khiển (config.json): tắt thì mọi loạt đăng bản dọc (Shorts)
+        if json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'config.json'), encoding='utf8')).get('long') is False: return False
+    except Exception: pass
     if kind == 'tuan': return True
     return KC % 2 == 1
 
