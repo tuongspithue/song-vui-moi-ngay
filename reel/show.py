@@ -1387,9 +1387,9 @@ def make_cups(th, out, D):
     names = [_ITEMS[k] for k in pick_]
     extra = KC % 3
     pal = rg.sample(_CUPC, 6); sm = rg.sample(_CUPC, 3)  # màu ly đổi theo từng video
-    base = [dict(n=3, m=3, d0=0.70, think=3.0, same=False, gag=False), dict(n=4, m=5, d0=0.55, think=3.0, same=False, gag=True),
-            dict(n=4, m=7, d0=0.45, think=3.5, same=True, gag=False), dict(n=5, m=8, d0=0.36, think=3.5, same=True, gag=True),
-            dict(n=6, m=11, d0=0.27, think=4.0, same=True, gag=False)]
+    base = [dict(n=3, m=3, d0=0.70, think=3.0, same=False, gag=False), dict(n=4, m=5, d0=0.55, think=3.0, same=False, gag=False),
+            dict(n=4, m=7, d0=0.45, think=3.5, same=True, gag=True), dict(n=5, m=8, d0=0.36, think=3.5, same=True, gag=False),
+            dict(n=6, m=11, d0=0.27, think=4.0, same=True, gag=True)]
     CR, CP = '+6%', '+22Hz'
     tr = Track(); HOOK = 2.1  # 2 giây đầu: Robot đoán sai rồi bị gõ, để gây chú ý
     HG = dict(ws=1, g0=0.0, fly=0.3, back=0.35, open=0.35, hs=0.62, hit=1.27, ret=1.85, end=1.95)
@@ -1529,7 +1529,7 @@ def make_cups(th, out, D):
         if shake: im = im.transform(im.size, Image.AFFINE, (1, 0, shake[0], 0, 1, shake[1]), resample=Image.BILINEAR)
         return im
 
-    g1, g3 = R[1]['G'], R[3]['G']
+    g1, g3 = R[2]['G'], R[4]['G']
     encode(draw, total, audio, out, shots=(HG['hs'] + 0.3, HG['hit'] + 0.04, HG['hit'] + 0.3, R[0]['t_lift'] + 0.7, R[1]['sw'][1][0] + 0.15, g1['open'] + 0.5, g1['hit'] + 0.3, R[2]['sw'][2][0] + 0.1, g3['hit'] + 0.3, R[4]['sw'][3][0] + 0.1, R[4]['t_rv'] + 0.6))
     cap = ("🥤 Tìm mèo dưới ly! Nhìn thật kỹ, theo dõi xem ly nào đang giấu báu vật, rồi bình luận số ly nhé.\n"
            "🥤 Cup Shuffle! Watch the cups and tell us which one hides the treasure.\n\n"
