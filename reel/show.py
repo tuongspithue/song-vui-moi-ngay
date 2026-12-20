@@ -101,9 +101,17 @@ def trim(x, thr=0.012):
     return x[max(0, idx[0] - 400):min(len(x), idx[-1] + 2500)]
 
 
+def _cfg_get(key, default):
+    try: return json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'config.json'), encoding='utf8')).get(key, default)
+    except Exception: return default
+
+
 def say(text, voices, tag, rate='+0%', pitch='+0Hz', robot=False):
     """Đọc bằng edge-tts; lỗi thì thử giọng dự phòng (không bỏ tin)."""
     text = ' '.join(text.replace('…', '...').split())
+    if voices is CAT_VOICES:  # tốc độ giọng Mèo chỉnh ở bảng điều khiển (config.json: cat_speed, % cộng thêm; mặc định +10)
+        try: rate = '%+d%%' % max(-30, min(60, int(rate.rstrip('%')) + int(_cfg_get('cat_speed', 10))))
+        except Exception: pass
     if M.DRY_TTS:
         return np.zeros(int(SR * max(0.9, len(text) / 15.0)))
     import edge_tts
