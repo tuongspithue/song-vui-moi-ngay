@@ -56,6 +56,20 @@ jobs:
           YT_PRIVACY: public
           WORK_DIR: /tmp/svmn
         run: python reel/yt_upload.py
+      - name: Lưu video để tải về đăng tay (TikTok...)
+        if: success() && github.event.inputs.preview != 'true' && github.event.client_payload.preview != true
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read N KIND < <(python -c "import json;h=json.load(open('state.json'))['history'][-1];print(h['n'],h['kind'])")
+          [ -f /tmp/svmn/final.mp4 ] || exit 0
+          cp /tmp/svmn/final.mp4 "/tmp/$N-$KIND.mp4"
+          cp /tmp/svmn/caption.txt "/tmp/$N-$KIND.txt" 2>/dev/null || true
+          gh release view videos >/dev/null 2>&1 || gh release create videos --title "Video đã đăng (tải về đăng tay)" --notes "Tự động lưu mỗi video vừa đăng, giữ 60 video gần nhất."
+          gh release upload videos "/tmp/$N-$KIND.mp4" $(ls "/tmp/$N-$KIND.txt" 2>/dev/null) --clobber
+          # giữ 60 video gần nhất (mỗi video có 2 tệp)
+          gh api "repos/${{ github.repository }}/releases/tags/videos" --jq '.assets|sort_by(.created_at)|reverse|.[120:]|.[].id' | while read id; do gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$id"; done
       - name: Lưu video xem thử
         if: always()
         uses: actions/upload-artifact@v4

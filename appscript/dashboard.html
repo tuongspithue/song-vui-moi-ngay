@@ -265,11 +265,12 @@ function render(){
   $('#spark').innerHTML=days.map(d=>{const v=perDay[d[0]]||0;return `<div style="height:${Math.max(4,v/dm*100)}%"><i>${v||''}</i></div>`}).join('');
   $('#spkl').innerHTML=days.map(d=>`<span>${d[1].split('/')[0]}</span>`).join('');
   // recent / log
-  const row=h=>`<div class="item">${chip(h.kind)}<div><div style="font-size:13px;font-weight:600">#${h.n} · ${esc(h.id)}</div></div><div class="tm">${fmtVN(hTime(h))}${h.post?`<br><a target="_blank" rel="noopener" href="https://www.facebook.com/${h.post}">Mở bài ↗</a>`:''}</div></div>`;
+  const row=h=>`<div class="item">${chip(h.kind)}<div><div style="font-size:13px;font-weight:600">#${h.n} · ${esc(h.id)}</div></div><div class="tm">${fmtVN(hTime(h))}${h.post?`<br><a target="_blank" rel="noopener" href="https://www.facebook.com/${h.post}">Mở bài ↗</a>`:''}${dl(h)}</div></div>`;
   $('#recent').innerHTML=H.slice(-10).reverse().map(row).join('')||'<div class="muted">Chưa có bài.</div>';
   renderLog(row);renderKinds();renderCfg();renderSched();renderSys();
   $('#logKind').innerHTML='<option value="">Tất cả loạt</option>'+Object.keys(by).map(k=>`<option value="${k}">${(KINDS[k]||{n:k}).n}</option>`).join('');
 }
+const DLB=`https://github.com/${REPO}/releases/download/videos/`,dl=h=>(h.n>=197&&h.n>(S.counter||0)-60)?`<br><a href="${DLB}${h.n}-${h.kind}.mp4">⬇️ Tải video</a> · <a href="${DLB}${h.n}-${h.kind}.txt">📝 Chú thích</a>`:'';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function nextSlot(){
   const n=vn(),dn=dayNum(n),ts=times(dn),mins=n.getUTCHours()*60+n.getUTCMinutes();
@@ -448,7 +449,7 @@ $('#saveCfg').onclick=saveCfg;
 $('#bStats').onclick=()=>quick('stats.yml','cập nhật số liệu');
 $('#wPrev').onclick=()=>{wOff--;renderSched()};$('#wNext').onclick=()=>{wOff++;renderSched()};$('#wNow').onclick=()=>{wOff=0;renderSched()};
 $('#logKind').onchange=()=>{logN=30;load2()};$('#logQ').oninput=()=>{logN=30;load2()};$('#logMore').onclick=()=>{logN+=40;load2()};
-function load2(){const row=h=>`<div class="item">${chip(h.kind)}<div style="font-size:13px;font-weight:600">#${h.n} · ${esc(h.id)}</div><div class="tm">${fmtVN(hTime(h))}${h.post?`<br><a target="_blank" rel="noopener" href="https://www.facebook.com/${h.post}">Mở bài ↗</a>`:''}</div></div>`;renderLog(row)}
+function load2(){const row=h=>`<div class="item">${chip(h.kind)}<div style="font-size:13px;font-weight:600">#${h.n} · ${esc(h.id)}</div><div class="tm">${fmtVN(hTime(h))}${h.post?`<br><a target="_blank" rel="noopener" href="https://www.facebook.com/${h.post}">Mở bài ↗</a>`:''}${dl(h)}</div></div>`;renderLog(row)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 const h0=location.hash.slice(1);if(['ctl','cal','log','data','bank','set'].includes(h0))go(h0);
 load();setInterval(()=>{if(!document.hidden)load()},120000);
