@@ -51,17 +51,17 @@ ODD_PAIRS = [
 # Lịch tuần 30 bài (từ 9/12): Thứ 2-6 mỗi ngày 4 bài (6:30, 11:45, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 5 bài (thêm 7:30). Mỗi tuần (theo lượt xem YouTube 9/12): Tìm khác biệt 6, Đuổi hình 5, Vua Tiếng Việt 4, Mèo đố 4, Quy luật 4, 10 giây tiếng Anh 4, Đúng hay Sai 3.
 # Đuổi hình, Tìm khác biệt, tiếng Anh ưu tiên khung 16:30-21:00 (tốt nhất theo thống kê). PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
 WEEK_PLAN = [
-    ['quyluat', 'meo', 'odd', 'emoji'],                 # Thứ 2
-    ['vuatv', 'tienganh', 'emoji', 'odd'],              # Thứ 3
-    ['vuatv', 'quyluat', 'odd', 'emoji'],               # Thứ 4
-    ['meo', 'dungsai', 'odd', 'tienganh'],              # Thứ 5
-    ['tienganh', 'vuatv', 'odd', 'emoji'],              # Thứ 6
-    ['quyluat', 'cups', 'meo', 'emoji', 'odd'],         # Thứ 7
-    ['dungsai', 'cups', 'vuatv', 'quyluat', 'tienganh'], # Chủ nhật
+    ['thi', 'quyluat', 'meo', 'odd', 'emoji'],                 # Thứ 2
+    ['thi', 'vuatv', 'tienganh', 'emoji', 'odd'],              # Thứ 3
+    ['thi', 'vuatv', 'quyluat', 'odd', 'emoji'],               # Thứ 4
+    ['thi', 'meo', 'dungsai', 'odd', 'tienganh'],              # Thứ 5
+    ['thi', 'tienganh', 'vuatv', 'odd', 'emoji'],              # Thứ 6
+    ['thi', 'quyluat', 'cups', 'meo', 'emoji', 'odd'],         # Thứ 7
+    ['thi', 'dungsai', 'cups', 'vuatv', 'quyluat', 'tienganh'], # Chủ nhật
 ]
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
-DAY_TIMES = [[(6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(6, 30), (7, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
-KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt', 'cups': 'Tìm mèo dưới ly'}
+DAY_TIMES = [[(5, 30), (6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(5, 30), (6, 30), (7, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
+KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt', 'cups': 'Tìm mèo dưới ly', 'thi': 'Hội thi AI nhất'}
 
 
 def slot_kind(day, idx):
@@ -1611,10 +1611,10 @@ def sfx_clap(d=1.8, seed=1):
 
 
 _THI_MODES = {
-    'stage': dict(card=(255, 255, 255, 235), ink='#1B1B2F', crowd='😀😮😄🤩😎🥳😃', judges='🧐😎🤨', frame=None, label='SÂN KHẤU'),
-    'class': dict(card=(31, 93, 58, 255), ink='#FFFFFF', crowd='👦👧🧒👦👧🧒👶', judges='👩🤓🧐', frame='#8B5A2B', label='LỚP HỌC'),
-    'family': dict(card=(255, 244, 224, 255), ink='#5B3A1A', crowd='👶🐶🐱👦👧🐰🐥', judges='👴👵👩', frame=None, label='GIA ĐÌNH'),
-    'live': dict(card=(11, 29, 77, 255), ink='#FFFFFF', crowd='🥳😮🤩😄😎😃🙌', judges='😮🧐🤔', frame='#FFD43B', label='TRỰC TIẾP'),
+    'stage': dict(card=(255, 255, 255, 235), ink='#1B1B2F', crowd='😀😮😄🤩😎🥳😃', judges=[('🧐','🎩'),('😎','🎧'),('🤨','🎀'),('🤓','👑'),('🥸',''),('🤠',''),('👩','🎀'),('👨','🎩'),('👵','👓'),('👴','🧢'),('🧔','')], frame=None, label='SÂN KHẤU'),
+    'class': dict(card=(31, 93, 58, 255), ink='#FFFFFF', crowd='👦👧🧒👦👧🧒👶', judges=[('👩','🎓'),('👨','👓'),('🧔','🎓'),('👵','👓'),('👴','🎩'),('🤓','🎓'),('🧐','🎓'),('👩','🎀')], frame='#8B5A2B', label='LỚP HỌC'),
+    'family': dict(card=(255, 244, 224, 255), ink='#5B3A1A', crowd='👶🐶🐱👦👧🐰🐥', judges=[('👴','🧢'),('👵','👓'),('👩','🎀'),('👨','🎩'),('👧','🎀'),('👦','🧢'),('🧔',''),('👱','')], frame=None, label='GIA ĐÌNH'),
+    'live': dict(card=(11, 29, 77, 255), ink='#FFFFFF', crowd='🥳😮🤩😄😎😃🙌', judges=[('😎','🎧'),('🤩','🎧'),('🧐','🎩'),('🤓','👓'),('😏','🧢'),('🥸',''),('🤠','')], frame='#FFD43B', label='TRỰC TIẾP'),
 }
 
 
@@ -1657,10 +1657,14 @@ def _wrap_img(text, size, fg, maxw=860, lines=3, weight=None):
     return im
 
 
-def _paddle(n):
+_JCOL = ['#E03131', '#1C7ED6', '#2F9E44', '#F59F00', '#AE3EC9', '#0CA678', '#F06595']
+_JBG = ['#FFE3E3', '#D0EBFF', '#D3F9D8', '#FFF3BF', '#F3D9FA', '#C3FAE8', '#FFDEEB']
+
+
+def _paddle(n, col='#E03131'):
     im = Image.new('RGBA', (150, 180), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((6, 6, 144, 174), 22, fill='#FFFFFF', outline='#E03131', width=7)
-    f = M.font(M.TAGFONT, 96 if n < 10 else 80); t = str(n); a, ds = f.getmetrics(); d.text((75 - f.getlength(t) / 2, 90 - (a + ds) / 2), t, font=f, fill='#E03131')
+    d.rounded_rectangle((6, 6, 144, 174), 22, fill='#FFFFFF', outline=col, width=7)
+    f = M.font(M.TAGFONT, 96 if n < 10 else 80); t = str(n); a, ds = f.getmetrics(); d.text((75 - f.getlength(t) / 2, 90 - (a + ds) / 2), t, font=f, fill=col)
     return im
 
 
@@ -1707,7 +1711,12 @@ def make_thi(th, out, D):
     win_pill = pill(ep['winner'], 58, '#E8590C', '#FFFFFF', '🥇')
     pops = [(pill(s['cn']['popup'], 62, '#262626', '#FFFFFF', s['cn'].get('popup_emoji', '📞')), pill('ĐANG GỌI...', 34, '#2F9E44', '#FFFFFF')) if s['cn'].get('popup') else None for s in segs]
     rej = pill('TỪ CHỐI', 52, '#E03131', '#FFFFFF', '❌')
-    paddles = {k: _paddle(k) for k in range(5, 11)}; JX = [260, 540, 820]; crowd = list(cfg['crowd']); jud = list(cfg['judges'])
+    _jr = random.Random(KC * 31 + sum(map(ord, ep['id']))); _pool = list(cfg['judges']); _jr.shuffle(_pool); jud = _pool[:3]
+    _ci = _jr.sample(range(len(_JCOL)), 3); paddles = [{k: _paddle(k, _JCOL[c]) for k in range(5, 11)} for c in _ci]
+    jbg = []
+    for c in _ci:
+        b = Image.new('RGBA', (190, 190), (0, 0, 0, 0)); ImageDraw.Draw(b).ellipse((6, 6, 184, 184), fill=_JBG[c], outline=_JCOL[c], width=8); jbg.append(b)
+    JX = [260, 540, 820]; crowd = list(cfg['crowd'])
     live_p = pill('TRỰC TIẾP', 30, '#E03131', '#FFFFFF', '🔴'); cardy = 700; run_dir = [-1, 1, 1]
 
     def draw(t):
@@ -1742,13 +1751,16 @@ def make_thi(th, out, D):
             # ----- ban giám khảo
             ru = t - t_run if t >= t_run else -1
             for k in range(3):
-                jx = JX[k]; jy = 1115; face = jud[k]
+                jx = JX[k]; jy = 1115; face = jud[k][0]
                 if ru >= 0:
                     face = '😱'; jx += run_dir[k] * (ru * 260 + ru ** 2 * 1500) * (1.0 if k != 1 else 0.7); jy -= abs(math.sin(ru * 18 + k)) * 60
-                elif t >= s['t_sc'] + k * 0.2: face = '😮' if not s['tw'] else '😳'
-                if -150 < jx < W + 150: M.paste_emoji(im, face, jx, jy, 140)
+                elif t >= s['t_sc'] + k * 0.2 and s['tw']: face = '😳'
+                if -150 < jx < W + 150:
+                    paste_c(im, jbg[k], jx, jy + 4)
+                    M.paste_emoji(im, face, jx, jy, 120)
+                    if jud[k][1]: M.paste_emoji(im, jud[k][1], jx + 6, jy - 82, 72, rot=-8 if k != 1 else 6)
                 if t >= s['t_sc'] + k * 0.2 and -150 < jx < W + 150:
-                    paste_c(im, paddles[s['scores'][k]], jx, 1275 - (jy - 1115) * 0, ease_back((t - s['t_sc'] - k * 0.2) / 0.25))
+                    paste_c(im, paddles[k][s['scores'][k]], jx, 1275 - (jy - 1115) * 0, ease_back((t - s['t_sc'] - k * 0.2) / 0.25))
             # ----- khán giả
             cheer = 'cheer' in s and s['cheer'][0] <= t < s['cheer'][1]; frozen = s['tw'] and u > 0.3
             for q, ch in enumerate(crowd):

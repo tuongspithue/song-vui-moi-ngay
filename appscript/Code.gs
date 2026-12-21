@@ -7,16 +7,16 @@
  *  Lịch tuần 30 tin: Thứ 2-6 mỗi ngày 4 tin, Thứ 7 và Chủ nhật mỗi ngày 5 tin. 7 loạt (Tìm emoji khác biệt, 10 giây tiếng Anh, Mèo đố, Quy luật nào đây, Đúng hay sai, Đuổi hình bắt chữ, Vua Tiếng Việt) xoay vòng liên tục theo thứ tự tin. Mỗi tin cũng được đăng vào Tin (Story). */
 var CFG = {
   GH_REPO: 'tuongspithue/song-vui-moi-ngay',
-  WEEKDAY_TIMES: [[6, 30], [11, 45], [16, 30], [19, 30]],              // Thứ 2-6: 4 tin
-  WEEKEND_TIMES: [[6, 30], [7, 30], [11, 45], [16, 30], [19, 30]],     // Thứ 7, Chủ nhật: 5 tin
+  WEEKDAY_TIMES: [[5, 30], [6, 30], [11, 45], [16, 30], [19, 30]],            // Thứ 2-6: 5 tin (5:30 là Hội thi)
+  WEEKEND_TIMES: [[5, 30], [6, 30], [7, 30], [11, 45], [16, 30], [19, 30]],     // Thứ 7, Chủ nhật: 6 tin
   WEEK_PLAN: [
-    ['quyluat', 'meo', 'odd', 'emoji'],
-    ['vuatv', 'tienganh', 'emoji', 'odd'],
-    ['vuatv', 'quyluat', 'odd', 'emoji'],
-    ['meo', 'dungsai', 'odd', 'tienganh'],
-    ['tienganh', 'vuatv', 'odd', 'emoji'],
-    ['quyluat', 'cups', 'meo', 'emoji', 'odd'],
-    ['dungsai', 'cups', 'vuatv', 'quyluat', 'tienganh']
+    ['thi', 'quyluat', 'meo', 'odd', 'emoji'],
+    ['thi', 'vuatv', 'tienganh', 'emoji', 'odd'],
+    ['thi', 'vuatv', 'quyluat', 'odd', 'emoji'],
+    ['thi', 'meo', 'dungsai', 'odd', 'tienganh'],
+    ['thi', 'tienganh', 'vuatv', 'odd', 'emoji'],
+    ['thi', 'quyluat', 'cups', 'meo', 'emoji', 'odd'],
+    ['thi', 'dungsai', 'cups', 'vuatv', 'quyluat', 'tienganh']
   ],   // 30 tin/tuần, Thứ 2 ... Chủ nhật (khớp reel/show.py)
   EPOCH: '2026-11-23',                    // một ngày Thứ Hai
   THINK: 8,                               // số giây cho người xem suy nghĩ (4-12)
@@ -228,7 +228,7 @@ function SETUP_TRIGGERS() {
     var hm = all[k];
     ScriptApp.newTrigger('POST_NOW').timeBased().atHour(hm[0]).nearMinute(hm[1]).everyDays(1).inTimezone('Asia/Ho_Chi_Minh').create();
   });
-  _log('Đã cài ' + Object.keys(all).length + ' mốc giờ: Thứ 2-6 4 tin/ngày, Thứ 7 + Chủ nhật 5 tin/ngày (30 tin/tuần)');
+  _log('Đã cài ' + Object.keys(all).length + ' mốc giờ: Thứ 2-6 5 tin/ngày, Thứ 7 + Chủ nhật 6 tin/ngày (37 tin/tuần)');
 }
 function SHOW_LOG() { Logger.log(_props().getProperty('LOG')); }
 

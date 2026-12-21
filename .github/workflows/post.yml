@@ -13,6 +13,12 @@ on:
       kind:
         description: 'Loạt: meo | odd | emoji | tienganh | quyluat | dungsai | vuatv | tuan'
         default: 'meo'
+      rid:
+        description: 'Chọn đúng tập/mã đề (tuỳ chọn, ví dụ loạt thi: lieu, luoilop, nhakien)'
+        default: ''
+      mode:
+        description: 'Kiểu hiển thị loạt thi: stage | class | family | live (để trống = theo tập)'
+        default: ''
 permissions:
   contents: write
 concurrency:
@@ -42,6 +48,8 @@ jobs:
           IN_PREVIEW: ${{ github.event.inputs.preview }}
           IN_FORCE: ${{ github.event.inputs.force }}
           IN_KIND: ${{ github.event.inputs.kind }}
+          RID: ${{ github.event.inputs.rid }}
+          MODE: ${{ github.event.inputs.mode }}
           FB_PAGE_TOKEN_SVMN: ${{ secrets.FB_PAGE_TOKEN_SVMN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           WORK_DIR: /tmp/svmn
