@@ -271,7 +271,7 @@ function render(){
   renderLog(row);renderKinds();renderCfg();renderSched();renderSys();
   $('#logKind').innerHTML='<option value="">Tất cả loạt</option>'+Object.keys(by).map(k=>`<option value="${k}">${(KINDS[k]||{n:k}).n}</option>`).join('');
 }
-const DLB=`https://github.com/${REPO}/releases/download/videos/`,dl=h=>(h.n>=197&&h.n>(S.counter||0)-60)?`<br><a href="${DLB}${h.n}-${h.kind}.mp4">⬇️ Tải video</a> · <a href="${DLB}${h.n}-${h.kind}.txt">📝 Chú thích</a>`:'';
+const DLB=`https://github.com/${REPO}/releases/download/videos/`,dl=h=>(h.n>=197&&Date.now()-hTime(h)<48*36e5)?`<br><a href="${DLB}${h.n}-${h.kind}.mp4">⬇️ Tải video</a> · <a href="${DLB}${h.n}-${h.kind}.txt">📝 Chú thích</a>`:'';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function nextSlot(){
   const n=vn(),dn=dayNum(n),ts=times(dn),mins=n.getUTCHours()*60+n.getUTCMinutes();
