@@ -211,6 +211,8 @@ function POST_QUYLUAT() { return _send(false, true, 'quyluat'); }
 function POST_DUNGSAI() { return _send(false, true, 'dungsai'); }
 function POST_CUPS() { return _send(false, true, 'cups'); }
 function PREVIEW_CUPS() { return _send(true, false, 'cups'); }
+function POST_THI() { return _send(false, true, 'thi'); }
+function PREVIEW_THI() { return _send(true, false, 'thi'); }
 function POST_VUATV() { return _send(false, true, 'vuatv'); }
 function PREVIEW_VUATV() { return _send(true, false, 'vuatv'); }
 /** Thử thách IQ siêu khó của tuần (tự chạy 08:15 sáng Chủ nhật bằng GitHub Actions tuan.yml): lời giải màn 4 Tìm emoji khác biệt + câu 2 Vua Tiếng Việt trong tuần. */

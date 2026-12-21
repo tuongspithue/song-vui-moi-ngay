@@ -1578,6 +1578,197 @@ CTAS = [
 CTA_PILLS = ['Theo dõi Mèo nhé!', 'Mai có thử thách mới!', 'Vui thì theo dõi nha!']
 
 
+# ------------------------------------------------------------------ Hội thi "AI ... NHẤT": hai thí sinh hoành tráng, thí sinh cuối là cú twist đời thường
+_THI = []
+
+
+def _thi_data():
+    if not _THI: _THI.extend(json.load(open(os.path.join(M.ROOT, 'data', 'thi.json'), encoding='utf8')))
+    return _THI
+
+
+def sfx_scratch():
+    t = _t(0.6); f = 950 * np.exp(-t * 5.5) + 70; ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sign(np.sin(ph)) * 0.45 + np.random.default_rng(9).standard_normal(len(t)) * 0.35) * np.exp(-t * 3.5) * 0.5
+
+
+def sfx_siren(d=1.6):
+    t = _t(d); ph = 2 * np.pi * np.cumsum(720 + 260 * np.sin(2 * np.pi * 2.0 * t)) / SR
+    return np.sin(ph) * np.minimum(1, t * 30) * np.minimum(1, (d - t) * 6) * 0.3
+
+
+def sfx_ring(d=1.5):
+    t = _t(d); env = ((t % 0.75) < 0.4).astype(float) * np.minimum(1, (d - t) * 8)
+    return (np.sin(2 * np.pi * 1400 * t) + np.sin(2 * np.pi * 1750 * t)) * np.sign(np.sin(2 * np.pi * 20 * t) + 0.3) * env * 0.16
+
+
+def sfx_clap(d=1.8, seed=1):
+    rng = np.random.default_rng(seed); out = np.zeros(int(SR * d))
+    for _ in range(70):
+        s = int(rng.uniform(0, d - 0.1) * SR); n = int(SR * 0.05); tt = np.arange(n) / SR
+        out[s:s + n] += rng.standard_normal(n) * np.exp(-tt * 110) * rng.uniform(0.15, 0.5)
+    return out * np.minimum(1, (d - np.arange(len(out)) / SR) * 2.5) * 0.7
+
+
+_THI_MODES = {
+    'stage': dict(card=(255, 255, 255, 235), ink='#1B1B2F', crowd='😀😮😄🤩😎🥳😃', judges='🧐😎🤨', frame=None, label='SÂN KHẤU'),
+    'class': dict(card=(31, 93, 58, 255), ink='#FFFFFF', crowd='👦👧🧒👦👧🧒👶', judges='👩🤓🧐', frame='#8B5A2B', label='LỚP HỌC'),
+    'family': dict(card=(255, 244, 224, 255), ink='#5B3A1A', crowd='👶🐶🐱👦👧🐰🐥', judges='👴👵👩', frame=None, label='GIA ĐÌNH'),
+    'live': dict(card=(11, 29, 77, 255), ink='#FFFFFF', crowd='🥳😮🤩😄😎😃🙌', judges='😮🧐🤔', frame='#FFD43B', label='TRỰC TIẾP'),
+}
+
+
+def _thi_prop(mode):
+    """Lớp trang trí tĩnh theo kiểu hiển thị: rèm sân khấu, bàn giám khảo, ghế, khán đài..."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((90, 1185, W - 90, 1345), 36, fill='#7A4B21'); d.rounded_rectangle((90, 1185, W - 90, 1215), 16, fill='#A8692F')
+    if mode == 'stage':
+        for x0, x1 in ((0, 96), (W - 96, W)):
+            d.rectangle((x0, 300, x1, 1100), fill='#B0182B')
+            for xx in range(x0 + 10, x1, 22): d.rectangle((xx, 300, xx + 8, 1100), fill='#C92A3D')
+            d.rectangle((x1 - 8 if x0 == 0 else x0, 300, x1 if x0 == 0 else x0 + 8, 1100), fill='#F2C94C')
+        for xx in range(0, W + 90, 90): d.ellipse((xx - 52, 262, xx + 52, 352), fill='#B0182B', outline='#F2C94C', width=4)
+        d.polygon([(250, 300), (100, 1060), (420, 1060)], fill=(255, 255, 255, 30)); d.polygon([(W - 250, 300), (W - 100, 1060), (W - 420, 1060)], fill=(255, 255, 255, 30))
+    elif mode == 'class':
+        d.rounded_rectangle((50, 1490, W - 50, 1545), 20, fill='#9C6B3A'); d.rectangle((120, 1545, 150, 1600), fill='#6B4423'); d.rectangle((W - 150, 1545, W - 120, 1600), fill='#6B4423')
+    elif mode == 'family':
+        d.rounded_rectangle((40, 1465, W - 40, 1580), 50, fill='#8E3B46'); d.rounded_rectangle((20, 1430, 130, 1590), 40, fill='#7A2F3A'); d.rounded_rectangle((W - 130, 1430, W - 20, 1590), 40, fill='#7A2F3A')
+    else:
+        for k in range(3): d.rectangle((0, 1385 + k * 55, W, 1385 + k * 55 + 50), fill=(70 + k * 25, 80 + k * 25, 100 + k * 25, 255))
+    return im
+
+
+def _thi_card(mode, text_lines=None):
+    cfg = _THI_MODES[mode]; im = Image.new('RGBA', (940, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if cfg['frame']: d.rounded_rectangle((0, 0, 939, 599), 46, fill=cfg['frame']); d.rounded_rectangle((16, 16, 923, 583), 34, fill=cfg['card'])
+    else: d.rounded_rectangle((0, 0, 939, 599), 46, fill=cfg['card'])
+    return im
+
+
+def _wrap_img(text, size, fg, maxw=860, lines=3, weight=None):
+    f = M.font(M.TAGFONT, size, weight); words = text.split(); rows, cur = [], ''
+    for w_ in words:
+        if cur and f.getlength(cur + ' ' + w_) > maxw: rows.append(cur); cur = w_
+        else: cur = (cur + ' ' + w_).strip()
+    rows.append(cur)
+    if len(rows) > lines: return _wrap_img(text, size - 6, fg, maxw, lines, weight)
+    a, ds = f.getmetrics(); lh = int((a + ds) * 1.08); im = Image.new('RGBA', (maxw + 40, lh * len(rows) + 24), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k, r_ in enumerate(rows): d.text(((im.width - f.getlength(r_)) / 2, 8 + k * lh), r_, font=f, fill=fg)
+    return im
+
+
+def _paddle(n):
+    im = Image.new('RGBA', (150, 180), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((6, 6, 144, 174), 22, fill='#FFFFFF', outline='#E03131', width=7)
+    f = M.font(M.TAGFONT, 96 if n < 10 else 80); t = str(n); a, ds = f.getmetrics(); d.text((75 - f.getlength(t) / 2, 90 - (a + ds) / 2), t, font=f, fill='#E03131')
+    return im
+
+
+def make_thi(th, out, D):
+    data = _thi_data()
+    rid = os.environ.get('RID') or D.get('rid')
+    if rid and str(rid).strip():
+        r_ = str(rid).strip(); ep = next((e for e in data if e['id'] == r_), None) or data[int(r_) % len(data) if r_.isdigit() else 0]
+    else:
+        ep = data[spread_idx('thi', [(e['id'] + ' ' + e['title'],) for e in data], KC, 4)]
+    mode = (os.environ.get('MODE') or D.get('mode') or ep['mode']).strip().lower(); mode = mode if mode in _THI_MODES else ep['mode']
+    cfg = _THI_MODES[mode]; cs = ep['c']; n = len(cs); rng = random.Random(KC * 7 + 3)
+    # ---- âm thanh và mốc thời gian
+    tr = Track(); tr.put(sfx_whoosh(), 0.0)
+    e = tr.put(say(ep['hook'], CAT_VOICES, 'hk', '+8%', '+22Hz'), 0.25, 'cat'); t_h = e + 0.15
+    tr.put(sfx_riser(0.5), t_h - 0.1); tr.put(sfx_bonk(), t_h + 0.4)
+    segs = []; t = t_h + 0.95
+    for i, cn in enumerate(cs):
+        tw = i == n - 1; s = dict(i=i, tw=tw, t0=t, cn=cn)
+        if tw: tr.put(sfx_scratch(), t - 0.05)
+        tr.put(sfx_whoosh(), t)
+        e = tr.put(say(cn['line'], CAT_VOICES, f'c{i}', '+8%', '+22Hz'), t + 0.3, 'cat'); s['t_line'] = e
+        if cn.get('popup'): s['t_pop'] = t + 0.3 + 0.55 * (e - t - 0.3); tr.put(sfx_ring(1.4), s['t_pop'])
+        ts = e + 0.3; s['t_sc'] = ts; s['scores'] = [10, 10, 10] if tw else [rng.choice([8, 9, 9, 10]) for _ in range(3)]
+        for k in range(3): tr.put(sfx_ting(), ts + k * 0.2)
+        if not tw:
+            tr.put(sfx_clap(1.8, i + KC) * 0.8, ts)
+            eb = tr.put(say(cn['bot'] or 'Wow!', BOT_VOICES, f'b{i}', '+0%', '-6Hz', robot=True), ts + 0.9, 'bot'); t = eb + 0.45; s['cheer'] = (ts, t)
+        else: t = ts + 0.9
+        s['t_end'] = t; segs.append(s)
+    t_run = t; tr.put(sfx_siren(1.7), t_run)
+    e = tr.put(say(ep['final'], CAT_VOICES, 'fin', '+8%', '+22Hz'), t_run + 0.2, 'cat')
+    eb = tr.put(say(ep['bot_end'], BOT_VOICES, 'bfin', '+0%', '-6Hz', robot=True), e + 0.15, 'bot')
+    t_win = max(eb, t_run + 2.2); tr.put(sfx_win(), t_win - 0.8); total = t_win + 1.8
+    bg = music.calm_bgm(total, tr.speak, seed=KC + 5).copy(); i0, i1 = int((segs[-1]['t0'] - 0.05) * SR), int(t_run * SR); bg[i0:i1] = 0  # nhạc tắt cái rụp ở cú twist
+    tr.put(bg, 0.0)
+    audio, env = tr.mix(total)
+    # ---- hình
+    st = Stage(th, ep['title'], '🏆', total, env, tr.speak, char_y=1690, char_size=230)
+    prop = _thi_prop(mode); card0 = _thi_card(mode); ink = cfg['ink']
+    title_img = _wrap_img('HỘI THI ' + ep['title'], 92, ink, 820, 4, 900)
+    banners = [pill(f"THÍ SINH {s['i'] + 1}: {s['cn']['label']}", 46, '#E8590C' if s['tw'] else th[6], '#FFFFFF') for s in segs]
+    texts = [_wrap_img(s['cn']['show'], 60, ink, 840, 3, 800) for s in segs]
+    win_pill = pill(ep['winner'], 58, '#E8590C', '#FFFFFF', '🥇')
+    pops = [(pill(s['cn']['popup'], 62, '#262626', '#FFFFFF', s['cn'].get('popup_emoji', '📞')), pill('ĐANG GỌI...', 34, '#2F9E44', '#FFFFFF')) if s['cn'].get('popup') else None for s in segs]
+    rej = pill('TỪ CHỐI', 52, '#E03131', '#FFFFFF', '❌')
+    paddles = {k: _paddle(k) for k in range(5, 11)}; JX = [260, 540, 820]; crowd = list(cfg['crowd']); jud = list(cfg['judges'])
+    live_p = pill('TRỰC TIẾP', 30, '#E03131', '#FFFFFF', '🔴'); cardy = 700; run_dir = [-1, 1, 1]
+
+    def draw(t):
+        im = st.base(t); im.alpha_composite(prop)
+        shake = None
+        if t_run <= t < t_run + 0.6: u_ = t - t_run; shake = (16 * math.exp(-u_ * 4) * math.sin(u_ * 70), 12 * math.exp(-u_ * 4) * math.cos(u_ * 60))
+        if t < segs[0]['t0']:  # ----- mở đầu: tên hội thi
+            paste_c(im, card0, W / 2, cardy, 0.9 + 0.1 * ease_back(t / 0.4))
+            paste_c(im, title_img, W / 2, cardy - 20, 0.85 + 0.15 * ease_back((t - 0.2) / 0.4) + 0.02 * math.sin(t * 9))
+            M.paste_emoji(im, '🏆', W / 2, cardy - 215, int(130 + 14 * math.sin(t * 6)))
+            if mode == 'live': paste_c(im, live_p, 230, 360 + 14 * math.sin(t * 5))
+            st.char(im, 'cat', '😺', t, x=W / 2, y=1500, size=400, boost=1.3)
+            cheer = False; ru = -1
+        else:
+            s = [x for x in segs if t >= x['t0']][-1]; u = t - s['t0']; fin = t >= t_run + 0.6
+            paste_c(im, card0, W / 2, cardy, 1.0)
+            if mode == 'live': paste_c(im, live_p if int(t * 2) % 2 == 0 else live_p, 230, 352)
+            if fin:  # kết: huy chương vàng
+                uu = t - (t_run + 0.6); paste_c(im, win_pill, W / 2, 345, ease_back(uu / 0.3))
+                M.paste_emoji(im, '🥇', W / 2, cardy - 40, int(300 * max(0.05, ease_back(uu / 0.4))), rot=8 * math.sin(t * 5)); M.paste_emoji(im, '🎉', W / 2 - 300, cardy + 120, 120, rot=-12); M.paste_emoji(im, '🎉', W / 2 + 300, cardy + 120, 120, rot=12)
+            else:
+                paste_c(im, banners[s['i']], W / 2, 345, ease_back(u / 0.3))
+                ems = s['cn']['scene'].split(); k = len(ems)
+                for j, ch in enumerate(ems):
+                    p = ease_back((u - 0.15 - 0.12 * j) / 0.35); sz = 300 if k == 1 else 235 if k == 2 else 200
+                    M.paste_emoji(im, ch, W / 2 + (j - (k - 1) / 2) * (310 if k == 2 else 270), cardy - 80 + 8 * math.sin(t * 3 + j), int(sz * max(0.05, p)), rot=7 * math.sin(t * 5 + j), alpha=min(1.0, max(0.0, p * 3)))
+                paste_c(im, texts[s['i']], W / 2, cardy + 215, ease_back((u - 0.5) / 0.3))
+                pp = pops[s['i']]
+                if pp and s['t_pop'] <= t < s['t_sc']:
+                    uu = t - s['t_pop']; py = 520 + 12 * math.sin(t * 38) * (1 if t < s['t_sc'] - 0.1 else 0); paste_c(im, pp[1], W / 2, py - 85, ease_back(uu / 0.2)); paste_c(im, pp[0], W / 2, py, ease_back(uu / 0.25))
+                elif pp and s['t_sc'] <= t: paste_c(im, rej, W / 2, 520, ease_back((t - s['t_sc']) / 0.2))
+            # ----- ban giám khảo
+            ru = t - t_run if t >= t_run else -1
+            for k in range(3):
+                jx = JX[k]; jy = 1115; face = jud[k]
+                if ru >= 0:
+                    face = '😱'; jx += run_dir[k] * (ru * 260 + ru ** 2 * 1500) * (1.0 if k != 1 else 0.7); jy -= abs(math.sin(ru * 18 + k)) * 60
+                elif t >= s['t_sc'] + k * 0.2: face = '😮' if not s['tw'] else '😳'
+                if -150 < jx < W + 150: M.paste_emoji(im, face, jx, jy, 140)
+                if t >= s['t_sc'] + k * 0.2 and -150 < jx < W + 150:
+                    paste_c(im, paddles[s['scores'][k]], jx, 1275 - (jy - 1115) * 0, ease_back((t - s['t_sc'] - k * 0.2) / 0.25))
+            # ----- khán giả
+            cheer = 'cheer' in s and s['cheer'][0] <= t < s['cheer'][1]; frozen = s['tw'] and u > 0.3
+            for q, ch in enumerate(crowd):
+                x = 140 + q * 133; y = 1445 - (36 * abs(math.sin(t * 9 + q)) if cheer else (0 if frozen else 6 * math.sin(t * 2 + q)))
+                face = '😱' if t >= t_run else '😶' if frozen else ch
+                M.paste_emoji(im, face, x + (6 * math.sin(t * 40 + q) if t >= t_run else 0), y, 112)
+                if cheer and q % 2 == 0: M.paste_emoji(im, '👏', x, y - 85 - 30 * abs(math.sin(t * 7 + q)), 56, alpha=0.9)
+            cat = '🙀' if t >= t_run else '😸' if cheer else '😺'
+            st.char(im, 'cat', cat, t, boost=1.2); st.char(im, 'bot', '🤖', t, over='😱' if t >= t_run else '👏' if cheer else '🤨')
+            if fin: confetti(im, t - (t_run + 0.6), seed=KC + 3)
+        if shake: im = im.transform(im.size, Image.AFFINE, (1, 0, shake[0], 0, 1, shake[1]), resample=Image.BILINEAR)
+        return im
+
+    encode(draw, total, audio, out, shots=(t_h * 0.6, segs[0]['t0'] + 1.6, segs[0]['t_sc'] + 1.0, segs[-1]['t0'] + 1.2, segs[-1].get('t_pop', segs[-1]['t0'] + 1) + 0.6, segs[-1]['t_sc'] + 0.3, t_run + 0.5, t_win))
+    rows = '\n'.join(f"{['1️⃣', '2️⃣', '3️⃣'][i]} {c['label']}: {c['show']}" for i, c in enumerate(cs[:-1]))
+    cap = (f"🏆 HỘI THI {ep['title']}! Thí sinh nào sẽ thắng?\n\n{rows}\n3️⃣ ...và thí sinh cuối khiến ban giám khảo bỏ chạy! 😂\n\n"
+           "👇 Bạn nghĩ ai liều nhất? Bình luận một chuyện còn \"đỉnh\" hơn nhé!\n\n#SongVuiMoiNgay #HoiThi #VuiMoiNgay " + ep.get('tags', ''))
+    return cap, f"thi-{ep['id']}-{mode}"
+
+
 def _cta_pick():
     return CTAS[(KC * 7 + C) % len(CTAS)]
 
@@ -1644,7 +1835,7 @@ def build(kind, c, D):
     if SEASON:  # đổi màu nền, màu nhấn theo dịp
         th[2], th[3], th[6] = season.pick_bg(SEASON, KC * 5 + sum(map(ord, kind)) * 3 + _vn_days())
     out = f'{WORK}/final.mp4'
-    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'cups': make_cups, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
+    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'cups': make_cups, 'thi': make_thi, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
     if D.get('cta') or kind == 'tuan':  # mỗi tuần một lần ở mỗi loạt: thêm màn kêu gọi theo dõi
         try:
             V = _append_cta(out, th); cid = str(cid) + '+cta'

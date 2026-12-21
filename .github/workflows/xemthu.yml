@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: 'Loạt: meo | odd | emoji | tienganh | quyluat | dungsai | vuatv | cups'
+        description: 'Loạt: meo | odd | emoji | tienganh | quyluat | dungsai | vuatv | cups | thi'
         default: 'odd'
       counter:
         description: 'Số thứ tự câu (bộ đếm của loạt)'
@@ -29,7 +29,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-color-emoji
       - run: pip install -r reel/requirements.txt
       - name: Dựng video xem thử (không đăng)
-        env: { WORK_DIR: /tmp/svmn, KIND: '${{ github.event.inputs.kind || github.event.client_payload.kind }}', COUNTER: '${{ github.event.inputs.counter || github.event.client_payload.counter || 0 }}', CTA: '${{ github.event.client_payload.cta || 0 }}', LONG: "${{ github.event.inputs.long || github.event.client_payload.long || '' }}", SEASON: "${{ github.event.inputs.season || github.event.client_payload.season || '' }}", RID: "${{ (github.event.inputs.kind || github.event.client_payload.kind) == 'meo' && 'R122' || '' }}" }
+        env: { WORK_DIR: /tmp/svmn, KIND: '${{ github.event.inputs.kind || github.event.client_payload.kind }}', COUNTER: '${{ github.event.inputs.counter || github.event.client_payload.counter || 0 }}', CTA: '${{ github.event.client_payload.cta || 0 }}', LONG: "${{ github.event.inputs.long || github.event.client_payload.long || '' }}", SEASON: "${{ github.event.inputs.season || github.event.client_payload.season || '' }}", RID: "${{ (github.event.inputs.kind || github.event.client_payload.kind) == 'meo' && 'R122' || github.event.client_payload.rid || '' }}", MODE: "${{ github.event.client_payload.mode || '' }}" }
         run: python reel/show.py
       - name: Lưu vào nhánh preview-<loạt>
         env: { KIND: '${{ github.event.inputs.kind || github.event.client_payload.kind }}' }
