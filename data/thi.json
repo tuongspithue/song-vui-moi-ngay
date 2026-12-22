@@ -1224,5 +1224,277 @@
   "bot_end": "Neighbors are the best!",
   "tags": "#HoiThi #CupDien #Hai",
   "ask": "Kỷ niệm cúp điện đáng nhớ nhất của bạn là gì?"
+ },
+ {
+  "id": "lieuan",
+  "mode": "stage",
+  "title": "AI LIỀU ĂN NHẤT THẾ GIỚI",
+  "hook": "Hội thi liều ăn nhất thế giới, chính thức bắt đầu! Ai dám bỏ vào miệng món khó tin nhất?",
+  "c": [
+   {
+    "label": "NHẬT BẢN",
+    "scene": "🐡 🔪 😰",
+    "show": "Ăn cá nóc do đầu bếp có chứng chỉ!",
+    "line": "Đầu tiên là đại diện Nhật Bản. Anh ngồi vào bàn ăn món cá nóc, cả khán đài nín thở nhìn từng miếng cá mỏng như giấy trôi vào miệng anh!",
+    "bot": "Brave stomach!"
+   },
+   {
+    "label": "HÀN QUỐC",
+    "scene": "🐙 😬 🥢",
+    "show": "Ăn bạch tuộc còn đang ngoe nguẩy!",
+    "line": "Tiếp theo là đại diện Hàn Quốc. Con bạch tuộc vẫn còn ngoe nguẩy trên đĩa, anh bình thản gắp lên, nhai từng miếng, trong khi nó bám cả vào đũa!",
+    "bot": "It is still moving!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "👩 🍲 😋",
+    "show": "Nếm món mẹ vừa thử công thức mới, khen: Ngon lắm mẹ!",
+    "line": "Cuối cùng là đại diện Việt Nam. Mẹ vừa thử công thức mới, màu sắc kỳ lạ, mùi khó tả. Anh nếm một thìa, mỉm cười thật tươi: ngon lắm mẹ ơi, cho con thêm bát nữa!",
+    "bot": ""
+   }
+  ],
+  "final": "Dũng cảm nhất là phải vừa ăn vừa cười! Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép đi đặt bàn ở nhà hàng khác!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "He asked for seconds! True courage!",
+  "tags": "#HoiThi #LieuAn #Hai",
+  "ask": "Món mẹ nấu bạn ăn mà vẫn khen là món nào? Kể đi!"
+ },
+ {
+  "id": "lieunoi",
+  "mode": "stage",
+  "title": "AI LIỀU NÓI THẬT NHẤT THẾ GIỚI",
+  "hook": "Hội thi liều nói thật nhất thế giới, bắt đầu! Hôm nay ai sẽ dám làm điều không tưởng?",
+  "c": [
+   {
+    "label": "TÂY BAN NHA",
+    "scene": "🐂 🏃 🏘️",
+    "show": "Chạy ngay trước đàn bò tót!",
+    "line": "Đầu tiên là đại diện Tây Ban Nha. Anh chạy giữa phố hẹp, ngay trước đàn bò tót đang phi nước đại, vừa chạy vừa vẫy tay chào khán giả!",
+    "bot": "Run, run, run!"
+   },
+   {
+    "label": "ÚC",
+    "scene": "🦈 🌊 🤿",
+    "show": "Bơi ngay cạnh cá mập trắng!",
+    "line": "Tiếp theo là đại diện nước Úc. Anh lặn xuống biển, bơi ngay cạnh con cá mập trắng khổng lồ, còn chụp ảnh tự sướng nữa!",
+    "bot": "Say cheese, shark!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "👩 🥄 😶",
+    "show": "Nói với mẹ đang cầm vá: Cơm hôm nay hơi mặn!",
+    "line": "Cuối cùng là đại diện Việt Nam. Mẹ đang đứng bếp, tay cầm cái vá. Anh hít sâu một hơi, nhìn thẳng vào mắt mẹ và nói: mẹ ơi, canh hôm nay hơi mặn!",
+    "bot": ""
+   }
+  ],
+  "final": "Cả khán đài đứng hình trong ba giây! Huy chương vàng thuộc về Việt Nam, ban giám khảo vội vàng bỏ chạy khỏi phòng!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "He said the soup is salty! Run!",
+  "tags": "#HoiThi #LieuNoi #Hai",
+  "ask": "Câu nói thật nào khiến bạn hối hận nhất? Thú nhận đi!"
+ },
+ {
+  "id": "lieunhan",
+  "mode": "stage",
+  "title": "AI LIỀU NHẮN TIN NHẤT THẾ GIỚI",
+  "hook": "Hội thi liều nhắn tin nhất thế giới đã khai mạc! Ai dám bấm nút gửi trước tiên?",
+  "c": [
+   {
+    "label": "NEW ZEALAND",
+    "scene": "🌉 🔗 😱",
+    "show": "Nhảy bungee từ cầu cao một trăm ba mươi mét!",
+    "line": "Đầu tiên là đại diện New Zealand. Anh buộc sợi dây vào chân rồi nhảy khỏi cây cầu cao một trăm ba mươi mét, vừa rơi vừa hét: hay quá!",
+    "bot": "What a jump!"
+   },
+   {
+    "label": "MỸ",
+    "scene": "⛰️ 🧗 😎",
+    "show": "Leo vách đá cao ngất, không dây bảo hiểm!",
+    "line": "Tiếp theo là đại diện nước Mỹ. Anh leo vách đá cao hàng trăm mét bằng hai bàn tay, không dây, không mũ, vừa leo vừa huýt sáo!",
+    "bot": "Amazing climber!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "📱 👔 💬",
+    "show": "Nhắn nhầm: Sếp họp dài quá, vào nhóm có sếp!",
+    "line": "Cuối cùng là đại diện Việt Nam. Anh nhắn một câu than thở về sếp, nhưng gửi nhầm vào nhóm công ty có cả sếp. Anh vội thu hồi, nhưng sếp đã xem và còn thả tim!",
+    "bot": ""
+   }
+  ],
+  "final": "Không có cú nhảy nào đáng sợ bằng dòng chữ: Sếp đã xem! Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép tắt điện thoại!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "The boss liked the message!",
+  "tags": "#HoiThi #LieuNhanTin #Hai",
+  "ask": "Bạn từng nhắn nhầm người nào đáng sợ nhất? Kể nhanh nào!"
+ },
+ {
+  "id": "lieutu",
+  "mode": "stage",
+  "title": "AI LIỀU MỞ TỦ NHẤT THẾ GIỚI",
+  "hook": "Hội thi liều mở tủ nhất thế giới, chính thức bắt đầu! Cánh cửa nào cũng đáng sợ, nhưng cái nào kinh khủng nhất?",
+  "c": [
+   {
+    "label": "ICELAND",
+    "scene": "🧊 🏞️ 🥶",
+    "show": "Tắm sông băng giữa mùa đông!",
+    "line": "Đầu tiên là đại diện Iceland. Giữa mùa đông, anh cởi áo nhảy ùm xuống dòng sông băng trắng xóa, rồi lên bờ mỉm cười như vừa tắm suối nước nóng!",
+    "bot": "Brrr! Freezing!"
+   },
+   {
+    "label": "BRAZIL",
+    "scene": "🪂 🌴 🌞",
+    "show": "Nhảy dù lượn từ đỉnh núi!",
+    "line": "Tiếp theo là đại diện Brazil. Anh chạy ra mép vách núi cao, giương cánh dù lượn, bay thẳng ra biển xanh, ngắm cả thành phố dưới chân!",
+    "bot": "Flying like a bird!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "🚪 📦 😨",
+    "show": "Mở cái tủ lâu năm không ai dám mở!",
+    "line": "Cuối cùng là đại diện Việt Nam. Anh đứng trước cánh tủ lâu năm trong nhà, nơi mọi người đều nhét đồ vào. Anh mở ra, và ba cái ô gãy, hai cái gối, một hộp bánh Tết cũ đổ ập xuống đầu!",
+    "bot": ""
+   }
+  ],
+  "final": "Anh ấy nằm dưới đống đồ, vẫn giơ ngón tay cái lên! Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép đóng cửa tủ lại!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "The closet attacked him!",
+  "tags": "#HoiThi #LieuMoTu #Hai",
+  "ask": "Cái tủ nhà bạn cất thứ lạ nhất là gì? Khai nhanh!"
+ },
+ {
+  "id": "lieuhua",
+  "mode": "stage",
+  "title": "AI LIỀU HỨA NHẤT THẾ GIỚI",
+  "hook": "Hội thi liều hứa nhất thế giới, bắt đầu! Hôm nay ai sẽ dám hứa một lời hứa không thể thực hiện?",
+  "c": [
+   {
+    "label": "CANADA",
+    "scene": "🏔️ 🏕️ ❄️",
+    "show": "Ngủ một mình giữa núi tuyết!",
+    "line": "Đầu tiên là đại diện Canada. Anh dựng lều giữa núi tuyết, nhiệt độ âm ba mươi độ, ngủ một mạch đến sáng, tỉnh dậy còn phủi tuyết khỏi mũ!",
+    "bot": "Cold nights!"
+   },
+   {
+    "label": "NA UY",
+    "scene": "🛶 🌊 🐋",
+    "show": "Chèo thuyền nhỏ giữa đàn cá voi!",
+    "line": "Tiếp theo là đại diện Na Uy. Anh chèo một chiếc thuyền nhỏ xíu giữa đàn cá voi khổng lồ, nước tung trắng xóa trên đầu, còn quay phim tự sướng!",
+    "bot": "Whale of a time!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "👨 🛌 🎢",
+    "show": "Hứa với con: Chủ nhật ba dẫn đi công viên!",
+    "line": "Cuối cùng là đại diện Việt Nam. Tối thứ bảy, anh hứa chắc nịch với con: Chủ nhật ba dẫn con đi công viên nhé! Chủ nhật, anh ngủ đến hai giờ chiều!",
+    "bot": ""
+   }
+  ],
+  "final": "Hứa một câu, ngủ một giấc, nợ cả đời! Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép gọi điện nhắc ba!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "Dad promised and slept!",
+  "tags": "#HoiThi #LieuHua #Hai",
+  "ask": "Lời hứa nào của ba mẹ bạn chưa thực hiện nổi? Bình luận!"
+ },
+ {
+  "id": "lieucat",
+  "mode": "stage",
+  "title": "AI LIỀU CẮT TÓC NHẤT THẾ GIỚI",
+  "hook": "Hội thi liều cắt tóc nhất thế giới, chính thức bắt đầu! Hôm nay ai sẽ bước ra khỏi tiệm với diện mạo mới?",
+  "c": [
+   {
+    "label": "HÀN QUỐC",
+    "scene": "💇 🌈 😎",
+    "show": "Nhuộm tóc ba màu trong một ngày!",
+    "line": "Đầu tiên là đại diện Hàn Quốc. Anh nhuộm mái tóc thành ba màu: xanh, hồng, tím, bước ra đường như một chiếc cầu vồng biết đi!",
+    "bot": "K-style hair!"
+   },
+   {
+    "label": "BRAZIL",
+    "scene": "✂️ 🦁 🔥",
+    "show": "Cắt tóc thành kiểu bờm sư tử!",
+    "line": "Tiếp theo là đại diện Brazil. Anh làm tóc dựng đứng như bờm sư tử, nhìn như sắp bước ra sân khấu hát rock, các cô gái đều quay lại nhìn!",
+    "bot": "Lion king!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "💈 🙂 ✂️",
+    "show": "Bảo thợ: Anh cứ tự do sáng tạo nhé!",
+    "line": "Cuối cùng là đại diện Việt Nam. Anh ngồi vào ghế, mỉm cười nói với thợ cắt tóc: anh cứ tự do sáng tạo nhé! Ba mươi phút sau, nhìn vào gương, anh cũng không nhận ra mình!",
+    "bot": ""
+   }
+  ],
+  "final": "Liều nhất là phó thác cả mái tóc cho nghệ sĩ! Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép đội mũ về nhà!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "He trusted the barber! Brave!",
+  "tags": "#HoiThi #LieuCatToc #Hai",
+  "ask": "Lần cắt tóc hỏng nhất của bạn thế nào? Kể cho Mèo nghe!"
+ },
+ {
+  "id": "lieumua",
+  "mode": "stage",
+  "title": "AI LIỀU MUA ONLINE NHẤT THẾ GIỚI",
+  "hook": "Hội thi liều mua online nhất thế giới, bắt đầu! Hôm nay ai sẽ đặt hàng mà không biết mình nhận được gì?",
+  "c": [
+   {
+    "label": "MỸ",
+    "scene": "🛍️ ⛺ 🌙",
+    "show": "Cắm trại ba ngày trước cửa hàng ngày Thứ Sáu Đen!",
+    "line": "Đầu tiên là đại diện nước Mỹ. Anh dựng lều trước cửa hàng suốt ba ngày để được mua đầu tiên, đến khi cửa mở thì chạy vào như một cơn lốc!",
+    "bot": "Black Friday warrior!"
+   },
+   {
+    "label": "ANH",
+    "scene": "📦 🏃 🏷️",
+    "show": "Giành giật nồi chiên không dầu giảm giá năm mươi phần trăm!",
+    "line": "Tiếp theo là đại diện nước Anh. Cả đám đông tràn vào cửa hàng, anh nhanh tay ôm chặt chiếc nồi chiên không dầu rồi chạy thẳng ra quầy thanh toán!",
+    "bot": "Sale hero!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "📱 👗 🧸",
+    "show": "Đặt áo size vừa, nhận được áo cho búp bê!",
+    "line": "Cuối cùng là đại diện Việt Nam. Anh nhìn ảnh người mẫu cực đẹp, bấm đặt luôn chiếc áo size vừa. Một tuần sau mở hộp ra: chiếc áo đẹp thật, nhưng vừa đúng một con búp bê!",
+    "bot": ""
+   }
+  ],
+  "final": "Ảnh một đằng, hàng một nẻo, nhưng anh vẫn đánh giá năm sao! Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép trả hàng!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "Five stars for the doll clothes!",
+  "tags": "#HoiThi #MuaOnline #Hai",
+  "ask": "Món hàng online nhận về khác xa ảnh nhất của bạn là gì?"
+ },
+ {
+  "id": "lieupin",
+  "mode": "stage",
+  "title": "AI LIỀU ĐI XA NHẤT THẾ GIỚI",
+  "hook": "Hội thi liều đi xa nhất thế giới, chính thức bắt đầu! Ai dám lên đường mà không chuẩn bị gì?",
+  "c": [
+   {
+    "label": "ANH",
+    "scene": "🧀 ⛰️ 🏃",
+    "show": "Lăn xuống dốc đuổi theo bánh phô mai!",
+    "line": "Đầu tiên là đại diện nước Anh. Cả đoàn người lao xuống sườn đồi dựng đứng đuổi theo bánh phô mai đang lăn, ngã lăn lóc nhưng vẫn cười như đi hội!",
+    "bot": "Cheese chase!"
+   },
+   {
+    "label": "PERU",
+    "scene": "🏜️ 🥾 🌵",
+    "show": "Đi bộ qua sa mạc chỉ mang một chai nước!",
+    "line": "Tiếp theo là đại diện Peru. Anh đi bộ qua sa mạc rộng mênh mông, chỉ mang theo một chai nước nhỏ xíu, và còn chia sẻ cho cả con lạc đà đi cùng!",
+    "bot": "Desert hero!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "🔋 📍 🌆",
+    "show": "Đi xa, điện thoại còn một phần trăm, bản đồ đang dẫn đường!",
+    "line": "Cuối cùng là đại diện Việt Nam. Anh đi đến nơi hoàn toàn lạ, điện thoại còn đúng một phần trăm pin, bản đồ vừa chỉ: rẽ phải sau hai trăm mét. Và màn hình tối đen!",
+    "bot": ""
+   }
+  ],
+  "final": "Anh ấy đứng giữa ngã tư, mỉm cười tự tin hỏi người đi đường! Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép đi tìm ổ sạc!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "One percent battery! Legend!",
+  "tags": "#HoiThi #LieuDiXa #Hai",
+  "ask": "Bạn từng bị hết pin ở nơi xa lạ chưa? Kể chuyện đó đi!"
  }
 ]
