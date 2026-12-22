@@ -1698,7 +1698,9 @@ def make_thi(th, out, D):
     t_run = t; tr.put(sfx_siren(1.7), t_run)
     e = tr.put(say(ep['final'], CAT_VOICES, 'fin', '+8%', '+22Hz'), t_run + 0.2, 'cat')
     eb = tr.put(say(ep['bot_end'], BOT_VOICES, 'bfin', '+0%', '-6Hz', robot=True), e + 0.15, 'bot')
-    t_win = max(eb, t_run + 2.2); tr.put(sfx_win(), t_win - 0.8); total = t_win + 1.8
+    t_win = max(eb, t_run + 2.2); tr.put(sfx_win(), t_win - 0.8)
+    ask = ep.get('ask', ''); t_ask = t_win + 0.3; total = t_win + 1.8
+    if ask: ea = tr.put(say(ask, CAT_VOICES, 'ask', '+8%', '+22Hz'), t_ask, 'cat'); total = ea + 1.6
     bg = music.calm_bgm(total, tr.speak, seed=KC + 5).copy(); i0, i1 = int((segs[-1]['t0'] - 0.05) * SR), int(t_run * SR); bg[i0:i1] = 0  # nhạc tắt cái rụp ở cú twist
     tr.put(bg, 0.0)
     audio, env = tr.mix(total)
@@ -1710,6 +1712,7 @@ def make_thi(th, out, D):
     texts = [_wrap_img(s['cn']['show'], 60, ink, 840, 3, 800) for s in segs]
     win_pill = pill(ep['winner'], 58, '#E8590C', '#FFFFFF', '🥇')
     pops = [(pill(s['cn']['popup'], 62, '#262626', '#FFFFFF', s['cn'].get('popup_emoji', '📞')), pill('ĐANG GỌI...', 34, '#2F9E44', '#FFFFFF')) if s['cn'].get('popup') else None for s in segs]
+    ask_img = _wrap_img(ep.get('ask', ' '), 56, '#FFFFFF', 860, 3, 900); ask_bg = Image.new('RGBA', (ask_img.width + 30, ask_img.height + 20), (0, 0, 0, 0)); ImageDraw.Draw(ask_bg).rounded_rectangle((0, 0, ask_bg.width - 1, ask_bg.height - 1), 40, fill='#E8590C'); ask_bg.alpha_composite(ask_img, (15, 10))
     rej = pill('TỪ CHỐI', 52, '#E03131', '#FFFFFF', '❌')
     _jr = random.Random(KC * 31 + sum(map(ord, ep['id']))); _pool = list(cfg['judges']); _jr.shuffle(_pool); jud = _pool[:3]
     _ci = _jr.sample(range(len(_JCOL)), 3); paddles = [{k: _paddle(k, _JCOL[c]) for k in range(5, 11)} for c in _ci]
@@ -1770,6 +1773,7 @@ def make_thi(th, out, D):
                 if cheer and q % 2 == 0: M.paste_emoji(im, '👏', x, y - 85 - 30 * abs(math.sin(t * 7 + q)), 56, alpha=0.9)
             cat = '🙀' if t >= t_run else '😸' if cheer else '😺'
             st.char(im, 'cat', cat, t, boost=1.2); st.char(im, 'bot', '🤖', t, over='😱' if t >= t_run else '👏' if cheer else '🤨')
+            if fin and ep.get('ask') and t >= t_ask: paste_c(im, ask_bg, W / 2, 1040, ease_back((t - t_ask) / 0.35)); M.paste_emoji(im, '💬', W / 2 + ask_bg.width / 2 - 30, 1040 - ask_bg.height / 2 - 10, 80, rot=10)
             if fin: confetti(im, t - (t_run + 0.6), seed=KC + 3)
         if shake: im = im.transform(im.size, Image.AFFINE, (1, 0, shake[0], 0, 1, shake[1]), resample=Image.BILINEAR)
         return im
@@ -1777,7 +1781,7 @@ def make_thi(th, out, D):
     encode(draw, total, audio, out, shots=(t_h * 0.6, segs[0]['t0'] + 1.6, segs[0]['t_sc'] + 1.0, segs[-1]['t0'] + 1.2, segs[-1].get('t_pop', segs[-1]['t0'] + 1) + 0.6, segs[-1]['t_sc'] + 0.3, t_run + 0.5, t_win))
     rows = '\n'.join(f"{['1️⃣', '2️⃣', '3️⃣'][i]} {c['label']}: {c['show']}" for i, c in enumerate(cs[:-1]))
     cap = (f"🏆 HỘI THI {ep['title']}! Thí sinh nào sẽ thắng?\n\n{rows}\n3️⃣ ...và thí sinh cuối khiến ban giám khảo bỏ chạy! 😂\n\n"
-           "👇 Bạn nghĩ ai liều nhất? Bình luận một chuyện còn \"đỉnh\" hơn nhé!\n\n#SongVuiMoiNgay #HoiThi #VuiMoiNgay " + ep.get('tags', ''))
+           "👇 " + ep.get('ask', 'Bạn nghĩ ai thắng? Bình luận nhé!') + " \n\n#SongVuiMoiNgay #HoiThi #VuiMoiNgay " + ep.get('tags', ''))
     return cap, f"thi-{ep['id']}-{mode}"
 
 

@@ -32,7 +32,8 @@
   "final": "Không cần thi tiếp! Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép giải tán để bảo toàn tính mạng!",
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "He hung up on his wife! Run!",
-  "tags": "#HoiThi #AiLieuNhat #Hai"
+  "tags": "#HoiThi #AiLieuNhat #Hai",
+  "ask": "Bạn còn biết ai liều hơn nữa không? Kể cho Mèo nghe!"
  },
  {
   "id": "nong",
@@ -65,7 +66,8 @@
   "final": "Không ai dám thi nữa! Huy chương vàng thuộc về Việt Nam, ban giám khảo đã chạy ra ngoài tìm quạt!",
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "It is forty degrees and he says it is cool!",
-  "tags": "#HoiThi #ChiuNong #Hai"
+  "tags": "#HoiThi #ChiuNong #Hai",
+  "ask": "Chỗ bạn nóng nhất là ở đâu? Bình luận nhé!"
  },
  {
   "id": "kiennhan",
@@ -98,7 +100,8 @@
   "final": "Không cần thi tiếp! Kiên nhẫn đến mức này thì chỉ có thể là Việt Nam, ban giám khảo xin nghỉ giải lao!",
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Ninety nine percent... and he tries again!",
-  "tags": "#HoiThi #KienNhan #Hai"
+  "tags": "#HoiThi #KienNhan #Hai",
+  "ask": "Bạn từng kiên nhẫn chờ điều gì lâu nhất?"
  },
  {
   "id": "tietkiem",
@@ -131,7 +134,8 @@
   "final": "Không cần thi tiếp! Huy chương vàng thuộc về Việt Nam, cả nhà ai cũng có một túi như thế!",
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "A bag inside a bag inside a bag!",
-  "tags": "#HoiThi #TietKiem #Hai"
+  "tags": "#HoiThi #TietKiem #Hai",
+  "ask": "Mẹo tiết kiệm độc nhất nhà bạn là gì?"
  },
  {
   "id": "luoilop",
@@ -164,7 +168,8 @@
   "final": "Không ai dám cãi! Huy chương lười nhất lớp thuộc về bạn cuối lớp, cô giáo xin cho mười điểm vì quá thật thà!",
   "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
   "bot_end": "Blank paper, full of thoughts!",
-  "tags": "#HoiThi #LopHoc #Hai"
+  "tags": "#HoiThi #LopHoc #Hai",
+  "ask": "Bạn lười nhất lớp ở chuyện gì? Thú nhận đi!"
  },
  {
   "id": "nguloop",
@@ -197,7 +202,8 @@
   "final": "Không cần thi tiếp! Huy chương ngủ giỏi thuộc về bạn bàn cuối, cô giáo xin phép đi uống cà phê cho tỉnh!",
   "winner": "BÀN CUỐI VÔ ĐỊCH!",
   "bot_end": "Asleep but still says yes!",
-  "tags": "#HoiThi #LopHoc #Hai"
+  "tags": "#HoiThi #LopHoc #Hai",
+  "ask": "Chuyện ngủ gục buồn cười nhất của bạn là gì?"
  },
  {
   "id": "quenbai",
@@ -230,7 +236,8 @@
   "final": "Không cần thi tiếp! Huy chương hay quên thuộc về bạn thứ ba, vì bạn chỉ quên đúng những thứ cần nhớ!",
   "winner": "BẠN C VÔ ĐỊCH!",
   "bot_end": "Phone fully charged!",
-  "tags": "#HoiThi #LopHoc #Hai"
+  "tags": "#HoiThi #LopHoc #Hai",
+  "ask": "Bạn từng quên gì ngớ ngẩn nhất? Kể nhanh nào!"
  },
  {
   "id": "nhakien",
@@ -263,7 +270,8 @@
   "final": "Không cần thi tiếp! Huy chương kiên nhẫn thuộc về Mẹ, cả nhà xin phép đi dọn phòng ngay!",
   "winner": "MẸ VÔ ĐỊCH!",
   "bot_end": "Mom waits forever. Go clean your room!",
-  "tags": "#HoiThi #GiaDinh #Hai"
+  "tags": "#HoiThi #GiaDinh #Hai",
+  "ask": "Nhà bạn ai kiên nhẫn nhất? Gắn thẻ người đó!"
  },
  {
   "id": "timdo",
@@ -296,7 +304,8 @@
   "final": "Không cần thi tiếp! Huy chương tìm đồ thuộc về Mẹ, cả nhà xin phép không bao giờ hỏi Mẹ đồ ở đâu nữa!",
   "winner": "MẸ VÔ ĐỊCH!",
   "bot_end": "Mom has superpowers!",
-  "tags": "#HoiThi #GiaDinh #Hai"
+  "tags": "#HoiThi #GiaDinh #Hai",
+  "ask": "Món đồ bạn tìm mãi mới thấy là gì?"
  },
  {
   "id": "nhodai",
@@ -329,7 +338,8 @@
   "final": "Không cần thi tiếp! Huy chương nhớ dai thuộc về Mẹ, cả nhà xin phép đi xin lỗi trước cho chắc!",
   "winner": "MẸ VÔ ĐỊCH!",
   "bot_end": "Mom remembers everything!",
-  "tags": "#HoiThi #GiaDinh #Hai"
+  "tags": "#HoiThi #GiaDinh #Hai",
+  "ask": "Nhà bạn ai nhớ dai nhất? Gắn thẻ ngay!"
  },
  {
   "id": "ancay",
@@ -362,7 +372,8 @@
   "final": "Không cần thi tiếp! Huy chương thuộc về Việt Nam, hai bình luận viên xin đi uống sữa!",
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Ten chilies! Little spicy, he says!",
-  "tags": "#HoiThi #AnCay #Hai"
+  "tags": "#HoiThi #AnCay #Hai",
+  "ask": "Bạn ăn cay được mấy phần? Bình luận từ 1 đến 10!"
  },
  {
   "id": "thuckhuya",
@@ -395,6 +406,7 @@
   "final": "Không cần thi tiếp! Huy chương thuộc về bạn học sinh, trọng tài xin phép đi ngủ thật!",
   "winner": "HỌC SINH VÔ ĐỊCH!",
   "bot_end": "Going to bed early... at three AM!",
-  "tags": "#HoiThi #ThucKhuya #Hai"
+  "tags": "#HoiThi #ThucKhuya #Hai",
+  "ask": "Bạn thức khuya để làm gì? Thật lòng nhé!"
  }
 ]
