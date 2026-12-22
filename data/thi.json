@@ -408,5 +408,821 @@
   "bot_end": "Going to bed early... at three AM!",
   "tags": "#HoiThi #ThucKhuya #Hai",
   "ask": "Bạn thức khuya để làm gì? Thật lòng nhé!"
+ },
+ {
+  "id": "quaduong",
+  "mode": "stage",
+  "title": "AI QUA ĐƯỜNG GIỎI NHẤT THẾ GIỚI",
+  "hook": "Hội thi qua đường giỏi nhất thế giới, chính thức bắt đầu! Ai sẽ băng qua mà không rớt một sợi tóc?",
+  "c": [
+   {
+    "label": "NHẬT BẢN",
+    "scene": "🚦 🧍 ⏱️",
+    "show": "Chờ đèn đỏ giữa đường vắng tanh!",
+    "line": "Đầu tiên là đại diện Nhật Bản. Đường vắng không một bóng xe, vậy mà anh vẫn đứng nghiêm chờ đèn xanh suốt ba phút. Khán giả rưng rưng cảm động!",
+    "bot": "Such discipline!"
+   },
+   {
+    "label": "ĐỨC",
+    "scene": "🚥 🕛 🧍",
+    "show": "Nửa đêm vẫn chờ đèn xanh!",
+    "line": "Tiếp theo là đại diện nước Đức. Lúc mười hai giờ đêm, cả thành phố đã ngủ, anh vẫn đứng chờ đèn xanh và còn nhắc nhở người đi ngang qua. Ban giám khảo đứng dậy vỗ tay!",
+    "bot": "Perfect obedience!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "🛵 🛵 🥤",
+    "show": "Băng qua biển xe, ly trà sữa không đổ giọt nào!",
+    "line": "Cuối cùng là đại diện Việt Nam. Anh giơ tay lên như phép thuật, đi chậm rãi xuyên qua cả biển xe máy, tay còn lại cầm ly trà sữa không sánh ra một giọt!",
+    "bot": ""
+   }
+  ],
+  "final": "Chưa ai hiểu anh làm cách nào. Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép nghỉ đi bộ về!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "He crossed a river of motorbikes! Magic!",
+  "tags": "#HoiThi #QuaDuong #Hai",
+  "ask": "Bạn qua đường ở Việt Nam bằng chiêu gì? Kể nhanh nào!"
+ },
+ {
+  "id": "chinhxac",
+  "mode": "stage",
+  "title": "AI CHÍNH XÁC NHẤT THẾ GIỚI",
+  "hook": "Hội thi chính xác nhất thế giới đã khai mạc! Sai một giây là bị loại ngay!",
+  "c": [
+   {
+    "label": "THỤY SĨ",
+    "scene": "⌚ 🔧 🧐",
+    "show": "Đồng hồ chỉ lệch một giây sau trăm năm!",
+    "line": "Đầu tiên là đại diện Thụy Sĩ. Chiếc đồng hồ anh chế tạo trăm năm mới lệch đúng một giây, và anh còn xin lỗi vì lỗi đó. Ban giám khảo nín thở!",
+    "bot": "Wow! So precise!"
+   },
+   {
+    "label": "NHẬT BẢN",
+    "scene": "🚄 ⏱️ 🙇",
+    "show": "Tàu trễ hai mươi giây, cúi đầu xin lỗi!",
+    "line": "Tiếp theo là đại diện Nhật Bản. Chuyến tàu đến trễ đúng hai mươi giây, cả đoàn tàu cúi đầu xin lỗi hành khách. Khán đài vỗ tay rần rần!",
+    "bot": "Sorry for twenty seconds!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "📱 🕖 🛵",
+    "show": "Nói: Năm phút nữa tới, đến sau bốn mươi bảy phút!",
+    "line": "Cuối cùng là đại diện Việt Nam. Anh nhắn: năm phút nữa tới. Và anh đến thật, chỉ sau đúng bốn mươi bảy phút, đã tính luôn thời gian gửi xe và uống ly cà phê giữa đường!",
+    "bot": ""
+   }
+  ],
+  "final": "Ai cũng chính xác, nhưng chỉ Việt Nam chính xác theo kiểu năm phút bằng một tiếng. Huy chương vàng thuộc về Việt Nam!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "Five minutes means one hour!",
+  "tags": "#HoiThi #ChinhXac #Hai",
+  "ask": "Câu hẹn giờ của bạn bè bạn trễ nhất là bao lâu? Bình luận nhé!"
+ },
+ {
+  "id": "chongnang",
+  "mode": "stage",
+  "title": "AI CHỐNG NẮNG KỸ NHẤT THẾ GIỚI",
+  "hook": "Hội thi chống nắng kỹ nhất thế giới, bắt đầu! Hôm nay ai sẽ không bị cháy một chút da nào?",
+  "c": [
+   {
+    "label": "Ả RẬP",
+    "scene": "🏜️ 🧣 ☀️",
+    "show": "Quấn kín người giữa sa mạc năm mươi độ!",
+    "line": "Đầu tiên là đại diện Ả Rập. Giữa sa mạc năm mươi độ, anh quấn kín người từ đầu đến chân, nắng chiếu cũng chỉ thấy mỗi đôi mắt.",
+    "bot": "Smart in the desert!"
+   },
+   {
+    "label": "ÚC",
+    "scene": "🧴 🏖️ 👙",
+    "show": "Bôi kem chống nắng số một trăm, ba lớp!",
+    "line": "Tiếp theo là đại diện nước Úc. Anh bôi kem chống nắng chỉ số một trăm, ba lớp dày, trắng như bột mì, còn đội thêm cái nón rộng bằng chiếc ô.",
+    "bot": "Super thick cream!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "🕶️ 🧤 😶",
+    "show": "Áo, khẩu trang, găng tay, nón, chỉ hở hai mắt!",
+    "line": "Cuối cùng là đại diện Việt Nam. Áo chống nắng, khẩu trang, găng tay, nón, che kín đến mức chỉ còn hở đúng hai con mắt, và đi ngoài nắng mà còn thấy lạnh!",
+    "bot": ""
+   }
+  ],
+  "final": "Ba mẹ ruột gặp ngoài đường cũng không nhận ra! Huy chương vàng thuộc về Việt Nam, ban giám khảo tưởng là ninja nên bỏ chạy!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "Is he a ninja? Run!",
+  "tags": "#HoiThi #ChongNang #Hai",
+  "ask": "Bạn chống nắng kín đến cỡ nào? Chấm điểm từ 1 đến 10 nhé!"
+ },
+ {
+  "id": "damphan",
+  "mode": "stage",
+  "title": "AI TRẢ GIÁ GIỎI NHẤT THẾ GIỚI",
+  "hook": "Hội thi trả giá giỏi nhất thế giới, chính thức bắt đầu! Ai sẽ chốt được giá hời nhất?",
+  "c": [
+   {
+    "label": "MỸ",
+    "scene": "💼 🤝 💵",
+    "show": "Chốt hợp đồng mười tỷ đô trong năm phút!",
+    "line": "Đầu tiên là đại diện nước Mỹ. Anh bước vào phòng họp, năm phút sau bước ra với hợp đồng mười tỷ đô la trong tay. Cả khán đài ngỡ ngàng!",
+    "bot": "Ten billion! Wow!"
+   },
+   {
+    "label": "HÀN QUỐC",
+    "scene": "📞 📉 😎",
+    "show": "Gọi một cuộc, giảm giá cả một công ty!",
+    "line": "Tiếp theo là đại diện Hàn Quốc. Anh chỉ gọi đúng một cuộc điện thoại mà đối tác giảm giá cho cả một công ty. Ban giám khảo đứng bật dậy!",
+    "bot": "One call! Amazing!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "🥬 🧅 💰",
+    "show": "Xin bớt hai nghìn, còn được tặng thêm nắm hành!",
+    "line": "Cuối cùng là đại diện Việt Nam. Ra chợ mua rau, anh khéo léo nói: bớt cho em hai nghìn đi chị. Chị bán rau cười, bớt luôn, còn tặng thêm một nắm hành!",
+    "bot": ""
+   }
+  ],
+  "final": "Có người chốt mười tỷ đô, có người chốt được nắm hành. Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép chạy ra chợ!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "Free onions! The real winner!",
+  "tags": "#HoiThi #TraGia #Hai",
+  "ask": "Chiêu trả giá thần thánh của bạn là gì? Chia sẻ ngay!"
+ },
+ {
+  "id": "songsot",
+  "mode": "stage",
+  "title": "AI SỐNG SÓT GIỎI NHẤT THẾ GIỚI",
+  "hook": "Hội thi sống sót giỏi nhất thế giới đã bắt đầu! Hôm nay ai sẽ vượt qua thử thách khắc nghiệt nhất?",
+  "c": [
+   {
+    "label": "MỸ",
+    "scene": "🌲 ⛺ 🐻",
+    "show": "Sống một mình trong rừng ba mươi ngày!",
+    "line": "Đầu tiên là đại diện nước Mỹ. Anh sống một mình giữa rừng ba mươi ngày, tự bắt cá, tự dựng lều, còn đàm phán được với cả gấu. Ban giám khảo kính phục!",
+    "bot": "Real survivor!"
+   },
+   {
+    "label": "ÚC",
+    "scene": "🏜️ 🕷️ 🐍",
+    "show": "Ở một mình giữa sa mạc đầy rắn nhện!",
+    "line": "Tiếp theo là đại diện nước Úc. Giữa sa mạc đầy rắn và nhện, anh bình thản dựng lều ngủ qua đêm, sáng ra còn chào hỏi cả hai loài. Khán đài ngạc nhiên!",
+    "bot": "Brave guy!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "📶 😰 🏠",
+    "show": "Mất mạng wifi năm phút buổi tối!",
+    "line": "Cuối cùng là đại diện Việt Nam. Đột nhiên mất wifi, anh thở dồn, mồ hôi rơi, giơ điện thoại lên trần nhà đi quanh nhà tìm sóng, miệng lẩm bẩm: ơi sóng ơi!",
+    "bot": ""
+   }
+  ],
+  "final": "Đó là thử thách sống còn khó nhất lịch sử! Huy chương vàng thuộc về Việt Nam, ban giám khảo vội đi reset modem!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "He survived without wifi! Legend!",
+  "tags": "#HoiThi #SongSot #Hai",
+  "ask": "Bạn trụ được bao lâu khi mất wifi? Bình luận số phút nhé!"
+ },
+ {
+  "id": "nhanh",
+  "mode": "stage",
+  "title": "AI NHANH NHẤT THẾ GIỚI",
+  "hook": "Hội thi nhanh nhất thế giới, chính thức bắt đầu! Hãy chớp mắt thật chậm để khỏi bỏ lỡ!",
+  "c": [
+   {
+    "label": "JAMAICA",
+    "scene": "🏃 ⚡ 🏅",
+    "show": "Chạy một trăm mét chưa tới mười giây!",
+    "line": "Đầu tiên là đại diện Jamaica. Anh chạy một trăm mét trong chưa đầy mười giây, nhanh đến mức tiếng gió còn đuổi theo không kịp!",
+    "bot": "Lightning fast!"
+   },
+   {
+    "label": "KENYA",
+    "scene": "🏃 🌄 🔥",
+    "show": "Chạy marathon nhanh nhất hành tinh!",
+    "line": "Tiếp theo là đại diện Kenya. Anh chạy bốn mươi hai cây số mà giữ tốc độ như đang chạy nước rút, còn tiện thể về đích sớm hơn cả buổi ăn trưa!",
+    "bot": "Unbelievable stamina!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "🚦 🟢 📯",
+    "show": "Đèn xanh vừa sáng, bấm còi sau chưa đầy một giây!",
+    "line": "Cuối cùng là đại diện Việt Nam. Đèn xanh vừa bật lên, chưa đầy một giây sau, anh đã bấm còi giục chiếc xe phía trước đi nhanh lên!",
+    "bot": ""
+   }
+  ],
+  "final": "Phản xạ nhanh nhất vũ trụ! Huy chương vàng thuộc về Việt Nam, ban giám khảo bịt tai bỏ chạy vì tiếng còi!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "Honk! Under one second!",
+  "tags": "#HoiThi #Nhanh #Hai",
+  "ask": "Bạn từng bị bấm còi nhanh nhất là khi nào? Kể nhé!"
+ },
+ {
+  "id": "tintuc",
+  "mode": "stage",
+  "title": "AI TRUYỀN TIN NHANH NHẤT THẾ GIỚI",
+  "hook": "Hội thi truyền tin nhanh nhất thế giới, bắt đầu! Hôm nay tin nào sẽ đi nhanh hơn ánh sáng?",
+  "c": [
+   {
+    "label": "MỸ",
+    "scene": "🌊 📡 🌍",
+    "show": "Cáp quang xuyên đại dương!",
+    "line": "Đầu tiên là đại diện nước Mỹ. Một sợi cáp quang nằm dưới đáy đại dương, truyền tin sang bên kia trái đất chỉ trong tích tắc.",
+    "bot": "Super fast internet!"
+   },
+   {
+    "label": "HÀN QUỐC",
+    "scene": "📶 🚀 📱",
+    "show": "Mạng năm G tải phim trong ba giây!",
+    "line": "Tiếp theo là đại diện Hàn Quốc. Mạng năm G của anh tải xong cả bộ phim dài hai tiếng chỉ trong ba giây. Ban giám khảo chưa kịp chớp mắt!",
+    "bot": "Downloading faster than blinking!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "🏘️ 🗣️ 👵",
+    "show": "Chuyện nhà hàng xóm, mười phút cả xóm biết!",
+    "line": "Cuối cùng là đại diện Việt Nam. Một chuyện nhỏ nhà hàng xóm, chưa đến mười phút cả xóm đã biết, còn thêm vài tình tiết chưa từng xảy ra!",
+    "bot": ""
+   }
+  ],
+  "final": "Không cần cáp quang hay mạng năm G, chỉ cần một bà hàng xóm. Huy chương vàng thuộc về Việt Nam, ban giám khảo bỏ chạy vì sợ bị đồn!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "The neighbor network is unbeatable!",
+  "tags": "#HoiThi #TinTuc #Hai",
+  "ask": "Chuyện đồn nhanh nhất ở xóm bạn là gì? Bình luận nhẹ thôi nhé!"
+ },
+ {
+  "id": "hieukhach",
+  "mode": "stage",
+  "title": "AI HIẾU KHÁCH NHẤT THẾ GIỚI",
+  "hook": "Hội thi hiếu khách nhất thế giới đã khai mạc! Hôm nay ai sẽ làm khách no đến không đứng dậy nổi?",
+  "c": [
+   {
+    "label": "THỔ NHĨ KỲ",
+    "scene": "🍵 ☕ 🍬",
+    "show": "Rót trà liên tục, không cho cạn ly!",
+    "line": "Đầu tiên là đại diện Thổ Nhĩ Kỳ. Ly trà vừa cạn một chút là anh rót đầy ngay. Khách uống đến ly thứ mười lăm vẫn chưa được phép đặt xuống!",
+    "bot": "So much tea!"
+   },
+   {
+    "label": "Ý",
+    "scene": "🍝 🍕 👵",
+    "show": "Bà mẹ nấu bảy món cho một bữa ăn!",
+    "line": "Tiếp theo là đại diện nước Ý. Bà mẹ nấu liền bảy món rồi giục: ăn đi con, nhìn con ốm quá! Cả khán đài nhìn nhau thở dài vì no!",
+    "bot": "Mamma mia!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "🍚 🍲 😊",
+    "show": "Khách vừa ăn xong, vẫn ép ăn thêm bát thứ ba!",
+    "line": "Cuối cùng là đại diện Việt Nam. Khách vừa nói con ăn no rồi ạ, chủ nhà liền múc thêm bát cơm đầy ụ: ăn thêm bát nữa đi cháu, ăn ít quá!",
+    "bot": ""
+   }
+  ],
+  "final": "Ai cũng hiếu khách, nhưng chỉ Việt Nam khiến khách không thể từ chối. Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép lăn về nhà!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "Please, I am full!",
+  "tags": "#HoiThi #HieuKhach #Hai",
+  "ask": "Bạn từng bị ép ăn thêm mấy bát? Bình luận số bát nhé!"
+ },
+ {
+  "id": "chepbai",
+  "mode": "class",
+  "title": "AI CHÉP BÀI GIỎI NHẤT LỚP",
+  "hook": "Hội thi chép bài giỏi nhất lớp, chính thức bắt đầu! Hôm nay ai sẽ chép mà không bị cô phát hiện?",
+  "c": [
+   {
+    "label": "TỔ 1",
+    "scene": "📝 👀 😏",
+    "show": "Liếc ngang chép bài, mắt không động đậy!",
+    "line": "Đầu tiên là Tổ Một. Cả người ngồi thẳng, mặt nhìn bảng, chỉ có con mắt liếc ngang chín mươi độ. Cô giáo đi ngang cũng không phát hiện!",
+    "bot": "Ninja eyes!"
+   },
+   {
+    "label": "TỔ 2",
+    "scene": "👕 ✏️ 🤫",
+    "show": "Viết kín công thức lên tay áo!",
+    "line": "Tiếp theo là Tổ Hai. Bạn ấy viết kín công thức nhỏ xíu lên tay áo, đến lúc kiểm tra chỉ cần kéo tay áo lên như mở sách giáo khoa!",
+    "bot": "Smart sleeve!"
+   },
+   {
+    "label": "BẠN CUỐI LỚP",
+    "scene": "📄 😇 👫",
+    "show": "Chép luôn dòng họ tên của bạn bên cạnh!",
+    "line": "Cuối cùng là bạn cuối lớp. Bạn ấy chép sạch bài của bạn bên cạnh, chép giống từng chữ, chép luôn cả phần họ và tên của bạn ấy!",
+    "bot": ""
+   }
+  ],
+  "final": "Cô giáo chấm bài mà tưởng nhìn vào gương! Huy chương vàng thuộc về bạn cuối lớp, ban giám khảo xin phép đổi chỗ ngồi!",
+  "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
+  "bot_end": "He copied the name too! Genius!",
+  "tags": "#HoiThi #ChepBai #Hai",
+  "ask": "Cái lần bạn bị bắt gặp chép bài là khi nào? Thú nhận đi!"
+ },
+ {
+  "id": "noichuyen",
+  "mode": "class",
+  "title": "AI NÓI CHUYỆN RIÊNG GIỎI NHẤT LỚP",
+  "hook": "Hội thi nói chuyện riêng giỏi nhất lớp đã bắt đầu! Hôm nay ai sẽ nói cả tiết mà cô không nghe thấy?",
+  "c": [
+   {
+    "label": "BÀN 1",
+    "scene": "🤐 👄 💬",
+    "show": "Nói chuyện mà môi không hề mấp máy!",
+    "line": "Đầu tiên là Bàn Một. Hai bạn nói chuyện suốt cả tiết mà môi không hề nhúc nhích, như hai bạn bụng ngữ đang diễn xiếc!",
+    "bot": "Ventriloquists!"
+   },
+   {
+    "label": "BÀN 2",
+    "scene": "📃 ✈️ 🤭",
+    "show": "Chuyền giấy qua bảy bàn đến đúng người!",
+    "line": "Tiếp theo là Bàn Hai. Bạn ấy gấp mảnh giấy thành máy bay, chuyền qua bảy bàn, vòng qua đầu cô giáo mà đến đúng người nhận!",
+    "bot": "Paper mail service!"
+   },
+   {
+    "label": "BẠN CUỐI LỚP",
+    "scene": "🤫 😶 🗣️",
+    "show": "Cô quay lại, cả lớp im, mình bạn nói tiếp!",
+    "line": "Cuối cùng là bạn cuối lớp. Cô giáo vừa quay lại, cả lớp im phăng phắc, chỉ mình bạn ấy vẫn say sưa kể chuyện rồi hỏi: ủa sao mọi người im hết vậy?",
+    "bot": ""
+   }
+  ],
+  "final": "Cả lớp im lặng nghe bạn kể trọn vẹn câu chuyện! Huy chương vàng thuộc về bạn cuối lớp, ban giám khảo xin phép nộp phạt đứng góc lớp!",
+  "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
+  "bot_end": "Everyone stopped. Except him!",
+  "tags": "#HoiThi #NoiChuyen #Hai",
+  "ask": "Chuyện bạn hay nói nhất trong giờ học là gì? Bình luận nhé!"
+ },
+ {
+  "id": "dentruong",
+  "mode": "class",
+  "title": "AI ĐẾN TRƯỜNG MUỘN SÁNG TẠO NHẤT",
+  "hook": "Hội thi đến trường muộn sáng tạo nhất, chính thức bắt đầu! Ai sẽ có lý do thuyết phục nhất?",
+  "c": [
+   {
+    "label": "BẠN A",
+    "scene": "🚗 🚦 😩",
+    "show": "Em bị kẹt xe ạ!",
+    "line": "Đầu tiên là bạn A. Lý do kinh điển: em bị kẹt xe ạ. Trong khi bạn ấy đi bộ và nhà cách trường năm mươi mét!",
+    "bot": "Classic excuse!"
+   },
+   {
+    "label": "BẠN B",
+    "scene": "🛵 🔧 🌧️",
+    "show": "Xe hư, trời mưa, gà gáy trễ!",
+    "line": "Tiếp theo là bạn B. Bạn ấy kể cả một bài văn dài: xe hư, trời mưa, bà ngoại ốm, gà nhà em gáy trễ. Cô nghe xong còn thấy thương!",
+    "bot": "What a long story!"
+   },
+   {
+    "label": "BẠN CUỐI LỚP",
+    "scene": "🏫 🔒 😄",
+    "show": "Cô vừa khóa cổng, em cười: Em tới sớm quá!",
+    "line": "Cuối cùng là bạn cuối lớp. Cô vừa khóa cổng thì bạn ấy chạy tới, thở không ra hơi mà vẫn tươi cười: dạ, hôm nay em đến sớm quá cô ơi!",
+    "bot": ""
+   }
+  ],
+  "final": "Tự tin đến mức cô giáo cũng phải bật cười mở cổng! Huy chương vàng thuộc về bạn cuối lớp, ban giám khảo chạy theo cho kịp tiết!",
+  "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
+  "bot_end": "Too early! The gate is closed!",
+  "tags": "#HoiThi #DiMuon #Hai",
+  "ask": "Lý do đi trễ lầy nhất của bạn là gì? Kể cho cả nhà cười!"
+ },
+ {
+  "id": "giavo",
+  "mode": "class",
+  "title": "AI GIẢ VỜ SUY NGHĨ GIỎI NHẤT LỚP",
+  "hook": "Hội thi giả vờ suy nghĩ giỏi nhất lớp, bắt đầu! Cô vừa gọi lên bảng, ai sẽ diễn đạt nhất?",
+  "c": [
+   {
+    "label": "TỔ 1",
+    "scene": "🤔 💭 🧐",
+    "show": "Cúi đầu chăm chú, tay viết nháp liên tục!",
+    "line": "Đầu tiên là Tổ Một. Bạn ấy cúi đầu xuống vở, tay viết nháp liên tục, nhìn tưởng đang giải bài khó nhất nước, thật ra đang vẽ con mèo!",
+    "bot": "Looks so serious!"
+   },
+   {
+    "label": "TỔ 2",
+    "scene": "😮 🌤️ 🌤️",
+    "show": "Nhìn trần nhà, thở dài thật sâu!",
+    "line": "Tiếp theo là Tổ Hai. Bạn ấy ngước lên trần nhà, thở dài thật sâu, gật gù như đang trò chuyện với các nhà toán học cổ đại!",
+    "bot": "Deep thinker!"
+   },
+   {
+    "label": "BẠN CUỐI LỚP",
+    "scene": "😌 🙏 🕰️",
+    "show": "Em cho em suy nghĩ thêm ạ, suốt bốn mươi lăm phút!",
+    "line": "Cuối cùng là bạn cuối lớp. Cô gọi lên bảng, bạn ấy nghiêm túc nhìn cô và nói: dạ cho em suy nghĩ thêm ạ. Và suy nghĩ đúng bốn mươi lăm phút, đến hết tiết!",
+    "bot": ""
+   }
+  ],
+  "final": "Đỉnh cao của nghệ thuật câu giờ! Huy chương vàng thuộc về bạn cuối lớp, ban giám khảo xin phép suy nghĩ thêm rồi chạy!",
+  "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
+  "bot_end": "Forty-five minutes of thinking!",
+  "tags": "#HoiThi #CauGio #Hai",
+  "ask": "Chiêu câu giờ khi bị gọi lên bảng của bạn là gì?"
+ },
+ {
+  "id": "giaudt",
+  "mode": "class",
+  "title": "AI GIẤU ĐIỆN THOẠI GIỎI NHẤT LỚP",
+  "hook": "Hội thi giấu điện thoại giỏi nhất lớp, chính thức bắt đầu! Hôm nay cô sẽ kiểm tra cặp, ai sẽ qua mặt được cô?",
+  "c": [
+   {
+    "label": "TỔ 1",
+    "scene": "📚 📱 🤫",
+    "show": "Khoét rỗng cuốn sách để giấu điện thoại!",
+    "line": "Đầu tiên là Tổ Một. Bạn ấy khoét rỗng cuốn sách giáo khoa, đặt điện thoại vừa khít bên trong, mở sách ra vẫn thấy chữ đầy đủ!",
+    "bot": "Secret book phone!"
+   },
+   {
+    "label": "TỔ 2",
+    "scene": "👕 🔇 😎",
+    "show": "Nhét điện thoại trong ống tay áo, rung cũng không biết!",
+    "line": "Tiếp theo là Tổ Hai. Điện thoại nằm trong ống tay áo, bạn ấy giữ tay thật yên, mặt thật hiền, như một thiên thần đang nghe giảng!",
+    "bot": "Hidden in sleeve!"
+   },
+   {
+    "label": "BẠN CUỐI LỚP",
+    "scene": "📵 🙂 🎒",
+    "show": "Nộp cái điện thoại hư, cái xịn giấu trong cặp!",
+    "line": "Cuối cùng là bạn cuối lớp. Cô yêu cầu nộp điện thoại, bạn ấy hiên ngang nộp chiếc điện thoại cục gạch bị hư từ ba năm trước, còn chiếc xịn nằm ngoan trong cặp!",
+    "bot": ""
+   }
+  ],
+  "final": "Cô giáo thu điện thoại mà còn cảm ơn học sinh ngoan! Huy chương vàng thuộc về bạn cuối lớp, ban giám khảo xin phép chạy về cặp!",
+  "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
+  "bot_end": "The old phone was the decoy!",
+  "tags": "#HoiThi #GiauDienThoai #Hai",
+  "ask": "Bạn từng giấu thứ gì ở trường mà không bị phát hiện?"
+ },
+ {
+  "id": "hocbai",
+  "mode": "class",
+  "title": "AI HỌC BÀI NƯỚC RÚT NHẤT LỚP",
+  "hook": "Hội thi học bài nước rút nhất lớp, chính thức bắt đầu! Còn năm phút nữa là kiểm tra, ai sẽ nhớ nhiều nhất?",
+  "c": [
+   {
+    "label": "TỔ 1",
+    "scene": "📖 ⏰ 💨",
+    "show": "Đọc hết một chương trong mười phút ra chơi!",
+    "line": "Đầu tiên là Tổ Một. Chỉ trong mười phút ra chơi, bạn ấy đọc hết cả một chương dài, lật sách nhanh đến mức sách bốc khói!",
+    "bot": "Speed reader!"
+   },
+   {
+    "label": "TỔ 2",
+    "scene": "🧠 ✏️ 😵",
+    "show": "Học thuộc cả bài trong lúc cô phát đề!",
+    "line": "Tiếp theo là Tổ Hai. Trong lúc cô đi phát đề, bạn ấy học thuộc luôn cả bài, miệng lẩm bẩm không ngừng, nhìn như đang niệm thần chú!",
+    "bot": "Last minute genius!"
+   },
+   {
+    "label": "BẠN CUỐI LỚP",
+    "scene": "📕 😳 ❓",
+    "show": "Mở sách ra mới biết kiểm tra chương năm!",
+    "line": "Cuối cùng là bạn cuối lớp. Bạn ấy mở sách ra, thì thầm: chương năm hả? Hóa ra là có chương năm, nhưng bạn ấy mới học tới chương hai!",
+    "bot": ""
+   }
+  ],
+  "final": "Bạn ấy nhìn đề, nhìn cô, nhìn trần nhà rồi mỉm cười tự tin: câu nào cũng viết đáp án khác nhau! Huy chương vàng thuộc về bạn cuối lớp!",
+  "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
+  "bot_end": "Chapter five? There is a chapter five?",
+  "tags": "#HoiThi #HocBai #Hai",
+  "ask": "Bạn học bài nước rút lần nào đáng nhớ nhất? Kể nhanh nào!"
+ },
+ {
+  "id": "lixi",
+  "mode": "family",
+  "title": "AI LÌ XÌ HÀO PHÓNG NHẤT NHÀ",
+  "hook": "Hội thi lì xì hào phóng nhất nhà, chính thức bắt đầu! Hôm nay ví của ai sẽ vơi đi nhiều nhất?",
+  "c": [
+   {
+    "label": "BA",
+    "scene": "🧧 💵 😎",
+    "show": "Lì xì phong bì dày, nhưng đòi cất giùm!",
+    "line": "Đầu tiên là ba. Ba lì xì phong bì thật dày, các con vui hết cỡ, nhưng chưa kịp mở ra thì ba nói: đưa ba cất giùm, ba giữ cho!",
+    "bot": "Daddy bank!"
+   },
+   {
+    "label": "ÔNG",
+    "scene": "🧧 🧓 💰",
+    "show": "Lì xì năm trăm nghìn kèm bài giảng dài!",
+    "line": "Tiếp theo là ông. Ông lì xì năm trăm nghìn, nhưng kèm một bài giảng về học hành dài bốn mươi phút, ai nghe hết mới được nhận!",
+    "bot": "Long speech included!"
+   },
+   {
+    "label": "BÀ NGOẠI",
+    "scene": "🧧 🤫 👵",
+    "show": "Dúi tiền vào túi cháu, dặn đừng nói với mẹ!",
+    "line": "Cuối cùng là bà ngoại. Bà lén dúi vào túi cháu một xấp tiền, nháy mắt dặn: đừng nói mẹ biết nhé. Mà mẹ cũng được bà dúi một xấp, dặn đừng nói với con!",
+    "bot": ""
+   }
+  ],
+  "final": "Cả nhà ai cũng được bà dúi tiền và ai cũng giữ bí mật! Huy chương vàng thuộc về bà ngoại, ban giám khảo xin phép sang nhà bà!",
+  "winner": "BÀ NGOẠI VÔ ĐỊCH!",
+  "bot_end": "Grandma is the real bank!",
+  "tags": "#HoiThi #LiXi #Hai",
+  "ask": "Lì xì nào làm bạn nhớ nhất? Kể cho Mèo nghe nhé!"
+ },
+ {
+  "id": "giauan",
+  "mode": "family",
+  "title": "AI GIẤU ĐỒ ĂN VẶT KỸ NHẤT NHÀ",
+  "hook": "Hội thi giấu đồ ăn vặt kỹ nhất nhà, chính thức bắt đầu! Ai sẽ giấu mà không ai tìm ra?",
+  "c": [
+   {
+    "label": "CON",
+    "scene": "🍪 👟 🤭",
+    "show": "Giấu bánh quy trong đôi giày!",
+    "line": "Đầu tiên là bạn nhỏ. Bạn ấy giấu gói bánh quy trong đôi giày để ở góc tủ, không ai ngờ, vì cả nhà đều nghĩ giày thì chỉ để đi!",
+    "bot": "Smelly but safe!"
+   },
+   {
+    "label": "BA",
+    "scene": "🥜 🧰 🤫",
+    "show": "Giấu hạt dưa trong thùng dụng cụ!",
+    "line": "Tiếp theo là ba. Ba giấu gói hạt dưa trong thùng dụng cụ sửa xe, bên cạnh chiếc cờ lê, vì biết chắc mẹ sẽ không bao giờ mở ra!",
+    "bot": "Tool box snack bar!"
+   },
+   {
+    "label": "MẸ",
+    "scene": "🍫 🧹 🕵️",
+    "show": "Giấu socola kỹ quá, ba tháng sau tự không nhớ!",
+    "line": "Cuối cùng là mẹ. Mẹ giấu thanh socola sâu trong ngăn tủ cuối cùng, kỹ đến mức ba tháng sau mẹ tự tìm cũng không ra, đến khi thấy thì đã hết hạn!",
+    "bot": ""
+   }
+  ],
+  "final": "Giấu giỏi đến mức chính chủ cũng bị lừa! Huy chương vàng thuộc về mẹ, ban giám khảo xin phép đi lục tủ!",
+  "winner": "MẸ VÔ ĐỊCH!",
+  "bot_end": "Even mom forgot it!",
+  "tags": "#HoiThi #GiauAn #Hai",
+  "ask": "Bạn giấu đồ ăn vặt ở đâu trong nhà? Khai thật đi!"
+ },
+ {
+  "id": "thamtu",
+  "mode": "family",
+  "title": "AI LÀ THÁM TỬ GIỎI NHẤT NHÀ",
+  "hook": "Hội thi thám tử giỏi nhất nhà, bắt đầu! Hôm nay ai sẽ tìm ra kẻ ăn vụng trong tủ lạnh?",
+  "c": [
+   {
+    "label": "BA",
+    "scene": "🔍 🍰 👨",
+    "show": "Soi từng vụn bánh trên sàn nhà!",
+    "line": "Đầu tiên là ba. Ba cúi xuống soi từng vụn bánh trên sàn nhà, lần theo dấu vết đến tận phòng của bạn nhỏ, như thám tử đang phá một vụ án lớn!",
+    "bot": "Detective dad!"
+   },
+   {
+    "label": "ÔNG",
+    "scene": "👣 🔦 🧓",
+    "show": "Nhìn dấu chân và biết ai đi qua!",
+    "line": "Tiếp theo là ông. Ông nhìn dấu chân trên sàn là biết ngay ai đi lúc nào, đi giày hay đi dép, thậm chí biết cả người đó đang bụng đói hay no!",
+    "bot": "Sherlock grandpa!"
+   },
+   {
+    "label": "MẸ",
+    "scene": "🌙 🧊 👩",
+    "show": "Chỉ nghe tiếng mở tủ lạnh lúc hai giờ sáng!",
+    "line": "Cuối cùng là mẹ. Đang ngủ say, chỉ nghe tiếng tủ lạnh khẽ mở lúc hai giờ sáng, mẹ hét thật to từ trong phòng: con ăn gì đó hả?",
+    "bot": ""
+   }
+  ],
+  "final": "Tên ăn vụng bị phát hiện từ trong giấc mơ! Huy chương vàng thuộc về mẹ, ban giám khảo xin phép trả lại miếng bánh!",
+  "winner": "MẸ VÔ ĐỊCH!",
+  "bot_end": "Mom has super hearing!",
+  "tags": "#HoiThi #ThamTu #Hai",
+  "ask": "Bạn từng bị mẹ bắt quả tang ăn vụng chưa? Kể đi!"
+ },
+ {
+  "id": "videocall",
+  "mode": "family",
+  "title": "AI GỌI VIDEO LỖI NHẤT NHÀ",
+  "hook": "Hội thi gọi video lỗi nhất nhà, chính thức bắt đầu! Hôm nay ai sẽ làm cả nhà cười lăn?",
+  "c": [
+   {
+    "label": "ÔNG",
+    "scene": "👃 📱 🧓",
+    "show": "Chỉ thấy lỗ mũi của ông trên màn hình!",
+    "line": "Đầu tiên là ông. Cuộc gọi vừa kết nối, cả nhà chỉ thấy duy nhất một cái lỗ mũi khổng lồ của ông chiếm hết cả màn hình, ông còn hỏi: thấy ông chưa?",
+    "bot": "Big nose view!"
+   },
+   {
+    "label": "BÀ",
+    "scene": "🛋️ 💡 👵",
+    "show": "Chỉ thấy trần nhà và cái bóng đèn!",
+    "line": "Tiếp theo là bà. Bà cầm điện thoại ngược lên trần, cả nhà ngắm nghía cái bóng đèn mười phút, còn nghe tiếng bà gọi: thấy bà không con?",
+    "bot": "Ceiling call!"
+   },
+   {
+    "label": "BA",
+    "scene": "📞 😅 🤳",
+    "show": "Giơ điện thoại lên cao, hét: Nghe được chưa?",
+    "line": "Cuối cùng là ba. Đã tắt tiếng mà ba vẫn giơ điện thoại lên cao, hét thật to: nghe được chưa? Alo, alo, con nghe ba không? Mà không ai nghe được gì!",
+    "bot": ""
+   }
+  ],
+  "final": "Cả nhà cười nghiêng ngả suốt bốn mươi phút! Huy chương vàng thuộc về ba, ban giám khảo xin phép bật mic lên!",
+  "winner": "BA VÔ ĐỊCH!",
+  "bot_end": "You are on mute, Dad!",
+  "tags": "#HoiThi #VideoCall #Hai",
+  "ask": "Người nhà bạn gọi video buồn cười nhất là ai?"
+ },
+ {
+  "id": "dondep",
+  "mode": "family",
+  "title": "AI DỌN NHÀ NHANH NHẤT KHI CÓ KHÁCH",
+  "hook": "Hội thi dọn nhà nhanh nhất khi có khách, bắt đầu! Chuông cửa vừa reo, ai sẽ dọn xong trước?",
+  "c": [
+   {
+    "label": "CON",
+    "scene": "🧸 🗄️ 💨",
+    "show": "Nhét hết đồ chơi vào tủ trong mười giây!",
+    "line": "Đầu tiên là bạn nhỏ. Mười giây, bạn ấy nhét toàn bộ đồ chơi vào cái tủ nhỏ xíu, rồi đóng cửa lại bằng cả người!",
+    "bot": "Super speed!"
+   },
+   {
+    "label": "BA",
+    "scene": "🧦 🛏️ 😬",
+    "show": "Ném hết quần áo vào phòng ngủ rồi khóa cửa!",
+    "line": "Tiếp theo là ba. Ba gom hết quần áo bừa bộn ném vào phòng ngủ, đóng cửa lại, khóa hai vòng, rồi bình thản ra mở cửa!",
+    "bot": "Hide everything!"
+   },
+   {
+    "label": "MẸ",
+    "scene": "🧹 😊 🏠",
+    "show": "Dọn xong trong ba mươi giây, rồi cười: Nhà em lúc nào cũng vậy!",
+    "line": "Cuối cùng là mẹ. Chỉ ba mươi giây, nhà sạch bóng như phòng triển lãm. Mẹ cười thật tươi nói với khách: nhà em lúc nào cũng gọn gàng thế này đó!",
+    "bot": ""
+   }
+  ],
+  "final": "Cả nhà im lặng, không ai dám nói ra sự thật! Huy chương vàng thuộc về mẹ, ban giám khảo xin phép đừng mở cái tủ ra!",
+  "winner": "MẸ VÔ ĐỊCH!",
+  "bot_end": "The closet is going to explode!",
+  "tags": "#HoiThi #DonNha #Hai",
+  "ask": "Nhà bạn giấu đồ ở đâu khi có khách? Khai thật đi!"
+ },
+ {
+  "id": "migoi",
+  "mode": "live",
+  "title": "AI ĂN MÌ GÓI SÁNG TẠO NHẤT",
+  "hook": "Trực tiếp từ bếp ăn quốc gia! Hội thi ăn mì gói sáng tạo nhất, chính thức bắt đầu!",
+  "c": [
+   {
+    "label": "THÍ SINH 1",
+    "scene": "🍜 🥚 🧀",
+    "show": "Mì gói thêm phô mai, trứng, xúc xích!",
+    "line": "Đầu tiên là thí sinh số một. Tô mì gói của anh có phô mai, có trứng, có xúc xích, nhìn sang như món ăn nhà hàng năm sao!",
+    "bot": "Gourmet noodles!"
+   },
+   {
+    "label": "THÍ SINH 2",
+    "scene": "🍜 🥩 🍄",
+    "show": "Mì gói nấu chung bò bít tết và nấm!",
+    "line": "Tiếp theo là thí sinh số hai. Anh nấu mì gói chung với bò bít tết và nấm tươi, nước dùng đậm đà đến mức đầu bếp ngoài kia cũng khâm phục!",
+    "bot": "Chef level!"
+   },
+   {
+    "label": "THÍ SINH 3",
+    "scene": "🍜 😋 🤏",
+    "show": "Bóp vụn mì sống, rắc gói gia vị rồi ăn!",
+    "line": "Cuối cùng là thí sinh số ba. Anh bóp vụn miếng mì gói, rắc nguyên gói gia vị vào, lắc lắc rồi ăn luôn, vừa ăn vừa nói: ngon hơn nhà hàng!",
+    "bot": ""
+   }
+  ],
+  "final": "Không cần bếp, không cần nước sôi! Huy chương vàng thuộc về thí sinh số ba, ban giám khảo xin phép chạy đi xin một gói!",
+  "winner": "THÍ SINH 3 VÔ ĐỊCH!",
+  "bot_end": "Crunchy and perfect!",
+  "tags": "#HoiThi #MiGoi #Hai",
+  "ask": "Cách ăn mì gói độc nhất của bạn là gì? Chia sẻ đi!"
+ },
+ {
+  "id": "ketxe",
+  "mode": "live",
+  "title": "AI CHỊU KẸT XE GIỎI NHẤT",
+  "hook": "Trực tiếp từ giữa đường phố! Hội thi chịu kẹt xe giỏi nhất, chính thức bắt đầu!",
+  "c": [
+   {
+    "label": "THÁI LAN",
+    "scene": "🚗 🎵 😌",
+    "show": "Kẹt xe ba tiếng, nghe trọn cả album!",
+    "line": "Đầu tiên là thí sinh Thái Lan. Kẹt xe ba tiếng giữa thành phố, anh bình thản bật nhạc nghe trọn cả album mà không hề cau mày!",
+    "bot": "So relaxed!"
+   },
+   {
+    "label": "INDONESIA",
+    "scene": "🚙 🍱 🥤",
+    "show": "Kẹt bốn tiếng, ăn trưa luôn trên xe!",
+    "line": "Tiếp theo là thí sinh Indonesia. Kẹt xe bốn tiếng, anh mở hộp cơm ăn trưa luôn, rồi ngủ một giấc, tỉnh dậy xe phía trước mới nhích được nửa mét!",
+    "bot": "Lunch in traffic!"
+   },
+   {
+    "label": "VIỆT NAM",
+    "scene": "🌉 🚶 🛵",
+    "show": "Kẹt cầu năm phút, xuống xe tập thể dục!",
+    "line": "Cuối cùng là thí sinh Việt Nam. Kẹt xe trên cầu mới năm phút, anh xuống xe tập thể dục: xoay cổ, vươn vai, hít đất, tập xong trở lại xe thì xe trước vừa nhích một mét!",
+    "bot": ""
+   }
+  ],
+  "final": "Vừa kẹt xe vừa khỏe người, đúng chuẩn công dân thời đại mới! Huy chương vàng thuộc về Việt Nam, ban giám khảo xin phép đẩy xe qua cầu!",
+  "winner": "VIỆT NAM VÔ ĐỊCH!",
+  "bot_end": "Exercise while stuck!",
+  "tags": "#HoiThi #KetXe #Hai",
+  "ask": "Bạn làm gì khi bị kẹt xe? Bình luận nhé!"
+ },
+ {
+  "id": "baothuc",
+  "mode": "live",
+  "title": "AI DẬY SỚM GIỎI NHẤT",
+  "hook": "Trực tiếp từ giường ngủ! Hội thi dậy sớm giỏi nhất, chính thức bắt đầu! Báo thức đã reo!",
+  "c": [
+   {
+    "label": "THÍ SINH 1",
+    "scene": "⏰ ⏰ ⏰",
+    "show": "Cài năm cái báo thức, mỗi cái cách một phút!",
+    "line": "Đầu tiên là thí sinh số một. Anh cài tận năm cái báo thức, mỗi cái cách nhau đúng một phút, tắt cái nào cũng còn cái tiếp theo đang đợi!",
+    "bot": "Five alarms!"
+   },
+   {
+    "label": "THÍ SINH 2",
+    "scene": "🎺 🔊 😴",
+    "show": "Báo thức là cả dàn nhạc giao hưởng!",
+    "line": "Tiếp theo là thí sinh số hai. Báo thức của anh là cả dàn nhạc giao hưởng cỡ lớn, kèn trống inh ỏi, hàng xóm tỉnh dậy cả, chỉ anh là vẫn ngủ ngon!",
+    "bot": "Orchestra alarm!"
+   },
+   {
+    "label": "THÍ SINH 3",
+    "scene": "😴 👆 ☀️",
+    "show": "Tắt báo thức, năm phút nữa, mười một lần!",
+    "line": "Cuối cùng là thí sinh số ba. Anh tắt báo thức, nói năm phút nữa dậy, rồi tắt thêm mười một lần như thế, tới giờ mới bật dậy nói: ơ, sáng rồi à!",
+    "bot": ""
+   }
+  ],
+  "final": "Dậy đúng lúc... trễ làm! Huy chương vàng thuộc về thí sinh số ba, ban giám khảo xin phép ngủ thêm năm phút!",
+  "winner": "THÍ SINH 3 VÔ ĐỊCH!",
+  "bot_end": "Five more minutes, eleven times!",
+  "tags": "#HoiThi #DaySom #Hai",
+  "ask": "Bạn tắt báo thức tối đa mấy lần? Bình luận số lần nhé!"
+ },
+ {
+  "id": "sieuthi",
+  "mode": "live",
+  "title": "AI MUA ĐÚNG DANH SÁCH NHẤT",
+  "hook": "Trực tiếp từ siêu thị! Hội thi mua đúng danh sách nhất, chính thức bắt đầu! Ai sẽ chỉ mua đúng ba món?",
+  "c": [
+   {
+    "label": "BA",
+    "scene": "🛒 📝 👨",
+    "show": "Đi mua ba món, về với ba mươi món!",
+    "line": "Đầu tiên là ba. Ba vào siêu thị chỉ để mua ba món, vậy mà ra quầy tính tiền với ba mươi món, trong đó có cả một cái nồi chiên không dầu thứ ba!",
+    "bot": "Daddy shopping!"
+   },
+   {
+    "label": "MẸ",
+    "scene": "📋 🏃 👩",
+    "show": "Mua đúng danh sách, đi đúng thứ tự!",
+    "line": "Tiếp theo là mẹ. Mẹ cầm tờ danh sách, đi thẳng một mạch qua từng gian hàng, mua đúng từng món như một chiến binh. Đội thu ngân nể phục!",
+    "bot": "Strict shopper!"
+   },
+   {
+    "label": "CON",
+    "scene": "🎁 😍 🛍️",
+    "show": "Cầm danh sách rồi bị mua một tặng một dụ dỗ!",
+    "line": "Cuối cùng là bạn nhỏ. Cầm danh sách đàng hoàng, nhưng thấy bảng mua một tặng một là mắt sáng lên, ra về với mười hai món chẳng có trong danh sách!",
+    "bot": ""
+   }
+  ],
+  "final": "Ai cũng mua một đống thứ không cần thiết, trừ mẹ! Nhưng bạn nhỏ thắng nhờ tài thuyết phục, ban giám khảo xin phép chạy theo quầy khuyến mãi!",
+  "winner": "BẠN NHỎ VÔ ĐỊCH!",
+  "bot_end": "Buy one, get one free! Trap!",
+  "tags": "#HoiThi #SieuThi #Hai",
+  "ask": "Lần bạn đi siêu thị mua nhiều nhất thứ không cần thiết là gì?"
+ },
+ {
+  "id": "cupdien",
+  "mode": "live",
+  "title": "AI VUI TÍNH NHẤT KHI CÚP ĐIỆN",
+  "hook": "Trực tiếp từ khu phố mất điện! Hội thi vui tính nhất khi cúp điện, chính thức bắt đầu!",
+  "c": [
+   {
+    "label": "NHÀ 1",
+    "scene": "🕯️ 📖 🌙",
+    "show": "Thắp nến đọc sách đến sáng!",
+    "line": "Đầu tiên là nhà số một. Mất điện, cả nhà thắp một cây nến, quây quần đọc sách, không khí lãng mạn như phim cổ điển!",
+    "bot": "Romantic evening!"
+   },
+   {
+    "label": "NHÀ 2",
+    "scene": "👻 🔦 😱",
+    "show": "Cả nhà kể chuyện ma bằng đèn pin!",
+    "line": "Tiếp theo là nhà số hai. Cả nhà tắt hết đèn, kể chuyện ma với cái đèn pin chiếu dưới cằm, cả khu phố nghe mà lạnh gáy!",
+    "bot": "Spooky stories!"
+   },
+   {
+    "label": "CẢ XÓM",
+    "scene": "🏘️ 🍉 🌀",
+    "show": "Cả xóm kéo ra hiên ngồi quạt, ăn dưa hấu!",
+    "line": "Cuối cùng là cả xóm. Điện vừa cúp, cả xóm kéo ra hiên ngồi quạt mo, chia nhau ăn dưa hấu, bàn chuyện trời trăng, thành một đại hội xóm giềng!",
+    "bot": ""
+   }
+  ],
+  "final": "Điện tắt nhưng tình hàng xóm sáng rực! Huy chương vàng thuộc về cả xóm, ban giám khảo xin phép mang dưa hấu qua!",
+  "winner": "CẢ XÓM VÔ ĐỊCH!",
+  "bot_end": "Neighbors are the best!",
+  "tags": "#HoiThi #CupDien #Hai",
+  "ask": "Kỷ niệm cúp điện đáng nhớ nhất của bạn là gì?"
  }
 ]

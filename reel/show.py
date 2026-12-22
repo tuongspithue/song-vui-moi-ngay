@@ -1730,13 +1730,13 @@ def make_thi(th, out, D):
             paste_c(im, card0, W / 2, cardy, 0.9 + 0.1 * ease_back(t / 0.4))
             paste_c(im, title_img, W / 2, cardy - 20, 0.85 + 0.15 * ease_back((t - 0.2) / 0.4) + 0.02 * math.sin(t * 9))
             M.paste_emoji(im, '🏆', W / 2, cardy - 215, int(130 + 14 * math.sin(t * 6)))
-            if mode == 'live': paste_c(im, live_p, 230, 360 + 14 * math.sin(t * 5))
+            if mode == 'live': paste_c(im, live_p, 215, 445)
             st.char(im, 'cat', '😺', t, x=W / 2, y=1500, size=400, boost=1.3)
             cheer = False; ru = -1
         else:
             s = [x for x in segs if t >= x['t0']][-1]; u = t - s['t0']; fin = t >= t_run + 0.6
             paste_c(im, card0, W / 2, cardy, 1.0)
-            if mode == 'live': paste_c(im, live_p if int(t * 2) % 2 == 0 else live_p, 230, 352)
+            if mode == 'live': paste_c(im, live_p, 215, 445)
             if fin:  # kết: huy chương vàng
                 uu = t - (t_run + 0.6); paste_c(im, win_pill, W / 2, 345, ease_back(uu / 0.3))
                 M.paste_emoji(im, '🥇', W / 2, cardy - 40, int(300 * max(0.05, ease_back(uu / 0.4))), rot=8 * math.sin(t * 5)); M.paste_emoji(im, '🎉', W / 2 - 300, cardy + 120, 120, rot=-12); M.paste_emoji(im, '🎉', W / 2 + 300, cardy + 120, 120, rot=12)
