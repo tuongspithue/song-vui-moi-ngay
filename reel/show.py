@@ -1864,7 +1864,7 @@ def make_lop(th, out, D):
             if act: M.paste_emoji(im, '💬', x + 110, yy - 120, 86)
         if laugh: confetti(im, t - skit_t[si][1], seed=KC + si, n=22)
         return im
-    encode(draw, total, audio, out, shots=(0.6, skit_t[0][0] + 2.0, skit_t[1][0] + 2.0, skit_t[2][0] + 2.5, skit_t[3][0] + 3.0, skit_t[4][0] + 7.0, total - 1.0))
+    encode(draw, total, audio, out, shots=tuple([0.6] + [skit_t[i][0] + 2.5 for i in range(len(skit_t))] + [total - 1.0]))
     cap = (f"🏫 {ep['title']}! Cô Mèo, Tí Mách, Bin Xoáy, Tèo Ngủ, Na Học Giỏi và Robot Tây lại gây náo loạn cả lớp! 😂\n\n"
            f"👇 {ep['ask']}\n\n#SongVuiMoiNgay " + ep.get('tags', ''))
     return cap, f"lop-{ep['id']}"
