@@ -24,15 +24,7 @@
      ],
      [
       "co",
-      "Vừa mách vừa nhận tội. Hiệu suất rất cao. Phạt: em làm thư ký, ghi lại mọi lời nói trong lớp."
-     ],
-     [
-      "ti",
-      "Thật ạ? Vui quá!"
-     ],
-     [
-      "co",
-      "Kể cả lời em mách. Cuối giờ cô đọc to."
+      "Vừa mách vừa nhận tội. Phạt: em làm thư ký, ghi lại mọi lời nói trong lớp. Kể cả lời mách."
      ],
      [
       "ti",
@@ -61,15 +53,7 @@
      ],
      [
       "co",
-      "Cô tin. Phạt: viết bản bào chữa dài bằng đúng bài tập em quên. Cô chấm theo sức thuyết phục."
-     ],
-     [
-      "bin",
-      "Vậy bản bào chữa cũng là bài nợ ạ?"
-     ],
-     [
-      "co",
-      "Lãi suất cô tính cuối kỳ."
+      "Cô tin. Phạt: viết bản bào chữa dài bằng đúng bài tập em quên. Lãi suất cô tính cuối kỳ."
      ]
     ]
    },
@@ -78,27 +62,27 @@
     "lines": [
      [
       "co",
-      "Robot, học thầy không tày học bạn, nghĩa là gì?"
+      "Robot, nước đến chân mới nhảy nghĩa là gì?"
      ],
      [
       "rb",
-      "Learn from friends is better than teacher. So why we come to school? We can stay home and ask friends!"
+      "Water come to leg, then jump. Why not jump earlier? Fish is smarter!"
      ],
      [
       "na",
-      "Cô ơi! Về logic thì Robot nói đúng!"
+      "Cô ơi, về mặt ngữ nguyên, thành ngữ này xuất phát từ..."
      ],
      [
       "co",
-      "Đúng. Vậy hôm nay bạn Na dạy Robot toán, Robot dạy Na tiếng Anh. Cô nghỉ."
+      "Na, cô hỏi Robot. Robot, nghĩa là học bài sát giờ thi."
      ],
      [
       "rb",
-      "Why teacher agree to lose job?"
+      "Then whole class is fish."
      ],
      [
       "co",
-      "Vì cô vừa nhớ ra hôm nay có kiểm tra. Cả hai lên bảng."
+      "Cô không cãi được. Phạt cả lớp: mai làm cá ngoi lên sớm, kiểm tra bài từ tối nay."
      ]
     ]
    },
@@ -111,23 +95,19 @@
      ],
      [
       "teo",
-      "Dạ... là mười phút ra chơi ạ. Chưa kịp vui thì đã hết."
+      "Dạ có! Câu hỏi là gì ạ?"
      ],
      [
       "co",
-      "Câu trả lời hay nhất tuần. Phạt: em được ra chơi thêm mười phút."
+      "Cuộc sống là gì?"
      ],
      [
       "teo",
-      "Thật ạ?!"
+      "Là mười phút ra chơi. Chưa kịp vui thì đã hết."
      ],
      [
       "co",
-      "Ở ngoài sân, một mình. Cô muốn xem triết gia sống ra sao."
-     ],
-     [
-      "teo",
-      "Dạ... em xin ngủ tiếp trong lớp ạ."
+      "Hay nhất tuần. Phạt: em ra chơi thêm mười phút, đứng giữa sân, một mình, để cô xem triết gia sống ra sao."
      ]
     ]
    },
@@ -152,15 +132,15 @@
      ],
      [
       "co",
-      "Cô công nhận. Phạt: em ngồi bàn đầu để cô theo dõi sự tiến bộ từ sớm."
+      "Cô công nhận. Phạt: ngồi bàn đầu, để cô theo dõi sự tiến bộ."
      ],
      [
       "cuoi",
-      "Vậy mai em đến sớm cho cô khỏi theo dõi ạ?"
+      "Vậy mai em đến sớm cho cô khỏi theo dõi nhé?"
      ],
      [
       "co",
-      "Em cứ muộn là cô yên tâm nhất. Cô ghi vào sổ: lớp rất ồn... và cô rất vui."
+      "Cứ muộn đi. Cô không giận. Cô chỉ ghi vào sổ thôi."
      ]
     ]
    }
