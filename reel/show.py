@@ -1789,7 +1789,7 @@ def make_thi(th, out, D):
 _LOP = []
 _KID = ['vi-VN-NamMinhNeural']; _GIRL = ['vi-VN-HoaiMyNeural']
 _LSP = {  # who: (emoji, tên, giọng, rate, pitch, robot)
-    'co': ('😺', 'CÔ MÈO', CAT_VOICES, '+0%', '+0Hz', False),
+    'co': ('😺', 'CÔ MÈO', CAT_VOICES, '+8%', '+0Hz', False),
     'ti': ('🧒', 'TÍ MÁCH', _KID, '+14%', '+50Hz', False),
     'bin': ('😏', 'BIN XOÁY', _KID, '+6%', '+28Hz', False),
     'teo': ('😴', 'TÈO NGỦ', _KID, '-12%', '+12Hz', False),

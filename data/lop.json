@@ -8,31 +8,6 @@
   ],
   "skits": [
    {
-    "tag": "MÁCH TRƯỚC CHO CHẮC",
-    "lines": [
-     [
-      "ti",
-      "Cô ơi! Bạn Bin nói chuyện trong giờ!"
-     ],
-     [
-      "co",
-      "Em nghe rõ bạn nói gì không?"
-     ],
-     [
-      "ti",
-      "Dạ không. Vì em đang nói chuyện với bạn Tèo."
-     ],
-     [
-      "co",
-      "Vừa mách vừa nhận tội. Phạt: em làm thư ký, ghi lại mọi lời nói trong lớp. Kể cả lời mách."
-     ],
-     [
-      "ti",
-      "Em xin rút lại ạ!"
-     ]
-    ]
-   },
-   {
     "tag": "LUẬT SƯ BIN",
     "lines": [
      [
@@ -139,8 +114,12 @@
       "Vậy mai em đến sớm cho cô khỏi theo dõi nhé?"
      ],
      [
+      "ti",
+      "Cô ơi! Bạn ấy đang mặc cả với cô!"
+     ],
+     [
       "co",
-      "Cứ muộn đi. Cô không giận. Cô chỉ ghi vào sổ thôi."
+      "Cô biết, Tí. Cứ muộn đi, cô không giận. Cô chỉ ghi vào sổ thôi."
      ]
     ]
    }
