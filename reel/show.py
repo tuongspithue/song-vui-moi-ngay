@@ -1843,7 +1843,7 @@ def make_lop(th, out, D):
         bob = 10 * abs(math.sin(t * 11)) if talking else 0
         M.paste_emoji(im, em if not (who == 'teo' and talking) else '😲', W / 2, cardy - 150 - bob, int(210 * (0.8 + 0.2 * ease_back(u / 0.25))))
         paste_c(im, sdim[who], W / 2, cardy - 20); paste_c(im, imgs[id(sg)], W / 2, cardy + 140, ease_back(u / 0.25))
-        if 'sổ' in sg[3] and who == 'co' and u > 0.6: M.paste_emoji(im, '📒', W - 210, cardy + 235, 90, rot=-10 + 8 * math.sin(t * 12))
+        if 'sổ' in sg[3] and who == 'co' and u > 0.4: M.paste_emoji(im, '📒', W - 210, cardy + 235, 90, rot=-10 + 8 * math.sin(t * 12))
         if si >= 0 and si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9: laugh = True
         else: laugh = False
         for key, x, y in _LSEAT:

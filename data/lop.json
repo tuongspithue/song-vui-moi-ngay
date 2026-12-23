@@ -4,107 +4,119 @@
   "title": "LỚP HỌC NHÍ NHỐ: THỨ HAI ĐẦU TUẦN",
   "hook": [
    "ti",
-   "Cô ơi cô ơi! Bạn Bin... bạn ấy ĐI HỌC!"
+   "Cô ơi! Em xin mách trước! Vì mách sau thì bạn Bin mách em trước rồi!"
   ],
   "skits": [
    {
-    "tag": "MÁCH CÔ",
+    "tag": "MÁCH TRƯỚC CHO CHẮC",
     "lines": [
      [
       "ti",
-      "Cô ơi! Bạn Bin đi học bằng chân ạ! Không bằng tay!"
+      "Cô ơi! Bạn Bin nói chuyện trong giờ!"
      ],
      [
       "co",
-      "Vậy em muốn bạn ấy đi học bằng gì?"
+      "Bạn nói gì?"
      ],
      [
       "ti",
-      "Dạ... bằng xe đạp điện của bạn ấy ạ."
+      "Dạ em không nghe rõ. Vì em đang nói chuyện với bạn Tèo."
      ],
      [
       "co",
-      "Cô không giận. Cô chỉ ghi vào sổ thôi."
+      "Vậy sao em biết bạn Bin nói chuyện?"
+     ],
+     [
+      "ti",
+      "Vì bạn ấy nói to hơn em ạ!"
+     ],
+     [
+      "co",
+      "Cô không giận. Cô chỉ ghi vào sổ thôi. Tí: mách mà tự khai."
      ]
     ]
    },
    {
-    "tag": "NÓI XOÁY",
+    "tag": "LUẬT SƯ BIN",
     "lines": [
      [
       "co",
-      "Bin, hôm qua em làm bài tập chưa?"
+      "Bin, bài tập của em đâu?"
      ],
      [
       "bin",
-      "Làm rồi cô. Làm mất rồi."
+      "Cô dạy: đừng bỏ hết trứng vào một giỏ. Nên em chia ra. Bài ở nhà, bút ở trường, trí nhớ thì em chưa tìm ra."
      ],
      [
       "co",
-      "Làm mất?"
+      "Em đang đùa với cô à?"
      ],
      [
       "bin",
-      "Em nói thật mà cô!"
+      "Dạ không. Em đang phân tán rủi ro. Em nói thật mà cô!"
      ]
     ]
    },
    {
-    "tag": "GIẢI NGHĨA BÁ ĐẠO",
+    "tag": "ROBOT HỎI SÂU",
     "lines": [
      [
       "co",
-      "Robot, ruột để ngoài da nghĩa là gì?"
+      "Robot, học thầy không tày học bạn, nghĩa là gì?"
      ],
      [
       "rb",
-      "Is when the stomach goes outside the skin! Why people do that?"
-     ],
-     [
-      "co",
-      "Không phải con ạ. Là người nghĩ gì nói nấy."
-     ],
-     [
-      "rb",
-      "Oh! Like me. Battery low, I say battery low!"
-     ]
-    ]
-   },
-   {
-    "tag": "TÈO NGỦ & NA HỌC GIỎI",
-    "lines": [
-     [
-      "co",
-      "Tèo! Em trả lời đi!"
-     ],
-     [
-      "teo",
-      "Dạ có! Câu hỏi là gì ạ?"
-     ],
-     [
-      "co",
-      "Cô chưa hỏi."
+      "Learn from friends is better than teacher. So why we come to school? We can stay home and ask friends!"
      ],
      [
       "na",
-      "Dạ cô! Em xin trả lời thay bạn Tèo! Theo em, câu hỏi là..."
+      "Cô ơi! Về mặt logic thì Robot nói đúng!"
      ],
      [
       "co",
-      "Cảm ơn Na, đủ rồi. Cô ghi vào sổ."
+      "Na, cô không hỏi em. Nhưng cô cũng không có câu trả lời."
      ]
     ]
    },
    {
-    "tag": "PHẠT VUI",
+    "tag": "TÈO TRIẾT GIA",
     "lines": [
      [
       "co",
-      "Tí mách lẻo, phạt Tí kể ba điều tốt của bạn Bin."
+      "Tèo! Dậy! Cuộc sống là gì?"
+     ],
+     [
+      "teo",
+      "Dạ... là mười phút ra chơi ạ."
+     ],
+     [
+      "co",
+      "Sao em nói vậy?"
+     ],
+     [
+      "teo",
+      "Vì chưa kịp vui thì đã hết, cô ơi."
+     ],
+     [
+      "co",
+      "Em trả lời đúng hơn cô tưởng. Ngủ tiếp đi."
+     ]
+    ]
+   },
+   {
+    "tag": "KHEN BẠN BÊN CẠNH",
+    "lines": [
+     [
+      "co",
+      "Hôm nay cô phạt cả lớp: mỗi bạn khen một điều tốt về bạn bên cạnh."
+     ],
+     [
+      "bin",
+      "Bạn Tí... mách rất đúng giờ."
      ],
      [
       "ti",
-      "Dạ... điều một, bạn ấy đi học. Điều hai, bạn ấy đi học bằng chân."
+      "Bạn Bin... biết phân tán rủi ro."
      ],
      [
       "cuoi",
@@ -112,20 +124,20 @@
      ],
      [
       "co",
-      "Em đến muộn bốn mươi lăm phút rồi."
+      "Em đến muộn bốn mươi lăm phút."
      ],
      [
       "cuoi",
-      "Dạ... em tới sớm cho tiết ngày mai ạ!"
+      "Dạ, tuần trước em muộn một tiếng. Em đang tiến bộ ạ!"
      ],
      [
       "co",
-      "Cô không giận. Cô chỉ... cười thôi."
+      "Cô ghi vào sổ: hôm nay lớp rất ồn... và cô rất vui."
      ]
     ]
    }
   ],
-  "ask": "Lớp bạn ai là Tí Mách? Gắn thẻ ngay nhé!",
+  "ask": "Lớp bạn ai là Tí Mách, ai là Tèo Triết Gia? Gắn thẻ ngay nhé!",
   "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
  }
 ]
