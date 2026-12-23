@@ -16,23 +16,27 @@
      ],
      [
       "co",
-      "Bạn nói gì?"
+      "Em nghe rõ bạn nói gì không?"
      ],
      [
       "ti",
-      "Dạ em không nghe rõ. Vì em đang nói chuyện với bạn Tèo."
+      "Dạ không. Vì em đang nói chuyện với bạn Tèo."
      ],
      [
       "co",
-      "Vậy sao em biết bạn Bin nói chuyện?"
+      "Vừa mách vừa nhận tội. Hiệu suất rất cao. Phạt: em làm thư ký, ghi lại mọi lời nói trong lớp."
      ],
      [
       "ti",
-      "Vì bạn ấy nói to hơn em ạ!"
+      "Thật ạ? Vui quá!"
      ],
      [
       "co",
-      "Cô không giận. Cô chỉ ghi vào sổ thôi. Tí: mách mà tự khai."
+      "Kể cả lời em mách. Cuối giờ cô đọc to."
+     ],
+     [
+      "ti",
+      "Em xin rút lại ạ!"
      ]
     ]
    },
@@ -45,15 +49,27 @@
      ],
      [
       "bin",
-      "Cô dạy: đừng bỏ hết trứng vào một giỏ. Nên em chia ra. Bài ở nhà, bút ở trường, trí nhớ thì em chưa tìm ra."
+      "Cô dạy đừng bỏ hết trứng vào một giỏ. Bài ở nhà, bút ở trường, trí nhớ thì em chưa tìm ra."
      ],
      [
       "co",
-      "Em đang đùa với cô à?"
+      "Rất hay. Cô cũng phân tán rủi ro: điểm cô để trong sổ, lòng thương hại cô để ở nhà."
      ],
      [
       "bin",
-      "Dạ không. Em đang phân tán rủi ro. Em nói thật mà cô!"
+      "Em nói thật mà cô!"
+     ],
+     [
+      "co",
+      "Cô tin. Phạt: viết bản bào chữa dài bằng đúng bài tập em quên. Cô chấm theo sức thuyết phục."
+     ],
+     [
+      "bin",
+      "Vậy bản bào chữa cũng là bài nợ ạ?"
+     ],
+     [
+      "co",
+      "Lãi suất cô tính cuối kỳ."
      ]
     ]
    },
@@ -70,11 +86,19 @@
      ],
      [
       "na",
-      "Cô ơi! Về mặt logic thì Robot nói đúng!"
+      "Cô ơi! Về logic thì Robot nói đúng!"
      ],
      [
       "co",
-      "Na, cô không hỏi em. Nhưng cô cũng không có câu trả lời."
+      "Đúng. Vậy hôm nay bạn Na dạy Robot toán, Robot dạy Na tiếng Anh. Cô nghỉ."
+     ],
+     [
+      "rb",
+      "Why teacher agree to lose job?"
+     ],
+     [
+      "co",
+      "Vì cô vừa nhớ ra hôm nay có kiểm tra. Cả hai lên bảng."
      ]
     ]
    },
@@ -87,36 +111,32 @@
      ],
      [
       "teo",
-      "Dạ... là mười phút ra chơi ạ."
+      "Dạ... là mười phút ra chơi ạ. Chưa kịp vui thì đã hết."
      ],
      [
       "co",
-      "Sao em nói vậy?"
+      "Câu trả lời hay nhất tuần. Phạt: em được ra chơi thêm mười phút."
      ],
      [
       "teo",
-      "Vì chưa kịp vui thì đã hết, cô ơi."
+      "Thật ạ?!"
      ],
      [
       "co",
-      "Em trả lời đúng hơn cô tưởng. Ngủ tiếp đi."
+      "Ở ngoài sân, một mình. Cô muốn xem triết gia sống ra sao."
+     ],
+     [
+      "teo",
+      "Dạ... em xin ngủ tiếp trong lớp ạ."
      ]
     ]
    },
    {
-    "tag": "KHEN BẠN BÊN CẠNH",
+    "tag": "TIẾN BỘ TỪNG PHÚT",
     "lines": [
      [
       "co",
-      "Hôm nay cô phạt cả lớp: mỗi bạn khen một điều tốt về bạn bên cạnh."
-     ],
-     [
-      "bin",
-      "Bạn Tí... mách rất đúng giờ."
-     ],
-     [
-      "ti",
-      "Bạn Bin... biết phân tán rủi ro."
+      "Cả lớp trật tự. Có bạn vừa bước vào."
      ],
      [
       "cuoi",
@@ -128,11 +148,19 @@
      ],
      [
       "cuoi",
-      "Dạ, tuần trước em muộn một tiếng. Em đang tiến bộ ạ!"
+      "Dạ tuần trước em muộn một tiếng. Em đang tiến bộ ạ!"
      ],
      [
       "co",
-      "Cô ghi vào sổ: hôm nay lớp rất ồn... và cô rất vui."
+      "Cô công nhận. Phạt: em ngồi bàn đầu để cô theo dõi sự tiến bộ từ sớm."
+     ],
+     [
+      "cuoi",
+      "Vậy mai em đến sớm cho cô khỏi theo dõi ạ?"
+     ],
+     [
+      "co",
+      "Em cứ muộn là cô yên tâm nhất. Cô ghi vào sổ: lớp rất ồn... và cô rất vui."
      ]
     ]
    }
