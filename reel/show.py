@@ -1796,7 +1796,8 @@ _LSP = {  # who: (emoji, tên, giọng, rate, pitch, robot)
     'na': ('🤓', 'NA HỌC GIỎI', _GIRL, '+20%', '+45Hz', False),
     'cuoi': ('😎', 'BẠN CUỐI LỚP', _KID, '+2%', '+18Hz', False),
     'rb': ('🤖', 'ROBOT TÂY', BOT_VOICES, '+0%', '-6Hz', True)}
-_LSEAT = [('ti', 150, 1120), ('bin', 410, 1120), ('teo', 670, 1120), ('na', 930, 1120), ('cuoi', 150, 1330), ('x1', 410, 1330), ('x2', 670, 1330), ('x3', 930, 1330)]
+_LSEAT = [('ti', 165, 1170), ('bin', 405, 1170), ('teo', 675, 1170), ('na', 915, 1170), ('cuoi', 165, 1530), ('x1', 405, 1530), ('x2', 675, 1530), ('x3', 915, 1530)]
+_LBG = {'ti': '#FFA8A8', 'bin': '#74C0FC', 'teo': '#B2F2BB', 'na': '#FFD8A8', 'cuoi': '#D0BFFF', 'x1': '#FCC2D7', 'x2': '#99E9F2', 'x3': '#FFEC99'}
 _LEXTRA = {'x1': '👧', 'x2': '👦', 'x3': '🧒'}
 
 
@@ -1829,9 +1830,13 @@ def make_lop(th, out, D):
     card = _thi_card('class'); tags = [pill(sk['tag'], 46, '#E8590C', '#FFFFFF') for sk in ep['skits']] + [pill('LỚP HỌC NHÍ NHỐ', 50, '#E03131', '#FFFFFF', '🏫')]
     names = {k: pill(v[1], 36, '#FFFFFF', '#1B1B2F') for k, v in _LSP.items()}
     sdim = {k: pill(v[1], 34, '#FFD43B', '#1B1B2F') for k, v in _LSP.items()}
+    nsm = {k: pill(v[1], 28, '#FFFFFF', '#1B1B2F') for k, v in _LSP.items()}
     imgs = {id(s): _wrap_img(s[3], 54, '#FFFFFF', 860, 4, 800) for s in segs}
     cardy = 650; desk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(desk)
-    for yy in (1190, 1400): dd.rounded_rectangle((60, yy, W - 60, yy + 36), 16, fill='#9C6B3A'); dd.rectangle((130, yy + 36, 156, yy + 70), fill='#6B4423'); dd.rectangle((W - 156, yy + 36, W - 130, yy + 70), fill='#6B4423')
+    for yy in (1290, 1650):
+        dd.rounded_rectangle((50, yy, W - 50, yy + 70), 22, fill='#B07A42'); dd.rounded_rectangle((50, yy, W - 50, yy + 18), 12, fill='#C99560'); dd.rectangle((120, yy + 70, 156, yy + 150), fill='#6B4423'); dd.rectangle((W - 156, yy + 70, W - 120, yy + 150), fill='#6B4423')
+    for key, x, y in _LSEAT:
+        dd.ellipse((x - 120, y - 120, x + 120, y + 120), fill=_LBG[key])
 
     def draw(t):
         im = st.base(t); im.alpha_composite(desk)
@@ -1847,16 +1852,16 @@ def make_lop(th, out, D):
         if si >= 0 and si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9: laugh = True
         else: laugh = False
         for key, x, y in _LSEAT:
+            if key in names and key != 'co' and not (key == 'cuoi' and not (si == len(ep['skits']) - 1 and any(s[2] == 'cuoi' and t >= s[0] for s in segs))): paste_c(im, nsm[key], x, y + 150)
             if key == 'cuoi' and not (si == len(ep['skits']) - 1 and any(s[2] == 'cuoi' and t >= s[0] for s in segs)): continue
             face = _LEXTRA.get(key, _LSP.get(key, ('🙂',))[0])
             act = talking and who == key
             if laugh: face = '😂'
             elif key == 'teo': face = '😴' if not act else '😲'
             yy = y - (28 * abs(math.sin(t * 9)) if (act or laugh) else 4 * math.sin(t * 2 + x))
-            M.paste_emoji(im, face, x, yy, int(150 * (1.25 if act else 1.0)))
-            if key == 'teo' and not act: M.paste_emoji(im, '💤', x + 70, yy - 80 - 18 * math.sin(t * 3), 60)
-            if act: M.paste_emoji(im, '💬', x + 85, yy - 90, 64)
-        st.char(im, 'cat', '😸' if (who == 'co' and talking) or laugh else '😺', t, boost=1.2); st.char(im, 'bot', '🤖', t, over='😂' if laugh else None)
+            M.paste_emoji(im, face, x, yy, int(215 * (1.2 if act else 1.0)))
+            if key == 'teo' and not act: M.paste_emoji(im, '💤', x + 100, yy - 110 - 18 * math.sin(t * 3), 80)
+            if act: M.paste_emoji(im, '💬', x + 110, yy - 120, 86)
         if laugh: confetti(im, t - skit_t[si][1], seed=KC + si, n=22)
         return im
     encode(draw, total, audio, out, shots=(0.6, skit_t[0][0] + 2.0, skit_t[1][0] + 2.0, skit_t[2][0] + 2.5, skit_t[3][0] + 3.0, skit_t[4][0] + 7.0, total - 1.0))
