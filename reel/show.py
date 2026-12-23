@@ -61,7 +61,7 @@ WEEK_PLAN = [
 ]
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
 DAY_TIMES = [[(5, 30), (6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(5, 30), (6, 30), (7, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
-KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt', 'cups': 'Tìm mèo dưới ly', 'thi': 'Hội thi AI nhất'}
+KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt', 'cups': 'Tìm mèo dưới ly', 'thi': 'Hội thi AI nhất', 'lop': 'Lớp học nhí nhố'}
 
 
 def slot_kind(day, idx):
@@ -1785,6 +1785,86 @@ def make_thi(th, out, D):
     return cap, f"thi-{ep['id']}-{mode}"
 
 
+# ------------------------------------------------------------------ Chuyên mục "Lớp học nhí nhố": nhiều tình huống, nhân vật cố định có chiêu lặp lại
+_LOP = []
+_KID = ['vi-VN-NamMinhNeural']; _GIRL = ['vi-VN-HoaiMyNeural']
+_LSP = {  # who: (emoji, tên, giọng, rate, pitch, robot)
+    'co': ('😺', 'CÔ MÈO', CAT_VOICES, '+0%', '+0Hz', False),
+    'ti': ('🧒', 'TÍ MÁCH', _KID, '+14%', '+50Hz', False),
+    'bin': ('😏', 'BIN XOÁY', _KID, '+6%', '+28Hz', False),
+    'teo': ('😴', 'TÈO NGỦ', _KID, '-12%', '+12Hz', False),
+    'na': ('🤓', 'NA HỌC GIỎI', _GIRL, '+20%', '+45Hz', False),
+    'cuoi': ('😎', 'BẠN CUỐI LỚP', _KID, '+2%', '+18Hz', False),
+    'rb': ('🤖', 'ROBOT TÂY', BOT_VOICES, '+0%', '-6Hz', True)}
+_LSEAT = [('ti', 150, 1120), ('bin', 410, 1120), ('teo', 670, 1120), ('na', 930, 1120), ('cuoi', 150, 1330), ('x1', 410, 1330), ('x2', 670, 1330), ('x3', 930, 1330)]
+_LEXTRA = {'x1': '👧', 'x2': '👦', 'x3': '🧒'}
+
+
+def make_lop(th, out, D):
+    if not _LOP: _LOP.extend(json.load(open(os.path.join(M.ROOT, 'data', 'lop.json'), encoding='utf8')))
+    rid = os.environ.get('RID') or D.get('rid')
+    ep = next((e for e in _LOP if rid and e['id'] == str(rid).strip()), None) or _LOP[spread_idx('lop', [(e['id'],) for e in _LOP], KC, 4)]
+    tr = Track(); tr.put(sfx_whoosh(), 0.0)
+    segs = []  # (t0, t1, who, text, skit)
+
+    def speak(who, text, at, tag):
+        em, nm, vs, rt, pt, rob = _LSP[who]
+        x = say(text, vs, tag, rt, pt, rob)
+        e = tr.put(x, at, 'cat' if who == 'co' else 'bot' if who == 'rb' else None)
+        return e
+
+    t = 0.3; w0, txt0 = ep['hook']; e = speak(w0, txt0, t, 'hk'); segs.append((t, e, w0, txt0, -1)); t = e + 0.35
+    tr.put(sfx_riser(0.4), t - 0.5); tr.put(sfx_bonk(), t - 0.1); t += 0.3
+    skit_t = []; n = 0
+    for si, sk in enumerate(ep['skits']):
+        st0 = t; tr.put(sfx_ting(), t); t += 0.55
+        for who, text in sk['lines']:
+            if who == 'teo' and 'Dạ có' in text: tr.put(sfx_pop(), t)
+            e = speak(who, text, t, f'l{n}'); n += 1; segs.append((t, e, who, text, si)); t = e + 0.3
+        skit_t.append((st0, t)); tr.put(sfx_clap(1.3, si + KC) * 0.9, t); t += 0.9
+    tq = t; e = speak('co', ep['ask'], tq, 'ask'); segs.append((tq, e, 'co', ep['ask'], 99)); tr.put(sfx_win(), e - 0.5); total = e + 1.5
+    tr.put(music.calm_bgm(total, tr.speak, seed=KC + 9), 0.0)
+    audio, env = tr.mix(total)
+    st = Stage(th, ep['title'], '🏫', total, env, tr.speak, char_y=1700, char_size=230)
+    card = _thi_card('class'); tags = [pill(sk['tag'], 46, '#E8590C', '#FFFFFF') for sk in ep['skits']] + [pill('LỚP HỌC NHÍ NHỐ', 50, '#E03131', '#FFFFFF', '🏫')]
+    names = {k: pill(v[1], 36, '#FFFFFF', '#1B1B2F') for k, v in _LSP.items()}
+    sdim = {k: pill(v[1], 34, '#FFD43B', '#1B1B2F') for k, v in _LSP.items()}
+    imgs = {id(s): _wrap_img(s[3], 54, '#FFFFFF', 860, 4, 800) for s in segs}
+    cardy = 650; desk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(desk)
+    for yy in (1190, 1400): dd.rounded_rectangle((60, yy, W - 60, yy + 36), 16, fill='#9C6B3A'); dd.rectangle((130, yy + 36, 156, yy + 70), fill='#6B4423'); dd.rectangle((W - 156, yy + 36, W - 130, yy + 70), fill='#6B4423')
+
+    def draw(t):
+        im = st.base(t); im.alpha_composite(desk)
+        cur = next((s for s in segs if s[0] <= t < s[1] + 0.15), None); last = [s for s in segs if s[0] <= t]; sg = last[-1] if last else segs[0]
+        si = sg[4]; tg = tags[-1] if si < 0 else tags[min(si, len(tags) - 2)]
+        paste_c(im, card, W / 2, cardy, 1.0); paste_c(im, tg, W / 2, 345, ease_back((t - (skit_t[si][0] if 0 <= si < len(skit_t) else 0)) / 0.3) if si >= 0 else 1.0)
+        who = sg[2]; em, nm, *_ = _LSP[who]; u = t - sg[0]
+        talking = cur is not None and cur[2] == who
+        bob = 10 * abs(math.sin(t * 11)) if talking else 0
+        M.paste_emoji(im, em if not (who == 'teo' and talking) else '😲', W / 2, cardy - 150 - bob, int(210 * (0.8 + 0.2 * ease_back(u / 0.25))))
+        paste_c(im, sdim[who], W / 2, cardy - 20); paste_c(im, imgs[id(sg)], W / 2, cardy + 140, ease_back(u / 0.25))
+        if 'sổ' in sg[3] and who == 'co' and u > 0.6: M.paste_emoji(im, '📒', W - 210, cardy + 235, 90, rot=-10 + 8 * math.sin(t * 12))
+        if si >= 0 and si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9: laugh = True
+        else: laugh = False
+        for key, x, y in _LSEAT:
+            if key == 'cuoi' and not (si == len(ep['skits']) - 1 and any(s[2] == 'cuoi' and t >= s[0] for s in segs)): continue
+            face = _LEXTRA.get(key, _LSP.get(key, ('🙂',))[0])
+            act = talking and who == key
+            if laugh: face = '😂'
+            elif key == 'teo': face = '😴' if not act else '😲'
+            yy = y - (28 * abs(math.sin(t * 9)) if (act or laugh) else 4 * math.sin(t * 2 + x))
+            M.paste_emoji(im, face, x, yy, int(150 * (1.25 if act else 1.0)))
+            if key == 'teo' and not act: M.paste_emoji(im, '💤', x + 70, yy - 80 - 18 * math.sin(t * 3), 60)
+            if act: M.paste_emoji(im, '💬', x + 85, yy - 90, 64)
+        st.char(im, 'cat', '😸' if (who == 'co' and talking) or laugh else '😺', t, boost=1.2); st.char(im, 'bot', '🤖', t, over='😂' if laugh else None)
+        if laugh: confetti(im, t - skit_t[si][1], seed=KC + si, n=22)
+        return im
+    encode(draw, total, audio, out, shots=(0.6, skit_t[0][0] + 2.0, skit_t[1][0] + 2.0, skit_t[2][0] + 2.5, skit_t[3][0] + 3.0, skit_t[4][0] + 7.0, total - 1.0))
+    cap = (f"🏫 {ep['title']}! Cô Mèo, Tí Mách, Bin Xoáy, Tèo Ngủ, Na Học Giỏi và Robot Tây lại gây náo loạn cả lớp! 😂\n\n"
+           f"👇 {ep['ask']}\n\n#SongVuiMoiNgay " + ep.get('tags', ''))
+    return cap, f"lop-{ep['id']}"
+
+
 def _cta_pick():
     return CTAS[(KC * 7 + C) % len(CTAS)]
 
@@ -1851,7 +1931,7 @@ def build(kind, c, D):
     if SEASON:  # đổi màu nền, màu nhấn theo dịp
         th[2], th[3], th[6] = season.pick_bg(SEASON, KC * 5 + sum(map(ord, kind)) * 3 + _vn_days())
     out = f'{WORK}/final.mp4'
-    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'cups': make_cups, 'thi': make_thi, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
+    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'cups': make_cups, 'thi': make_thi, 'lop': make_lop, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
     if D.get('cta') or kind == 'tuan':  # mỗi tuần một lần ở mỗi loạt: thêm màn kêu gọi theo dõi
         try:
             V = _append_cta(out, th); cid = str(cid) + '+cta'

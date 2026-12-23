@@ -1,0 +1,131 @@
+[
+ {
+  "id": "thuhai",
+  "title": "LỚP HỌC NHÍ NHỐ: THỨ HAI ĐẦU TUẦN",
+  "hook": [
+   "ti",
+   "Cô ơi cô ơi! Bạn Bin... bạn ấy ĐI HỌC!"
+  ],
+  "skits": [
+   {
+    "tag": "MÁCH CÔ",
+    "lines": [
+     [
+      "ti",
+      "Cô ơi! Bạn Bin đi học bằng chân ạ! Không bằng tay!"
+     ],
+     [
+      "co",
+      "Vậy em muốn bạn ấy đi học bằng gì?"
+     ],
+     [
+      "ti",
+      "Dạ... bằng xe đạp điện của bạn ấy ạ."
+     ],
+     [
+      "co",
+      "Cô không giận. Cô chỉ ghi vào sổ thôi."
+     ]
+    ]
+   },
+   {
+    "tag": "NÓI XOÁY",
+    "lines": [
+     [
+      "co",
+      "Bin, hôm qua em làm bài tập chưa?"
+     ],
+     [
+      "bin",
+      "Làm rồi cô. Làm mất rồi."
+     ],
+     [
+      "co",
+      "Làm mất?"
+     ],
+     [
+      "bin",
+      "Em nói thật mà cô!"
+     ]
+    ]
+   },
+   {
+    "tag": "GIẢI NGHĨA BÁ ĐẠO",
+    "lines": [
+     [
+      "co",
+      "Robot, ruột để ngoài da nghĩa là gì?"
+     ],
+     [
+      "rb",
+      "Is when the stomach goes outside the skin! Why people do that?"
+     ],
+     [
+      "co",
+      "Không phải con ạ. Là người nghĩ gì nói nấy."
+     ],
+     [
+      "rb",
+      "Oh! Like me. Battery low, I say battery low!"
+     ]
+    ]
+   },
+   {
+    "tag": "TÈO NGỦ & NA HỌC GIỎI",
+    "lines": [
+     [
+      "co",
+      "Tèo! Em trả lời đi!"
+     ],
+     [
+      "teo",
+      "Dạ có! Câu hỏi là gì ạ?"
+     ],
+     [
+      "co",
+      "Cô chưa hỏi."
+     ],
+     [
+      "na",
+      "Dạ cô! Em xin trả lời thay bạn Tèo! Theo em, câu hỏi là..."
+     ],
+     [
+      "co",
+      "Cảm ơn Na, đủ rồi. Cô ghi vào sổ."
+     ]
+    ]
+   },
+   {
+    "tag": "PHẠT VUI",
+    "lines": [
+     [
+      "co",
+      "Tí mách lẻo, phạt Tí kể ba điều tốt của bạn Bin."
+     ],
+     [
+      "ti",
+      "Dạ... điều một, bạn ấy đi học. Điều hai, bạn ấy đi học bằng chân."
+     ],
+     [
+      "cuoi",
+      "Em tới sớm quá cô ơi!"
+     ],
+     [
+      "co",
+      "Em đến muộn bốn mươi lăm phút rồi."
+     ],
+     [
+      "cuoi",
+      "Dạ... em tới sớm cho tiết ngày mai ạ!"
+     ],
+     [
+      "co",
+      "Cô không giận. Cô chỉ... cười thôi."
+     ]
+    ]
+   }
+  ],
+  "ask": "Lớp bạn ai là Tí Mách? Gắn thẻ ngay nhé!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ }
+]
