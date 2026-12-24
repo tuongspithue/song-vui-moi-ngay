@@ -3466,5 +3466,537 @@
   ],
   "ask": "Hồi thi học kỳ, bạn đã dùng chiêu ôn thi nào độc đáo nhất? Bình luận chia sẻ nhé!",
   "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "nguoihanhtinh",
+  "title": "LỚP HỌC NHÍ NHỐ: NGƯỜI NGOÀI HÀNH TINH",
+  "hook": [
+   "ti",
+   "Cô ơi! Có người ngoài hành tinh ngồi bàn cuối, nó chép bài của Tèo!"
+  ],
+  "skits": [
+   {
+    "tag": "ĐIỂM DANH",
+    "lines": [
+     [
+      "co",
+      "Em tên gì?"
+     ],
+     [
+      "rb",
+      "Beep. Name is Zorg. Planet is far."
+     ],
+     [
+      "co",
+      "Em có sổ liên lạc không?"
+     ],
+     [
+      "rb",
+      "Zorg has ticket to spaceship. Is that okay?"
+     ],
+     [
+      "co",
+      "Không. Cô không nhận vé tàu vũ trụ. Tuần sau đem phụ huynh đến."
+     ]
+    ]
+   },
+   {
+    "tag": "TÈO TỰ NHIÊN",
+    "lines": [
+     [
+      "teo",
+      "Dạ có! Bạn ấy chép bài của em, nhưng em đang ngủ nên em không biết ạ."
+     ],
+     [
+      "co",
+      "Vậy em được lợi gì?"
+     ],
+     [
+      "teo",
+      "Dạ, em được ngủ, bạn ấy được điểm, đôi bên cùng có lợi ạ."
+     ],
+     [
+      "co",
+      "Em vừa mô tả hợp tác kinh tế liên hành tinh. Cô ghi tên em vào sổ vàng."
+     ]
+    ]
+   },
+   {
+    "tag": "NA HỎI",
+    "lines": [
+     [
+      "na",
+      "Thưa bạn Zorg, trên hành tinh của bạn có bài tập về nhà không?"
+     ],
+     [
+      "rb",
+      "Yes. Homework is three hundred pages. We do it in one second."
+     ],
+     [
+      "bin",
+      "Em nói thật mà cô, em muốn dọn nhà sang hành tinh đó!"
+     ],
+     [
+      "co",
+      "Bin, họ làm trong một giây vì họ không có đứa nào như em."
+     ]
+    ]
+   },
+   {
+    "tag": "TẠM BIỆT",
+    "lines": [
+     [
+      "rb",
+      "Zorg must go. Spaceship is parked in school yard."
+     ],
+     [
+      "co",
+      "Đậu trước cổng trường là sai quy định."
+     ],
+     [
+      "rb",
+      "Zorg gives teacher a gift: free planet."
+     ],
+     [
+      "cuoi",
+      "Cô ơi! Em đến muộn, em tưởng em là người ngoài hành tinh!"
+     ],
+     [
+      "co",
+      "Em đến muộn chứ đâu ngoài hành tinh. Tặng cô hành tinh nào? Cô lấy một hành tinh không có bài kiểm tra."
+     ]
+    ]
+   }
+  ],
+  "ask": "Nếu có người ngoài hành tinh vào lớp bạn, bạn sẽ dạy họ điều gì đầu tiên? Bình luận nhé!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "matdien",
+  "title": "LỚP HỌC NHÍ NHỐ: MẤT ĐIỆN GIỮA GIỜ",
+  "hook": [
+   "ti",
+   "Cô ơi! Mất điện! Em nghe thấy tiếng ai đang ăn kẹo!"
+  ],
+  "skits": [
+   {
+    "tag": "TỐI OM",
+    "lines": [
+     [
+      "co",
+      "Cả lớp ngồi yên. Không ai được đứng dậy."
+     ],
+     [
+      "bin",
+      "Cô ơi, em chưa đứng, em đang trườn."
+     ],
+     [
+      "co",
+      "Trườn đi đâu?"
+     ],
+     [
+      "bin",
+      "Dạ... trườn tới chỗ ăn kẹo ạ."
+     ],
+     [
+      "co",
+      "Bin, cô nghe hết. Cô có đôi tai của mèo."
+     ]
+    ]
+   },
+   {
+    "tag": "ÁNH SÁNG",
+    "lines": [
+     [
+      "na",
+      "Em có đèn pin trong cặp! Pin mới thay tối qua!"
+     ],
+     [
+      "co",
+      "Na chu đáo thật."
+     ],
+     [
+      "na",
+      "Dạ, em còn có bánh quy, nước và sách ôn thi."
+     ],
+     [
+      "teo",
+      "Dạ có! Có thêm cái gối không ạ?"
+     ],
+     [
+      "co",
+      "Tèo, cô nghi em mong mất điện từ lâu."
+     ]
+    ]
+   },
+   {
+    "tag": "ROBOT SẠC",
+    "lines": [
+     [
+      "rb",
+      "Teacher, power outage. I am at five percent battery!"
+     ],
+     [
+      "co",
+      "Robot, ráng chịu đi."
+     ],
+     [
+      "rb",
+      "If I die, please tell Wifi I loved her."
+     ],
+     [
+      "co",
+      "Cô sẽ nói. Cô cũng thương Wifi, vì Wifi đang ngủ cùng Tèo."
+     ]
+    ]
+   },
+   {
+    "tag": "CÓ ĐIỆN LẠI",
+    "lines": [
+     [
+      "cuoi",
+      "Cô ơi! Em tới rồi! Hôm nay em đến đúng lúc mất điện, trời tối nên không ai thấy em muộn!"
+     ],
+     [
+      "co",
+      "Đèn vừa sáng. Thấy hết rồi."
+     ],
+     [
+      "cuoi",
+      "Dạ... em xin quay lại bóng tối ạ."
+     ],
+     [
+      "co",
+      "Cô vừa phát hiện nghề phù hợp cho em: thợ cắt điện chuyên nghiệp."
+     ]
+    ]
+   }
+  ],
+  "ask": "Mất điện giữa giờ, cả lớp bạn thường làm gì? Kể ngay đi!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "thucung",
+  "title": "LỚP HỌC NHÍ NHỐ: THÚ CƯNG ĐI HỌC",
+  "hook": [
+   "ti",
+   "Cô ơi! Bạn Bin mang con cá sấu đến lớp!"
+  ],
+  "skits": [
+   {
+    "tag": "CON GÌ ĐÂY",
+    "lines": [
+     [
+      "co",
+      "Bin, trong cặp em có gì ngọ nguậy?"
+     ],
+     [
+      "bin",
+      "Dạ, thú cưng ạ. Nhỏ thôi, bằng con chó."
+     ],
+     [
+      "co",
+      "Con gì?"
+     ],
+     [
+      "bin",
+      "Dạ, cá sấu. Nhưng nó hiền, nó chỉ cắn người lạ."
+     ],
+     [
+      "co",
+      "Cô là người lạ với nó."
+     ],
+     [
+      "bin",
+      "Dạ... em xin cô đứng yên cho nó quen ạ."
+     ]
+    ]
+   },
+   {
+    "tag": "TÈO VÀ CON LƯỜI",
+    "lines": [
+     [
+      "teo",
+      "Dạ có! Em cũng mang thú cưng, con lười."
+     ],
+     [
+      "co",
+      "Con lười đâu?"
+     ],
+     [
+      "teo",
+      "Dạ, đang ngồi trên vai em mà em chưa thấy nó động đậy ạ."
+     ],
+     [
+      "co",
+      "Cô không phân biệt được con nào là con lười."
+     ],
+     [
+      "teo",
+      "Dạ, có khi em là con lười, còn nó là em ạ."
+     ]
+    ]
+   },
+   {
+    "tag": "NA VÀ CON CÁ",
+    "lines": [
+     [
+      "na",
+      "Em mang cá vàng. Nó tên là Pi, vì nó luôn bơi vô hạn tuần hoàn."
+     ],
+     [
+      "rb",
+      "Pi is three point one four one five nine. Pi is also fish?"
+     ],
+     [
+      "na",
+      "Dạ, nó là cá, không phải số!"
+     ],
+     [
+      "co",
+      "Hai em đang cãi nhau về con cá. Cô nhìn thấy lớp học đang tụt xuống."
+     ]
+    ]
+   },
+   {
+    "tag": "THÚ CƯNG MUỘN",
+    "lines": [
+     [
+      "cuoi",
+      "Cô ơi! Em đến muộn vì em đi dạo với con rùa!"
+     ],
+     [
+      "co",
+      "Rùa đi chậm."
+     ],
+     [
+      "cuoi",
+      "Dạ, em nghĩ đó là lý do."
+     ],
+     [
+      "co",
+      "Em chọn rùa vì rùa đi chậm giống em hay là vì em biết cô sẽ khen?"
+     ],
+     [
+      "cuoi",
+      "Dạ, vì rùa không bao giờ bị phạt muộn ạ."
+     ],
+     [
+      "co",
+      "Cô vừa phạt rùa vì đồng phạm. Cả hai đứng ngoài hành lang."
+     ]
+    ]
+   }
+  ],
+  "ask": "Nếu được mang thú cưng đến lớp, bạn chọn con gì? Bình luận ngay!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "maythoigian",
+  "title": "LỚP HỌC NHÍ NHỐ: MÁY THỜI GIAN",
+  "hook": [
+   "ti",
+   "Cô ơi! Tèo vừa du hành về năm ngoái để làm bài tập chưa làm!"
+  ],
+  "skits": [
+   {
+    "tag": "VỀ QUÁ KHỨ",
+    "lines": [
+     [
+      "teo",
+      "Dạ có! Em dùng máy thời gian về hôm qua làm bài."
+     ],
+     [
+      "co",
+      "Rồi em làm được chưa?"
+     ],
+     [
+      "teo",
+      "Dạ chưa, vì hôm qua em cũng ngủ ạ."
+     ],
+     [
+      "co",
+      "Em du hành thời gian để ngủ ở mốc khác. Cô nể em."
+     ]
+    ]
+   },
+   {
+    "tag": "BIN ĐI TƯƠNG LAI",
+    "lines": [
+     [
+      "bin",
+      "Em đã đến tương lai, cô ơi! Em nói thật mà!"
+     ],
+     [
+      "co",
+      "Tương lai thế nào?"
+     ],
+     [
+      "bin",
+      "Dạ, em làm tổng thống. Cô làm trợ lý em ạ."
+     ],
+     [
+      "co",
+      "Trợ lý sẽ đánh dấu em đi học muộn."
+     ],
+     [
+      "bin",
+      "Dạ... em xin về quá khứ ạ."
+     ]
+    ]
+   },
+   {
+    "tag": "ROBOT SỬA",
+    "lines": [
+     [
+      "rb",
+      "Time machine broken. I will repair it."
+     ],
+     [
+      "na",
+      "Robot, sửa máy thời gian cần bao lâu?"
+     ],
+     [
+      "rb",
+      "Yesterday."
+     ],
+     [
+      "na",
+      "Câu này em chưa hiểu."
+     ],
+     [
+      "co",
+      "Cô hiểu. Robot đã sửa xong từ hôm qua. Cô chỉ chưa thấy."
+     ]
+    ]
+   },
+   {
+    "tag": "KẾT THÚC",
+    "lines": [
+     [
+      "cuoi",
+      "Cô ơi! Em dùng máy thời gian để đến lớp sớm!"
+     ],
+     [
+      "co",
+      "Em đến sớm chưa?"
+     ],
+     [
+      "cuoi",
+      "Dạ, em đến sớm hơn hôm qua một chút, nhưng vẫn muộn hơn hôm kia ạ."
+     ],
+     [
+      "co",
+      "Em vừa tính được: em đến muộn có quy luật. Cô sẽ công bố nó trong giờ Toán."
+     ]
+    ]
+   }
+  ],
+  "ask": "Nếu có máy thời gian, bạn muốn về lúc nào của thời đi học? Bình luận nhé!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "maquai",
+  "title": "LỚP HỌC NHÍ NHỐ: MA TRONG LỚP HỌC",
+  "hook": [
+   "ti",
+   "Cô ơi! Có ma trong lớp, nó chép sai bài của em!"
+  ],
+  "skits": [
+   {
+    "tag": "BẮT MA",
+    "lines": [
+     [
+      "co",
+      "Ma nào mà chép bài của em?"
+     ],
+     [
+      "ti",
+      "Dạ, ma lười ạ. Nó chép sai cả dấu chấm."
+     ],
+     [
+      "co",
+      "Tí, ma lười chính là em lúc hai giờ sáng."
+     ],
+     [
+      "ti",
+      "Dạ... em xin về xem lại ạ."
+     ]
+    ]
+   },
+   {
+    "tag": "BIN SỢ",
+    "lines": [
+     [
+      "bin",
+      "Cô ơi! Em thấy cái bóng trắng trên cửa sổ!"
+     ],
+     [
+      "co",
+      "Là cái áo của cô."
+     ],
+     [
+      "bin",
+      "Dạ, cô treo áo ở đó để dọa em ạ?"
+     ],
+     [
+      "co",
+      "Cô treo để phơi. Em tự dọa mình, đừng đổ cho cô."
+     ]
+    ]
+   },
+   {
+    "tag": "TÈO LÀ MA",
+    "lines": [
+     [
+      "na",
+      "Cô ơi, bạn Tèo ngủ gật, trông giống ma lắm!"
+     ],
+     [
+      "teo",
+      "Dạ có! Em đang bay ạ."
+     ],
+     [
+      "co",
+      "Em bay đi đâu?"
+     ],
+     [
+      "teo",
+      "Dạ, bay sang giờ ra chơi ạ."
+     ],
+     [
+      "co",
+      "Ma gì mà chỉ bay đến giờ ra chơi. Cô ghi em là ma lười chính hiệu."
+     ]
+    ]
+   },
+   {
+    "tag": "MA THẬT",
+    "lines": [
+     [
+      "rb",
+      "Teacher, I detect ghost in room. Temperature is cold."
+     ],
+     [
+      "co",
+      "Cô cũng thấy lạnh."
+     ],
+     [
+      "cuoi",
+      "Cô ơi! Em đến muộn, ngoài cửa lạnh ngắt!"
+     ],
+     [
+      "co",
+      "Cuối Lớp, em chính là con ma mà lớp tìm nãy giờ. Em xuất hiện lúc nào cũng làm cả lớp giật mình."
+     ],
+     [
+      "cuoi",
+      "Dạ, em nhận. Em là ma đi học muộn ạ."
+     ]
+    ]
+   }
+  ],
+  "ask": "Bạn có sợ ma ở trường hồi đi học không? Kể chuyện ma lớp bạn đi!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
  }
 ]
