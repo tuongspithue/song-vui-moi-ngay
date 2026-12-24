@@ -57,7 +57,7 @@
      ],
      [
       "co",
-      "Cô không cãi được. Phạt cả lớp: mai làm cá ngoi lên sớm, kiểm tra bài từ tối nay."
+      "Cô không cãi được. Phạt cả lớp: tối nay ôn bài, kẻo mai thành cá nướng."
      ]
     ]
    },
@@ -392,19 +392,19 @@
      ],
      [
       "bin",
-      "Dạ. Não em chạy bằng xôi ạ."
+      "Dạ. Não em chạy bằng xôi, hết xôi là tự tắt máy ạ."
      ],
      [
       "co",
-      "Vậy hôm qua em ăn hai suất xôi."
+      "Hôm qua em ăn hai suất xôi. Vậy em có pin dự phòng."
      ],
      [
       "bin",
-      "Dạ, hôm qua não em dự trữ nhầm chỗ khác."
+      "Dạ, pin em xả hết lúc ngủ ạ."
      ],
      [
       "co",
-      "Phạt: em làm bài bằng xôi. Cô cho em hạt nếp, tự nấu ngay trên tờ giấy."
+      "Phạt: làm bài bằng xôi. Cô cho em hạt nếp, em tự nấu ngay trên tờ giấy."
      ]
     ]
    },
@@ -438,7 +438,7 @@
     ]
    },
    {
-    "tag": "ROBOT ĂN MIỄN PHÍ",
+    "tag": "ROBOT ĂN CHỰC",
     "lines": [
      [
       "co",
@@ -446,15 +446,15 @@
      ],
      [
       "rb",
-      "Eat for free and lie to wait. I am robot, I eat electricity. This is best life!"
+      "Eat for free, lie and wait. I am robot, I eat electricity for free. Best life!"
      ],
      [
       "na",
-      "Cô ơi, đúng hơn là thành ngữ chỉ người lười biếng..."
+      "Cô ơi, thành ngữ này chỉ người lười biếng ạ."
      ],
      [
       "co",
-      "Robot, em lười biếng vì sạc điện miễn phí. Em quét sân cho căng tin để trả công."
+      "Robot, em vừa tự nhận là lười. Em quét sân cho căng tin để trả công điện."
      ]
     ]
    },
@@ -624,19 +624,15 @@
      ],
      [
       "bin",
-      "Cô ơi! Bạn Na học giỏi quá, em sợ bạn bị lây tính xoáy của em!"
-     ],
-     [
-      "co",
-      "Cô cho Na tiêm phòng rồi."
+      "Cô ơi! Em ngồi cạnh Na, sợ bạn bị lây tính xoáy của em!"
      ],
      [
       "na",
-      "Dạ, em chống lây rất tốt ạ. Em có miễn dịch lười từ nhỏ."
+      "Dạ, em đã tiêm phòng tính nghiêm túc từ đầu năm ạ."
      ],
      [
       "co",
-      "Cô chưa bao giờ nghe câu đó."
+      "Cô thấy giấy chứng nhận rồi. Bin, ngồi xuống."
      ]
     ]
    },
@@ -1006,15 +1002,15 @@
      ],
      [
       "na",
-      "Cô ơi, đúng văn phong tả người cần có cảm xúc ạ."
+      "Cô ơi, văn tả người cần có cảm xúc ạ."
      ],
      [
       "rb",
-      "I feel emotion. When factory is on fire, I am very sad."
+      "I feel emotion. When factory has no electricity, I cry oil."
      ],
      [
       "co",
-      "Robot, chúng ta cần nói chuyện khác."
+      "Cô chấm điểm cảm xúc: tám. Điểm dầu: mười."
      ]
     ]
    },
@@ -1188,19 +1184,19 @@
      ],
      [
       "bin",
-      "Dạ, em xin nghỉ... những tiết còn lại ạ."
+      "Dạ, em xin nghỉ những tiết còn lại ạ."
      ],
      [
       "co",
-      "Em đến để xin nghỉ."
+      "Em đến để xin nghỉ?"
      ],
      [
       "bin",
-      "Dạ, em cảm thấy tính công bằng cao nhất ạ."
+      "Dạ, em thấy như vậy công bằng cho cả em và mưa ạ."
      ],
      [
       "co",
-      "Cô cho em nghỉ. Ra ngoài sân đứng một tiết, nghỉ mưa luôn."
+      "Cô cho nghỉ. Mưa thì nghỉ, còn bài tập thì không bị ướt."
      ]
     ]
    },
@@ -1342,7 +1338,7 @@
     ]
    },
    {
-    "tag": "ROBOT VÀ ÔNG NOEL",
+    "tag": "ROBOT KIỂM TOÁN NOEL",
     "lines": [
      [
       "co",
@@ -1354,11 +1350,15 @@
      ],
      [
       "na",
-      "Cô ơi, đúng hơn nai tuyết là loài ăn cỏ ạ..."
+      "Cô ơi, nai tuyết là loài ăn cỏ, rất xanh ạ."
+     ],
+     [
+      "rb",
+      "But he deliver one billion gifts in one night. He is world biggest shipper."
      ],
      [
       "co",
-      "Robot, em phát biểu như thanh tra môi trường. Cô ghi nhận."
+      "Robot, em chưa nhận quà vì em đang kiểm toán ông Noel."
      ]
     ]
    },
@@ -1429,15 +1429,15 @@
      ],
      [
       "co",
-      "Đó là quyền của cô, không phải của em."
+      "Bài tập về nhà là quyền của cô."
      ],
      [
       "bin",
-      "Dạ, em hứa là em sẽ nói chuyện với cô ạ!"
+      "Dạ, vậy em hứa: bài tập vẫn có, nhưng ai làm cũng được ạ!"
      ],
      [
       "co",
-      "Em đã nói chuyện với cô một năm nay mà bài vẫn không bớt."
+      "Cô thích chính sách này. Em làm hộ cả lớp."
      ]
     ]
    },
@@ -1579,11 +1579,11 @@
      ],
      [
       "co",
-      "Cô thấy hợp lý. Từ giờ em đến đúng giờ để nhận lại."
+      "Cô thấy hợp lý. Cô giữ máy, em giữ đúng giờ. Khi nào em đến đúng giờ, cô trả."
      ],
      [
       "cuoi",
-      "Vậy em không nhận điện thoại nữa ạ..."
+      "Vậy... em xin để lại điện thoại làm kỷ niệm ạ."
      ]
     ]
    }
@@ -2168,11 +2168,11 @@
      ],
      [
       "co",
-      "Cô cho em hoãn một năm, rồi em lên bảng với tất cả bài của năm nay."
+      "Được. Một năm sau em lên bảng, với toàn bộ bài của năm nay."
      ],
      [
       "bin",
-      "Cô ơi, em xin hủy hoãn ạ!"
+      "Cô ơi, em xin hủy hoãn ạ! Em lên ngay bây giờ!"
      ]
     ]
    },
@@ -2777,6 +2777,694 @@
    }
   ],
   "ask": "Bạn xin được năm nay lì xì nhiều nhất bao nhiêu? Đừng ngại, khoe ngay!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "giotoan",
+  "title": "LỚP HỌC NHÍ NHỐ: GIỜ TOÁN",
+  "hook": [
+   "ti",
+   "Cô ơi! Bạn Bin xin tính bài toán bằng cách... hỏi bạn Na!"
+  ],
+  "skits": [
+   {
+    "tag": "CHIA KẸO",
+    "lines": [
+     [
+      "co",
+      "Có mười cái kẹo, chia cho hai bạn. Mỗi bạn được mấy cái?"
+     ],
+     [
+      "bin",
+      "Dạ, bốn ạ. Hai cái em giữ làm phí môi giới."
+     ],
+     [
+      "co",
+      "Phí môi giới?"
+     ],
+     [
+      "bin",
+      "Dạ, người chia kẹo luôn được trích phần trăm ạ."
+     ],
+     [
+      "co",
+      "Cô là người chia kẹo. Cô trích tám cái. Em còn hai."
+     ],
+     [
+      "bin",
+      "Em xin chia lại bài toán ạ!"
+     ]
+    ]
+   },
+   {
+    "tag": "TÈO TÍNH NHẨM",
+    "lines": [
+     [
+      "co",
+      "Tèo, bảy nhân tám bằng mấy?"
+     ],
+     [
+      "teo",
+      "Dạ... em đang tính ạ."
+     ],
+     [
+      "co",
+      "Cô chờ."
+     ],
+     [
+      "teo",
+      "Dạ, em tính đến sáng mai được không ạ?"
+     ],
+     [
+      "co",
+      "Được. Cả lớp tan học, em vẫn ngồi tính."
+     ],
+     [
+      "teo",
+      "Năm mươi sáu ạ! Em biết từ đầu, em muốn cô nghĩ là em đang suy nghĩ."
+     ],
+     [
+      "co",
+      "Suy nghĩ giả vờ cũng là suy nghĩ. Cô cho em một điểm."
+     ]
+    ]
+   },
+   {
+    "tag": "ROBOT CỘNG MỘT",
+    "lines": [
+     [
+      "co",
+      "Robot, một cộng một bằng mấy?"
+     ],
+     [
+      "rb",
+      "Ten. In binary."
+     ],
+     [
+      "co",
+      "Đúng rồi!"
+     ],
+     [
+      "rb",
+      "Teacher, I am right, but nobody understands me."
+     ],
+     [
+      "co",
+      "Đó là nỗi buồn của người tài giỏi, Robot. Cô cũng vậy, mỗi lần giảng bài."
+     ]
+    ]
+   },
+   {
+    "tag": "ĐÁP ÁN SỐ NĂM",
+    "lines": [
+     [
+      "cuoi",
+      "Cô ơi! Đáp án của em là năm!"
+     ],
+     [
+      "co",
+      "Cô chưa đọc đề mà em đã có đáp án?"
+     ],
+     [
+      "cuoi",
+      "Dạ, em chọn đáp án trước, đề chọn sau ạ."
+     ],
+     [
+      "ti",
+      "Cô ơi! Bạn ấy câu nào cũng chọn năm!"
+     ],
+     [
+      "co",
+      "Vậy cô đổi đề: cả đề này có đáp án là năm. Em đúng hết."
+     ],
+     [
+      "cuoi",
+      "Em cảm ơn cô! Cô tốt quá!"
+     ],
+     [
+      "co",
+      "Cô cho em đúng hết... trừ phần ghi tên, vì em chưa ghi."
+     ]
+    ]
+   }
+  ],
+  "ask": "Môn Toán bạn ghét nhất phần nào: phân số, hình học hay bài toán đố? Bình luận nhé!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "giotienganh",
+  "title": "LỚP HỌC NHÍ NHỐ: GIỜ TIẾNG ANH",
+  "hook": [
+   "rb",
+   "Teacher! Today I teach English to class. Repeat after me: I am robot!"
+  ],
+  "skits": [
+   {
+    "tag": "PHÁT ÂM",
+    "lines": [
+     [
+      "co",
+      "Cả lớp đọc theo Robot: water."
+     ],
+     [
+      "rb",
+      "Water."
+     ],
+     [
+      "bin",
+      "Quá-tờ!"
+     ],
+     [
+      "co",
+      "Bin, em vừa mua một phần tư à? Em xin lỗi ly nước đi."
+     ],
+     [
+      "bin",
+      "Em xin lỗi ly nước, quarter của em ạ!"
+     ]
+    ]
+   },
+   {
+    "tag": "TÈO DỊCH",
+    "lines": [
+     [
+      "co",
+      "Tèo, I love you nghĩa là gì?"
+     ],
+     [
+      "teo",
+      "Dạ có! Câu hỏi là gì ạ?"
+     ],
+     [
+      "co",
+      "I love you."
+     ],
+     [
+      "teo",
+      "Dạ, nghĩa là: em yêu giấc ngủ ạ."
+     ],
+     [
+      "co",
+      "Em dịch sai. Nhưng cô thấy rất đúng với em."
+     ]
+    ]
+   },
+   {
+    "tag": "NA GIAO TIẾP",
+    "lines": [
+     [
+      "na",
+      "Hello teacher! How are you today? I am fine, thank you, and you?"
+     ],
+     [
+      "co",
+      "Na, em nói như sách giáo khoa."
+     ],
+     [
+      "rb",
+      "Teacher, she speaks like me. She is robot?"
+     ],
+     [
+      "co",
+      "Robot, em vừa gọi bạn là robot. Đó là khen hay chê?"
+     ],
+     [
+      "na",
+      "Dạ, em xin nhận... có điều kiện ạ."
+     ]
+    ]
+   },
+   {
+    "tag": "CHÀO BUỔI SÁNG",
+    "lines": [
+     [
+      "cuoi",
+      "Good morning, teacher!"
+     ],
+     [
+      "co",
+      "Em chào buổi sáng vào lúc tan học."
+     ],
+     [
+      "cuoi",
+      "Dạ, đó là múi giờ nước ngoài ạ."
+     ],
+     [
+      "co",
+      "Nước nào đang buổi sáng lúc năm giờ chiều?"
+     ],
+     [
+      "cuoi",
+      "Dạ... nước nào cũng có người ngủ muộn ạ."
+     ],
+     [
+      "ti",
+      "Cô ơi! Bạn ấy vừa tự nhận là người ngủ muộn!"
+     ],
+     [
+      "co",
+      "Cô ghi nhận. Tối nay em ngủ sớm, mai em chào buổi sáng đúng giờ."
+     ]
+    ]
+   }
+  ],
+  "ask": "Câu tiếng Anh nào bạn từng nói sai mà cả lớp cười mãi? Kể ngay đi!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "daingoai",
+  "title": "LỚP HỌC NHÍ NHỐ: ĐI DÃ NGOẠI",
+  "hook": [
+   "ti",
+   "Cô ơi! Đi dã ngoại, em xin mang theo cả bí mật của lớp!"
+  ],
+  "skits": [
+   {
+    "tag": "MANG ĐỒ",
+    "lines": [
+     [
+      "co",
+      "Cô dặn mang nước, mũ, và tinh thần kỷ luật."
+     ],
+     [
+      "bin",
+      "Dạ, em mang đủ nước, mũ, còn kỷ luật em đang cân nhắc ạ."
+     ],
+     [
+      "co",
+      "Cân nhắc gì?"
+     ],
+     [
+      "bin",
+      "Dạ, em xem nó có nặng không ạ."
+     ],
+     [
+      "co",
+      "Nó nhẹ nhất. Nhưng em hay để quên nhất."
+     ]
+    ]
+   },
+   {
+    "tag": "TÈO NGẮM CẢNH",
+    "lines": [
+     [
+      "co",
+      "Tèo, sao em đứng cuối hàng?"
+     ],
+     [
+      "teo",
+      "Dạ, em ngắm cảnh ạ."
+     ],
+     [
+      "co",
+      "Cảnh đằng sau lưng em?"
+     ],
+     [
+      "teo",
+      "Dạ, cảnh đằng trước đã có người ngắm rồi ạ."
+     ],
+     [
+      "co",
+      "Phạt: em đi đầu hàng, ngắm cảnh cho cả lớp."
+     ],
+     [
+      "teo",
+      "Dạ, em xin quay về cuối ạ!"
+     ]
+    ]
+   },
+   {
+    "tag": "ROBOT VÀ CÁI CÂY",
+    "lines": [
+     [
+      "rb",
+      "Teacher, this tree has no WiFi!"
+     ],
+     [
+      "co",
+      "Cây không cần WiFi."
+     ],
+     [
+      "rb",
+      "Then how tree posts photo?"
+     ],
+     [
+      "na",
+      "Cô ơi, cây dùng quang hợp để tải ánh sáng ạ!"
+     ],
+     [
+      "rb",
+      "Tree charges by sun for free. Tree is better than me!"
+     ]
+    ]
+   },
+   {
+    "tag": "ĐIỂM HẸN",
+    "lines": [
+     [
+      "cuoi",
+      "Cô ơi! Em đến điểm hẹn rồi ạ!"
+     ],
+     [
+      "co",
+      "Cả lớp đã về từ lâu rồi."
+     ],
+     [
+      "cuoi",
+      "Dạ, em đến điểm hẹn của chuyến đi năm ngoái ạ."
+     ],
+     [
+      "co",
+      "Tức là em đi dã ngoại sớm một năm."
+     ],
+     [
+      "cuoi",
+      "Dạ, em tiến bộ: năm nay em tới sớm ba trăm sáu mươi ngày ạ!"
+     ],
+     [
+      "co",
+      "Cô cho em điểm kiên trì, và một tấm bản đồ năm nay."
+     ]
+    ]
+   }
+  ],
+  "ask": "Chuyến dã ngoại nào của lớp bạn hỗn loạn nhất? Bình luận kể cho cả lớp nghe!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "thidua",
+  "title": "LỚP HỌC NHÍ NHỐ: THI ĐUA CỜ ĐỎ",
+  "hook": [
+   "ti",
+   "Cô ơi! Em xin làm cờ đỏ, em ghi tên cả lớp trước khi cả lớp phạm lỗi!"
+  ],
+  "skits": [
+   {
+    "tag": "TÍ GHI LỖI",
+    "lines": [
+     [
+      "co",
+      "Tí, hôm nay em ghi được mấy lỗi?"
+     ],
+     [
+      "ti",
+      "Dạ, bốn mươi ạ! Hai mươi lỗi của Bin, hai mươi lỗi của Tèo!"
+     ],
+     [
+      "co",
+      "Còn lỗi của em?"
+     ],
+     [
+      "ti",
+      "Dạ, em không ghi lỗi của mình ạ."
+     ],
+     [
+      "co",
+      "Cô ghi giúp: lỗi ghi chép thiếu khách quan. Hai mươi mốt lỗi."
+     ]
+    ]
+   },
+   {
+    "tag": "BIN ĐỔI ĐIỂM",
+    "lines": [
+     [
+      "bin",
+      "Cô ơi, em xin đổi một điểm trừ lấy một điểm cộng!"
+     ],
+     [
+      "co",
+      "Em đổi bằng gì?"
+     ],
+     [
+      "bin",
+      "Dạ, bằng lời hứa ạ."
+     ],
+     [
+      "co",
+      "Lời hứa của em có hạn sử dụng không?"
+     ],
+     [
+      "bin",
+      "Dạ, đến hết giờ ra chơi ạ."
+     ],
+     [
+      "co",
+      "Cô ghi: điểm cộng, hết hạn lúc ra chơi."
+     ]
+    ]
+   },
+   {
+    "tag": "ROBOT CHẤM ĐIỂM",
+    "lines": [
+     [
+      "rb",
+      "I judge all class. Teo sleep: minus five. Tí talk: minus five. Teacher is not smiling: minus five."
+     ],
+     [
+      "co",
+      "Robot, trừ điểm cô để làm gì?"
+     ],
+     [
+      "rb",
+      "Teacher face is too serious. Risk to class happiness."
+     ],
+     [
+      "co",
+      "Cô sẽ cười. Và cô cười đúng lúc cô trừ điểm em."
+     ]
+    ]
+   },
+   {
+    "tag": "TỔ MỘT NGƯỜI",
+    "lines": [
+     [
+      "cuoi",
+      "Cô ơi, tổ em đứng cuối bảng thi đua!"
+     ],
+     [
+      "co",
+      "Vì em hay đến muộn."
+     ],
+     [
+      "cuoi",
+      "Dạ, em cứu tổ bằng cách đứng cuối cùng ạ."
+     ],
+     [
+      "ti",
+      "Cô ơi! Bạn ấy xin chuyển sang tổ không có ai!"
+     ],
+     [
+      "co",
+      "Cô lập tổ mới cho em: tổ một người, vừa đứng nhất, vừa đứng cuối."
+     ]
+    ]
+   }
+  ],
+  "ask": "Tổ của bạn hồi đi học hay đứng thứ mấy trong bảng thi đua? Bình luận nhé!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "machlao",
+  "title": "LỚP HỌC NHÍ NHỐ: NGÀY MÁCH LẺO QUỐC GIA",
+  "hook": [
+   "ti",
+   "Cô ơi! Hôm nay là ngày mách lẻo quốc gia, em xin phép mách trước!"
+  ],
+  "skits": [
+   {
+    "tag": "CHUỖI MÁCH",
+    "lines": [
+     [
+      "ti",
+      "Cô ơi! Bạn Bin nói chuyện!"
+     ],
+     [
+      "bin",
+      "Cô ơi! Bạn Tí nói chuyện trước!"
+     ],
+     [
+      "teo",
+      "Cô ơi! Em đang ngủ mà vẫn nghe cả hai nói!"
+     ],
+     [
+      "co",
+      "Tèo ngủ mà nghe, vậy Tèo cũng nói chuyện... bằng tai. Cả ba bị ghi sổ."
+     ]
+    ]
+   },
+   {
+    "tag": "NA MÁCH LỊCH SỰ",
+    "lines": [
+     [
+      "na",
+      "Thưa cô, em xin trình bày một sự việc không vui: bạn Bin đã đưa tay lên mũi mười hai giây."
+     ],
+     [
+      "co",
+      "Em đếm được mười hai giây?"
+     ],
+     [
+      "na",
+      "Dạ, em đếm kỹ ạ."
+     ],
+     [
+      "co",
+      "Phạt: em giữ đồng hồ giúp cô, cả lớp thở bình thường."
+     ]
+    ]
+   },
+   {
+    "tag": "ROBOT ĐẾM",
+    "lines": [
+     [
+      "rb",
+      "Teacher! Tí said I do not talk, but he talks seven times!"
+     ],
+     [
+      "co",
+      "Robot đếm à?"
+     ],
+     [
+      "rb",
+      "Yes. I count everything. Even teacher sigh: three times."
+     ],
+     [
+      "co",
+      "Cô thở dài ba lần vì cả lớp. Robot, em đếm chính xác nhất."
+     ]
+    ]
+   },
+   {
+    "tag": "TỰ MÁCH",
+    "lines": [
+     [
+      "cuoi",
+      "Cô ơi! Em mách: em đến muộn ạ!"
+     ],
+     [
+      "co",
+      "Em mách chính em?"
+     ],
+     [
+      "cuoi",
+      "Dạ, để cô đỡ tốn công mách ạ."
+     ],
+     [
+      "co",
+      "Em tự khai, cô giảm nửa án. Muộn một tiếng, phạt nửa tiếng."
+     ],
+     [
+      "ti",
+      "Cô ơi! Bạn ấy giành nghề mách lẻo của em!"
+     ],
+     [
+      "co",
+      "Tí, em thất nghiệp rồi. Cô giao em nghề mới: gọi bạn Cuối Lớp dậy mỗi sáng."
+     ]
+    ]
+   }
+  ],
+  "ask": "Ở lớp bạn ai là Tí Mách quốc dân? Gắn thẻ bạn đó ngay!",
+  "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
+ },
+ {
+  "id": "onthi",
+  "title": "LỚP HỌC NHÍ NHỐ: ÔN THI HỌC KỲ",
+  "hook": [
+   "ti",
+   "Cô ơi! Sắp thi học kỳ, bạn Bin đã ôn xong... mục lục!"
+  ],
+  "skits": [
+   {
+    "tag": "BIN ÔN MỤC LỤC",
+    "lines": [
+     [
+      "bin",
+      "Em ôn rồi cô ạ. Em thuộc cả mục lục."
+     ],
+     [
+      "co",
+      "Mục lục thì có ích gì?"
+     ],
+     [
+      "bin",
+      "Dạ, em biết chính xác bài nào em chưa học ở trang mấy ạ."
+     ],
+     [
+      "co",
+      "Đó là người biết mình không biết. Cô ra đề đúng trang mà em chưa học."
+     ]
+    ]
+   },
+   {
+    "tag": "TÈO ÔN THẨM THẤU",
+    "lines": [
+     [
+      "teo",
+      "Dạ có! Em ôn bằng cách đặt sách dưới gối."
+     ],
+     [
+      "co",
+      "Sách vào đầu bằng đường nào?"
+     ],
+     [
+      "teo",
+      "Dạ, đường thẩm thấu ạ."
+     ],
+     [
+      "co",
+      "Cô sẽ ra đề thẩm thấu: em nằm xuống, cô đo xem bao nhiêu chữ thấm vào."
+     ]
+    ]
+   },
+   {
+    "tag": "NA LẬP THỜI GIAN BIỂU",
+    "lines": [
+     [
+      "na",
+      "Em lập thời gian biểu: sáu giờ thức dậy, sáu giờ năm phút ôn bài, sáu giờ mười phút ôn tiếp..."
+     ],
+     [
+      "co",
+      "Na, thời gian ngủ của em đâu?"
+     ],
+     [
+      "na",
+      "Dạ, em lập rồi nhưng chưa thấy mục ngủ ạ."
+     ],
+     [
+      "co",
+      "Cô thêm mục ngủ tám tiếng. Cô cấm em gạch."
+     ]
+    ]
+   },
+   {
+    "tag": "ROBOT NHỚ HẾT",
+    "lines": [
+     [
+      "rb",
+      "I studied all textbook in one second."
+     ],
+     [
+      "co",
+      "Vậy em thuộc hết?"
+     ],
+     [
+      "rb",
+      "I stored all. But I cannot retrieve."
+     ],
+     [
+      "cuoi",
+      "Cô ơi, em cũng vậy! Em nhớ hết, chỉ là chưa tới lớp!"
+     ],
+     [
+      "co",
+      "Cả lớp đang ở trạng thái đó. Cô tạm gọi là: thi thử, đề do cô chọn."
+     ]
+    ]
+   }
+  ],
+  "ask": "Hồi thi học kỳ, bạn đã dùng chiêu ôn thi nào độc đáo nhất? Bình luận chia sẻ nhé!",
   "tags": "#LopHocNhiNho #HaiHocDuong #SongVuiMoiNgay"
  }
 ]
