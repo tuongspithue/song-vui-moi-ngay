@@ -51,13 +51,13 @@ ODD_PAIRS = [
 # Lịch tuần 30 bài (từ 9/12): Thứ 2-6 mỗi ngày 4 bài (6:30, 11:45, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 5 bài (thêm 7:30). Mỗi tuần (theo lượt xem YouTube 9/12): Tìm khác biệt 6, Đuổi hình 5, Vua Tiếng Việt 4, Mèo đố 4, Quy luật 4, 10 giây tiếng Anh 4, Đúng hay Sai 3.
 # Đuổi hình, Tìm khác biệt, tiếng Anh ưu tiên khung 16:30-21:00 (tốt nhất theo thống kê). PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
 WEEK_PLAN = [
-    ['thi', 'quyluat', 'meo', 'odd', 'emoji'],                 # Thứ 2
+    ['thi', 'quyluat', 'meo', 'odd', 'lop'],                 # Thứ 2
     ['thi', 'vuatv', 'tienganh', 'emoji', 'odd'],              # Thứ 3
-    ['thi', 'vuatv', 'quyluat', 'odd', 'emoji'],               # Thứ 4
+    ['thi', 'vuatv', 'quyluat', 'odd', 'lop'],               # Thứ 4
     ['thi', 'meo', 'dungsai', 'odd', 'tienganh'],              # Thứ 5
-    ['thi', 'tienganh', 'vuatv', 'odd', 'emoji'],              # Thứ 6
-    ['thi', 'quyluat', 'cups', 'meo', 'emoji', 'odd'],         # Thứ 7
-    ['thi', 'dungsai', 'cups', 'vuatv', 'quyluat', 'tienganh'], # Chủ nhật
+    ['thi', 'tienganh', 'vuatv', 'odd', 'lop'],              # Thứ 6
+    ['thi', 'quyluat', 'cups', 'meo', 'emoji', 'lop'],         # Thứ 7
+    ['thi', 'dungsai', 'cups', 'vuatv', 'quyluat', 'lop'], # Chủ nhật
 ]
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
 DAY_TIMES = [[(5, 30), (6, 30), (11, 45), (16, 30), (19, 30)]] * 5 + [[(5, 30), (6, 30), (7, 30), (11, 45), (16, 30), (19, 30)]] * 2  # Thứ 2 ... Chủ nhật, giờ Việt Nam
@@ -1806,9 +1806,10 @@ _LSP = {  # who: (emoji, tên, giọng, rate, pitch, robot)
     'na': ('🤓', 'NA HỌC GIỎI', _GIRL, '+20%', '+45Hz', False),
     'cuoi': ('😎', 'BẠN CUỐI LỚP', _KID, '+2%', '+18Hz', False),
     'rb': ('🤖', 'ROBOT TÂY', BOT_VOICES, '+0%', '-6Hz', True)}
-_LSEAT = [('ti', 165, 1170), ('bin', 405, 1170), ('teo', 675, 1170), ('na', 915, 1170), ('cuoi', 165, 1530), ('x1', 405, 1530), ('x2', 675, 1530), ('x3', 915, 1530)]
-_LBG = {'ti': '#FFA8A8', 'bin': '#74C0FC', 'teo': '#B2F2BB', 'na': '#FFD8A8', 'cuoi': '#D0BFFF', 'x1': '#FCC2D7', 'x2': '#99E9F2', 'x3': '#FFEC99'}
-_LEXTRA = {'x1': '👧', 'x2': '👦', 'x3': '🧒'}
+_LSEAT = [('ti', 165, 1170), ('bin', 405, 1170), ('teo', 675, 1170), ('na', 915, 1170), ('cuoi', 165, 1530), ('x1', 405, 1530), ('x2', 675, 1530), ('rb', 915, 1530)]
+_LBG = {'ti': '#FFA8A8', 'bin': '#74C0FC', 'teo': '#B2F2BB', 'na': '#FFD8A8', 'cuoi': '#D0BFFF', 'x1': '#FCC2D7', 'x2': '#99E9F2', 'rb': '#99E9F2'}
+_LEXTRA = {'x1': '👧', 'x2': '👦'}
+_SPC = {'co': '#7048E8', 'ti': '#E03131', 'bin': '#1C7ED6', 'teo': '#2F9E44', 'na': '#F76707', 'cuoi': '#7950F2', 'rb': '#1098AD'}
 
 
 _AV = {}
@@ -1831,9 +1832,9 @@ def _shade(h, f):
     return '#%02X%02X%02X' % (min(255, int(r * f)), min(255, int(g * f)), min(255, int(b * f)))
 
 
-def _avatar(who, mood='n', mouth=0):
+def _avatar(who, mood='n', mouth=0, hand=0):
     """Nhân vật hoạt hình vẽ bằng nét vector (bán thân 300x340). mood: n|laugh|sleep|wow|smirk; mouth: 0 khép, 1 mở."""
-    key = (who, mood, mouth)
+    key = (who, mood, mouth, hand)
     if key in _AV: return _AV[key]
     S = 2; w0, h0 = 300, 340
     im = Image.new('RGBA', (w0 * S, h0 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -1858,6 +1859,9 @@ def _avatar(who, mood='n', mouth=0):
     if style == 'pig':
         for cx in (38, 262): d.ellipse(R((cx - 34, 190, cx + 34, 262)), fill=hair)
     d.rounded_rectangle(R((38, 250, 262, 350)), 56 * S, fill=sh)
+    if hand: d.line(P((236, 290, 272, 190)), fill=skin, width=40 * S); d.ellipse(R((250, 140, 298, 196)), fill=skin, outline=_shade(skin, 0.8), width=3 * S); [d.line(P((x, 150, x + 2, 132)), fill=skin, width=12 * S) for x in (258, 272, 286)]
+    if who == 'na': d.rounded_rectangle(R((70, 292, 230, 346)), 8 * S, fill='#1971C2', outline='#0B3D75', width=4 * S); d.rectangle(R((78, 300, 222, 306)), fill='#FFFFFF'); d.rectangle(R((78, 312, 190, 318)), fill='#A5D8FF')
+    if cat: d.rounded_rectangle(R((176, 282, 252, 346)), 8 * S, fill='#E03131', outline='#8F1D1D', width=4 * S); [d.line(P((186, y, 242, y)), fill='#FFE3E3', width=3 * S) for y in (296, 308, 320)]
     if cat: d.polygon(P((112, 250, 150, 300, 188, 250)), fill='#FFFFFF'); d.polygon(P((140, 285, 150, 318, 160, 285)), fill='#F03E3E')
     d.rectangle(R((126, 212, 174, 262)), fill=_shade(skin, 0.86))
     if cat:
@@ -1866,6 +1870,10 @@ def _avatar(who, mood='n', mouth=0):
     else:
         for cx in (56, 244): d.ellipse(R((cx - 24, 128, cx + 24, 178)), fill=skin, outline=_shade(skin, 0.8), width=3 * S)
     d.ellipse(R((54, 40, 246, 240)), fill=skin)
+    if cat: d.polygon(P((218, 112, 262, 60, 270, 70, 228, 124)), fill='#FFD43B', outline='#E67700'); d.polygon(P((262, 60, 270, 70, 276, 52)), fill='#343A40')
+    if who == 'ti': [d.ellipse(R((x - 3, y - 3, x + 3, y + 3)), fill='#C68642') for x, y in ((92, 176), (104, 184), (98, 190), (196, 176), (208, 184), (202, 190))]
+    if who == 'bin': d.rectangle(R((196, 170, 226, 182)), fill='#FFE8CC', outline='#C68642', width=2 * S); d.line(P((205, 170, 205, 182)), fill='#C68642', width=2 * S)
+    if who == 'teo': [d.arc(R((cx - 20, 150, cx + 20, 176)), 20, 160, fill='#9C6B4E', width=4 * S) for cx in (112, 188)]
     # tóc / mũ
     if style in ('tuft', 'buzz', 'bob', 'pig'):
         d.pieslice(R((50, 34, 250, 236)), 180, 360, fill=hair)
@@ -1953,7 +1961,7 @@ def make_lop(th, out, D):
     st = Stage(th, ep['title'], '🏫', total, env, tr.speak, char_y=1700, char_size=230)
     card = _thi_card('class'); tags = [pill(sk['tag'], 46, '#E8590C', '#FFFFFF') for sk in ep['skits']] + [pill('LỚP HỌC NHÍ NHỐ', 50, '#E03131', '#FFFFFF', '🏫')]
     names = {k: pill(v[1], 36, '#FFFFFF', '#1B1B2F') for k, v in _LSP.items()}
-    sdim = {k: pill(v[1], 34, '#FFD43B', '#1B1B2F') for k, v in _LSP.items()}
+    sdim = {k: pill(v[1], 34, _SPC[k], '#FFFFFF') for k, v in _LSP.items()}
     nsm = {k: pill(v[1], 28, '#FFFFFF', '#1B1B2F') for k, v in _LSP.items()}
     imgs = {id(s): _wrap_img(s[3], 54, '#FFFFFF', 860, 4, 800) for s in segs}
     cardy = 650; desk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(desk)
@@ -1971,7 +1979,8 @@ def make_lop(th, out, D):
         talking = cur is not None and cur[2] == who
         bob = 10 * abs(math.sin(t * 11)) if talking else 0
         lg = 0 <= si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9
-        paste_c(im, _avatar(who, 'laugh' if lg else ('wow' if (who == 'teo' and talking) else 'n'), 1 if (talking and int(t * 9) % 2 == 0) else 0), W / 2, cardy - 142 - bob, 0.76 * (0.85 + 0.15 * ease_back(u / 0.25)))
+        cot = cur is not None and cur[2] == 'co'
+        paste_c(im, _avatar('co', 'laugh' if lg else 'smirk', 1 if (cot and int(t * 9) % 2 == 0) else 0), W / 2, cardy - 142 - (8 * abs(math.sin(t * 11)) if cot else 0), 0.76)
         paste_c(im, sdim[who], W / 2, cardy - 20); paste_c(im, imgs[id(sg)], W / 2, cardy + 140, ease_back(u / 0.25))
         if 'sổ' in sg[3] and who == 'co' and u > 0.4: M.paste_emoji(im, '📒', W - 210, cardy + 235, 90, rot=-10 + 8 * math.sin(t * 12))
         if si >= 0 and si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9: laugh = True
@@ -1986,7 +1995,7 @@ def make_lop(th, out, D):
             elif key == 'teo': face = '😴' if not act else '😲'
             yy = y - (28 * abs(math.sin(t * 9)) if (act or laugh) else 4 * math.sin(t * 2 + x))
             mo = 'laugh' if laugh else ('sleep' if key == 'teo' and not act else 'wow' if key == 'teo' else 'smirk' if key == 'bin' and not act else 'n')
-            paste_c(im, _avatar(key, mo, 1 if (act and int(t * 9) % 2 == 0) else 0), x, yy - 12, 0.78 * (1.12 if act else 1.0))
+            paste_c(im, _avatar(key, mo, 1 if (act and int(t * 9) % 2 == 0) else 0, 1 if (act and key in ('ti', 'na')) else 0), x, yy - 12, 0.78 * (1.12 if act else 1.0))
             if key == 'teo' and not act: M.paste_emoji(im, '💤', x + 100, yy - 110 - 18 * math.sin(t * 3), 80)
             if act: M.paste_emoji(im, '💬', x + 110, yy - 120, 86)
         if laugh: confetti(im, t - skit_t[si][1], seed=KC + si, n=22)

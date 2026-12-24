@@ -10,13 +10,13 @@ var CFG = {
   WEEKDAY_TIMES: [[5, 30], [6, 30], [11, 45], [16, 30], [19, 30]],            // Thứ 2-6: 5 tin (5:30 là Hội thi)
   WEEKEND_TIMES: [[5, 30], [6, 30], [7, 30], [11, 45], [16, 30], [19, 30]],     // Thứ 7, Chủ nhật: 6 tin
   WEEK_PLAN: [
-    ['thi', 'quyluat', 'meo', 'odd', 'emoji'],
+    ['thi', 'quyluat', 'meo', 'odd', 'lop'],
     ['thi', 'vuatv', 'tienganh', 'emoji', 'odd'],
-    ['thi', 'vuatv', 'quyluat', 'odd', 'emoji'],
+    ['thi', 'vuatv', 'quyluat', 'odd', 'lop'],
     ['thi', 'meo', 'dungsai', 'odd', 'tienganh'],
-    ['thi', 'tienganh', 'vuatv', 'odd', 'emoji'],
-    ['thi', 'quyluat', 'cups', 'meo', 'emoji', 'odd'],
-    ['thi', 'dungsai', 'cups', 'vuatv', 'quyluat', 'tienganh']
+    ['thi', 'tienganh', 'vuatv', 'odd', 'lop'],
+    ['thi', 'quyluat', 'cups', 'meo', 'emoji', 'lop'],
+    ['thi', 'dungsai', 'cups', 'vuatv', 'quyluat', 'lop']
   ],   // 30 tin/tuần, Thứ 2 ... Chủ nhật (khớp reel/show.py)
   EPOCH: '2026-11-23',                    // một ngày Thứ Hai
   THINK: 8,                               // số giây cho người xem suy nghĩ (4-12)
@@ -213,6 +213,8 @@ function POST_CUPS() { return _send(false, true, 'cups'); }
 function PREVIEW_CUPS() { return _send(true, false, 'cups'); }
 function POST_THI() { return _send(false, true, 'thi'); }
 function PREVIEW_THI() { return _send(true, false, 'thi'); }
+function POST_LOP() { return _send(false, true, 'lop'); }
+function PREVIEW_LOP() { return _send(true, false, 'lop'); }
 function POST_VUATV() { return _send(false, true, 'vuatv'); }
 function PREVIEW_VUATV() { return _send(true, false, 'vuatv'); }
 /** Thử thách IQ siêu khó của tuần (tự chạy 08:15 sáng Chủ nhật bằng GitHub Actions tuan.yml): lời giải màn 4 Tìm emoji khác biệt + câu 2 Vua Tiếng Việt trong tuần. */
