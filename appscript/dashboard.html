@@ -208,7 +208,7 @@ const KINDS={
 };
 const ROT=['odd','tienganh','meo','quyluat','dungsai','emoji','vuatv','cups','thi','lop'];
 let WD=[[[6,30],[11,45],[16,30],[19,30]],[[6,30],[7,30],[11,45],[16,30],[19,30]]];
-let PLAN=[['thi','quyluat','meo','odd','lop'],['thi','vuatv','tienganh','emoji','odd'],['thi','vuatv','quyluat','odd','lop'],['thi','meo','dungsai','odd','tienganh'],['thi','tienganh','vuatv','odd','lop'],['thi','quyluat','cups','meo','emoji','lop'],['thi','dungsai','cups','vuatv','quyluat','lop']]; // giá trị dự phòng; lịch thật được nạp từ Apps Script (CFG) trong loadSched()
+let PLAN=[['thi','quyluat','odd','emoji','lop'],['thi','meo','emoji','odd','lop'],['thi','vuatv','odd','emoji','lop'],['thi','tienganh','emoji','odd','lop'],['thi','dungsai','odd','emoji','lop'],['thi','cups','emoji','odd','lop'],['thi','vuatv','odd','emoji','lop']]; // giá trị dự phòng; lịch thật được nạp từ Apps Script (CFG) trong loadSched()
 let EPOCH=Date.UTC(2026,10,23); const DAYN=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
 let RUNS_OK=true,S={}, CFG={paused:false,long:true,cat_speed:10,disabled:[],quiet:{on:false,from:23,to:5}}, CFGSHA=null, TOK='apps-script',USER='',SHEETURL='', logN=30, wOff=0, bank={};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];

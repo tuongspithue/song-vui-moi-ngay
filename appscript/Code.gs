@@ -8,16 +8,16 @@
 var CFG = {
   GH_REPO: 'tuongspithue/song-vui-moi-ngay',
   WEEKDAY_TIMES: [[5, 30], [6, 30], [11, 45], [16, 30], [19, 30]],            // Thứ 2-6: 5 tin (5:30 là Hội thi)
-  WEEKEND_TIMES: [[5, 30], [6, 30], [7, 30], [11, 45], [16, 30], [19, 30]],     // Thứ 7, Chủ nhật: 6 tin
+  WEEKEND_TIMES: [[5, 30], [6, 30], [11, 45], [16, 30], [19, 30]],            // Thứ 7, Chủ nhật: 5 tin
   WEEK_PLAN: [
-    ['thi', 'quyluat', 'meo', 'odd', 'lop'],
-    ['thi', 'vuatv', 'tienganh', 'emoji', 'odd'],
-    ['thi', 'vuatv', 'quyluat', 'odd', 'lop'],
-    ['thi', 'meo', 'dungsai', 'odd', 'tienganh'],
-    ['thi', 'tienganh', 'vuatv', 'odd', 'lop'],
-    ['thi', 'quyluat', 'cups', 'meo', 'emoji', 'lop'],
-    ['thi', 'dungsai', 'cups', 'vuatv', 'quyluat', 'lop']
-  ],   // 30 tin/tuần, Thứ 2 ... Chủ nhật (khớp reel/show.py)
+    ['thi', 'quyluat', 'odd', 'emoji', 'lop'],
+    ['thi', 'meo', 'emoji', 'odd', 'lop'],
+    ['thi', 'vuatv', 'odd', 'emoji', 'lop'],
+    ['thi', 'tienganh', 'emoji', 'odd', 'lop'],
+    ['thi', 'dungsai', 'odd', 'emoji', 'lop'],
+    ['thi', 'cups', 'emoji', 'odd', 'lop'],
+    ['thi', 'vuatv', 'odd', 'emoji', 'lop']
+  ],   // 35 tin/tuần (5 tin/ngày: Hội thi, Tìm emoji, Đuổi hình, Lớp học mỗi ngày; 1 khung xoay các loạt còn lại), Thứ 2 ... Chủ nhật (khớp reel/show.py)
   EPOCH: '2026-11-23',                    // một ngày Thứ Hai
   THINK: 8,                               // số giây cho người xem suy nghĩ (4-12)
   EVENT: 'dang_tin'
