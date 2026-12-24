@@ -541,6 +541,10 @@ def main():
             vn_wd = time.gmtime(now + 7 * 3600).tm_wday  # 5 = Thứ 7, 6 = Chủ nhật theo giờ Việt Nam
             D['cta'] = vn_wd >= 5 and not any(h.get('kind') == kind and '+cta' in str(h.get('id', '')) and now - time.mktime(time.strptime(h['t'], '%Y-%m-%d %H:%M')) < 5 * 86400 for h in st.get('history', []) if h.get('t'))
         D['kcount'] = int((st.get('kcount') or {}).get(kind, 0))  # số tin đã đăng của loạt này
+        _po = list((st.get('used') or {}).get(kind, []))  # kịch bản đã đăng (cũ -> mới), để không bao giờ đăng trùng khi kho còn bài mới
+        for h in st.get('history', []):
+            if h.get('kind') == kind and h.get('id') and h['id'] not in _po: _po.append(h['id'])
+        D['posted'] = _po
         out, caption, cid = show.build(kind, c, D)
         open(f'{WORK}/caption.txt', 'w', encoding='utf8').write(caption)
         try:  # bản để đăng thủ công lên YouTube Shorts: tiêu đề (tối đa 100 ký tự) + mô tả
@@ -745,8 +749,12 @@ def publish(st, c, now, out, caption, hist, answer_text, long=False):
     pend = list(st.get('pending', []))
     st['counter'] = c + 1; st['last_time'] = now
     kc = st.setdefault('kcount', {}); kc[hist['kind']] = int(kc.get(hist['kind'], 0)) + 1
+    _u = st.setdefault('used', {}).setdefault(hist['kind'], [])
+    if hist.get('id') in _u: _u.remove(hist['id'])
+    if hist.get('id'): _u.append(hist['id'])
+    st['used'][hist['kind']] = _u[-300:]
     st['history'] = (st.get('history', []) + [dict(hist, n=c, post=post_id, video=vid,
-                                               t=time.strftime('%Y-%m-%d %H:%M', time.gmtime(now)))])[-120:]
+                                               t=time.strftime('%Y-%m-%d %H:%M', time.gmtime(now)))])[-400:]
     st['pending'] = pend
     save_state(st)
     set_cover(vid, out)   # ảnh bìa = khung câu hỏi, không bao giờ là khung đáp án

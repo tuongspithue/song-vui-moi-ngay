@@ -1002,6 +1002,16 @@ def _norm_txt(s):
 _SPREAD = {}
 
 
+def fresh_idx(name, items, kc, ids, D, gap=4):
+    """Như spread_idx nhưng bỏ qua kịch bản đã đăng (D['posted'], cũ -> mới); hết kho thì lấy bài đăng lâu nhất."""
+    posted = list(D.get('posted') or []); n = len(items)
+    last = lambda i: max([k for k, x in enumerate(posted) if x == ids[i] or x.startswith(ids[i] + '-')] or [-1])
+    for j in range(n):
+        i = spread_idx(name, items, kc + j, gap)
+        if last(i) < 0: return i
+    return min(range(n), key=last)
+
+
 def spread_idx(name, items, kc, gap=12):
     """Thứ tự đăng: xáo theo vòng, các câu na ná nhau (cùng chủ đề/mẫu câu) cách nhau ít nhất `gap` lượt. Trả về chỉ số mục cho lượt kc."""
     import difflib
@@ -1674,7 +1684,7 @@ def make_thi(th, out, D):
     if rid and str(rid).strip():
         r_ = str(rid).strip(); ep = next((e for e in data if e['id'] == r_), None) or data[int(r_) % len(data) if r_.isdigit() else 0]
     else:
-        ep = data[spread_idx('thi', [(e['id'] + ' ' + e['title'],) for e in data], KC, 4)]
+        ep = data[fresh_idx('thi', [(e['id'] + ' ' + e['title'],) for e in data], KC, ['thi-%s' % e['id'] for e in data], D)]
     mode = (os.environ.get('MODE') or D.get('mode') or ep['mode']).strip().lower(); mode = mode if mode in _THI_MODES else ep['mode']
     cfg = _THI_MODES[mode]; cs = ep['c']; n = len(cs); rng = random.Random(KC * 7 + 3)
     # ---- âm thanh và mốc thời gian
@@ -1918,7 +1928,7 @@ def _avatar(who, mood='n', mouth=0):
 def make_lop(th, out, D):
     if not _LOP: _LOP.extend(json.load(open(os.path.join(M.ROOT, 'data', 'lop.json'), encoding='utf8')))
     rid = os.environ.get('RID') or D.get('rid')
-    ep = next((e for e in _LOP if rid and e['id'] == str(rid).strip()), None) or _LOP[spread_idx('lop', [(e['id'],) for e in _LOP], KC, 4)]
+    ep = next((e for e in _LOP if rid and e['id'] == str(rid).strip()), None) or _LOP[fresh_idx('lop', [(e['id'],) for e in _LOP], KC, ['lop-%s' % e['id'] for e in _LOP], D)]
     tr = Track(); tr.put(sfx_whoosh(), 0.0)
     segs = []  # (t0, t1, who, text, skit)
 
