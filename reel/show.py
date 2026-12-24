@@ -112,6 +112,13 @@ def say(text, voices, tag, rate='+0%', pitch='+0Hz', robot=False):
     if voices is CAT_VOICES:  # tốc độ giọng Mèo chỉnh ở bảng điều khiển (config.json: cat_speed, % cộng thêm; mặc định +10)
         try: rate = '%+d%%' % max(-30, min(60, int(rate.rstrip('%')) + int(_cfg_get('cat_speed', 10))))
         except Exception: pass
+    def _adj(v, d, unit):  # cộng d vào chuỗi như '+6%' / '+22Hz'
+        try: return '%+d%s' % (int(v.replace(unit, '')) + d, unit)
+        except Exception: return v
+    # nhí nhảnh hơn: giọng Mèo cao hơn chút (config.json: cat_pitch, mặc định +12Hz); Robot và các bạn nhỏ cũng tươi hơn
+    if voices is CAT_VOICES: pitch = _adj(pitch, max(0, min(40, int(_cfg_get('cat_pitch', 12)))), 'Hz')
+    elif robot: rate = _adj(rate, 6, '%'); pitch = _adj(pitch, 5, 'Hz')
+    elif voices is not BOT_VOICES: rate = _adj(rate, 4, '%'); pitch = _adj(pitch, 8, 'Hz')
     if M.DRY_TTS:
         return np.zeros(int(SR * max(0.9, len(text) / 15.0)))
     import edge_tts

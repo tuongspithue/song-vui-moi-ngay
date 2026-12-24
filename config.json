@@ -7,5 +7,6 @@
   "on": false
  },
  "long": false,
- "cat_speed": 10
+ "cat_speed": 10,
+ "cat_pitch": 12
 }
