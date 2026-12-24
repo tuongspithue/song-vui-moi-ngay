@@ -1801,6 +1801,120 @@ _LBG = {'ti': '#FFA8A8', 'bin': '#74C0FC', 'teo': '#B2F2BB', 'na': '#FFD8A8', 'c
 _LEXTRA = {'x1': '👧', 'x2': '👦', 'x3': '🧒'}
 
 
+_AV = {}
+_AVS = {
+    'co': dict(skin='#FFA94D', cat=True, shirt='#7048E8', glasses='#343A40'),
+    'ti': dict(skin='#FFD8A8', hair='#2B2B2B', style='tuft', shirt='#E03131'),
+    'bin': dict(skin='#FFD8A8', hair='#3B2A20', style='cap', cap='#1971C2', shirt='#1C7ED6'),
+    'teo': dict(skin='#F1C99B', hair='#5C3B22', style='nightcap', cap='#51CF66', shirt='#2F9E44'),
+    'na': dict(skin='#FFD8A8', hair='#1B1B1B', style='bob', shirt='#F76707', glasses='#1B1B1B'),
+    'cuoi': dict(skin='#E8B98A', hair='#222222', style='buzz', shirt='#9775FA', shades=True, phones=True),
+    'x1': dict(skin='#FFD8A8', hair='#8B4513', style='pig', shirt='#F06595'),
+    'x2': dict(skin='#E8B98A', hair='#111111', style='buzz', shirt='#15AABF'),
+    'x3': dict(skin='#FFD8A8', hair='#C2255C', style='bob', shirt='#FCC419'),
+    'rb': dict(robot=True),
+}
+
+
+def _shade(h, f):
+    r, g, b = (int(h[i:i + 2], 16) for i in (1, 3, 5))
+    return '#%02X%02X%02X' % (min(255, int(r * f)), min(255, int(g * f)), min(255, int(b * f)))
+
+
+def _avatar(who, mood='n', mouth=0):
+    """Nhân vật hoạt hình vẽ bằng nét vector (bán thân 300x340). mood: n|laugh|sleep|wow|smirk; mouth: 0 khép, 1 mở."""
+    key = (who, mood, mouth)
+    if key in _AV: return _AV[key]
+    S = 2; w0, h0 = 300, 340
+    im = Image.new('RGBA', (w0 * S, h0 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    R = lambda b: [v * S for v in b]
+    P = lambda pts: [v * S for v in pts]
+    sp = _AVS[who]; INK = '#2B2B2B'
+    if sp.get('robot'):
+        d.rounded_rectangle(R((55, 248, 245, 345)), 40 * S, fill='#4DABF7', outline='#1864AB', width=6 * S)
+        d.ellipse(R((128, 270, 172, 314)), fill='#FFE066', outline='#E67700', width=5 * S)
+        d.line(P((150, 52, 150, 16)), fill='#495057', width=8 * S); d.ellipse(R((134, 0, 166, 32)), fill='#FA5252', outline='#C92A2A', width=4 * S)
+        d.ellipse(R((28, 120, 68, 170)), fill='#868E96'); d.ellipse(R((232, 120, 272, 170)), fill='#868E96')
+        d.rounded_rectangle(R((52, 50, 248, 232)), 46 * S, fill='#DEE2E6', outline='#495057', width=8 * S)
+        d.rounded_rectangle(R((80, 82, 220, 198)), 30 * S, fill='#212529')
+        for cx in (118, 182):
+            if mood == 'laugh': d.arc(R((cx - 22, 108, cx + 22, 150)), 200, 340, fill='#22B8CF', width=9 * S)
+            else: d.ellipse(R((cx - 20, 104, cx + 20, 146)), fill='#22B8CF'); d.ellipse(R((cx - 9, 112, cx + 1, 124)), fill='#E3FAFC')
+        if mouth or mood == 'laugh': d.rounded_rectangle(R((112, 164, 188, 188)), 10 * S, fill='#22B8CF'); [d.line(P((x, 166, x, 186)), fill='#212529', width=3 * S) for x in (131, 150, 169)]
+        else: d.rounded_rectangle(R((120, 172, 180, 182)), 5 * S, fill='#22B8CF')
+        out = im.resize((w0, h0), Image.LANCZOS); _AV[key] = out; return out
+    skin = sp['skin']; hair = sp.get('hair', '#2B2B2B'); sh = sp['shirt']; style = sp.get('style'); cat = sp.get('cat')
+    if style == 'bob': d.ellipse(R((38, 48, 262, 318)), fill=hair)
+    if style == 'pig':
+        for cx in (38, 262): d.ellipse(R((cx - 34, 190, cx + 34, 262)), fill=hair)
+    d.rounded_rectangle(R((38, 250, 262, 350)), 56 * S, fill=sh)
+    if cat: d.polygon(P((112, 250, 150, 300, 188, 250)), fill='#FFFFFF'); d.polygon(P((140, 285, 150, 318, 160, 285)), fill='#F03E3E')
+    d.rectangle(R((126, 212, 174, 262)), fill=_shade(skin, 0.86))
+    if cat:
+        for pts, inn in (((60, 100, 66, 6, 140, 52), (72, 82, 74, 28, 120, 56)), ((240, 100, 234, 6, 160, 52), (228, 82, 226, 28, 180, 56))):
+            d.polygon(P(pts), fill=skin); d.polygon(P(inn), fill='#FFA8A8')
+    else:
+        for cx in (56, 244): d.ellipse(R((cx - 24, 128, cx + 24, 178)), fill=skin, outline=_shade(skin, 0.8), width=3 * S)
+    d.ellipse(R((54, 40, 246, 240)), fill=skin)
+    # tóc / mũ
+    if style in ('tuft', 'buzz', 'bob', 'pig'):
+        d.pieslice(R((50, 34, 250, 236)), 180, 360, fill=hair)
+        d.ellipse(R((74, 100 if style == 'buzz' else 108, 226, 236)), fill=skin)
+        if style in ('bob', 'pig'):
+            for x in range(92, 216, 26): d.ellipse(R((x - 20, 78, x + 20, 128)), fill=hair)
+        if style == 'tuft':
+            for pts in ((100, 52, 118, 4, 140, 42), (132, 40, 156, -4, 178, 42), (166, 46, 192, 8, 206, 62)): d.polygon(P(pts), fill=hair)
+    if style == 'cap':
+        d.pieslice(R((50, 30, 250, 240)), 180, 360, fill=sp['cap']); d.ellipse(R((72, 120, 228, 240)), fill=skin)
+        d.rectangle(R((54, 112, 246, 126)), fill=_shade(sp['cap'], 0.8)); d.ellipse(R((8, 104, 128, 134)), fill=_shade(sp['cap'], 0.8))
+    if style == 'nightcap':
+        d.pieslice(R((50, 30, 250, 240)), 180, 360, fill=sp['cap']); d.rectangle(R((54, 96, 246, 118)), fill='#FFFFFF'); d.ellipse(R((72, 116, 228, 240)), fill=skin)
+        d.line(P((196, 46, 262, 96, 276, 170)), fill=sp['cap'], width=34 * S, joint='curve'); d.ellipse(R((256, 160, 300, 204)), fill='#FFFFFF')
+    if cat:
+        for x in (150, 120, 180): d.line(P((x, 48, x + (0 if x == 150 else (-6 if x < 150 else 6)), 76 if x == 150 else 68)), fill='#E8590C', width=8 * S)
+    # mắt
+    ec = INK if not cat else '#2B2B2B'
+    for cx in (112, 188):
+        cy = 140
+        if sp.get('shades'): continue
+        if mood == 'laugh': d.arc(R((cx - 20, cy - 14, cx + 20, cy + 22)), 200, 340, fill=ec, width=8 * S)
+        elif mood == 'sleep': d.arc(R((cx - 20, cy - 16, cx + 20, cy + 14)), 20, 160, fill=ec, width=7 * S)
+        else:
+            rx, ry = (21, 27) if mood == 'wow' else (19, 24)
+            d.ellipse(R((cx - rx, cy - ry, cx + rx, cy + ry)), fill='#FFFFFF', outline=ec, width=3 * S)
+            pr = 7 if mood == 'wow' else 11
+            d.ellipse(R((cx - pr, cy - pr + 2, cx + pr, cy + pr + 6)), fill=ec); d.ellipse(R((cx - 5, cy - 7, cx + 1, cy - 1)), fill='#FFFFFF')
+            if mood == 'smirk': d.rectangle(R((cx - rx - 2, cy - ry - 2, cx + rx + 2, cy - 4)), fill=skin); d.line(P((cx - rx, cy - 4, cx + rx, cy - 4)), fill=ec, width=5 * S)
+        bc = '#E8590C' if cat else hair
+        if not sp.get('shades') and not (style in ('cap', 'nightcap') and False):
+            if mood == 'smirk' and cx == 188: d.line(P((cx - 22, cy - 44, cx + 20, cy - 52)), fill=bc, width=6 * S)
+            elif mood != 'sleep': d.line(P((cx - 20, cy - 40, cx + 20, cy - 44) if cx == 112 else (cx - 20, cy - 44, cx + 20, cy - 40)), fill=bc, width=6 * S)
+    if sp.get('shades'):
+        for x0 in (78, 156): d.rounded_rectangle(R((x0, 114, x0 + 66, 164)), 18 * S, fill='#212529')
+        d.line(P((142, 128, 158, 128)), fill='#212529', width=6 * S); d.ellipse(R((88, 122, 100, 134)), fill='#495057')
+    if sp.get('glasses'):
+        gc = sp['glasses']; big = who == 'na'; r = 33 if big else 29
+        for cx in (112, 188): d.ellipse(R((cx - r, 140 - r, cx + r, 140 + r)), outline=gc, width=7 * S)
+        d.line(P((112 + r, 138, 188 - r, 138)), fill=gc, width=6 * S)
+    if sp.get('phones'):
+        d.arc(R((44, 28, 256, 240)), 195, 345, fill='#FA5252', width=14 * S)
+        for cx in (44, 256): d.rounded_rectangle(R((cx - 18, 118, cx + 18, 176)), 14 * S, fill='#FA5252', outline='#C92A2A', width=4 * S)
+    for cx in (84, 216): d.ellipse(R((cx - 16, 172, cx + 16, 198)), fill='#FFA8A8' if not cat else '#FFC9A8')
+    # mũi miệng
+    if cat:
+        d.ellipse(R((104, 162, 196, 226)), fill='#FFF4E6'); d.polygon(P((138, 164, 162, 164, 150, 180)), fill='#F06595')
+        for y2, dy in ((182, -8), (192, 6)): d.line(P((100, y2, 44, y2 + dy)), fill='#868E96', width=3 * S); d.line(P((200, y2, 256, y2 + dy)), fill='#868E96', width=3 * S)
+        if mouth or mood == 'laugh': d.pieslice(R((126, 180, 174, 230)), 0, 180, fill='#C92A2A'); d.ellipse(R((138, 206, 162, 224)), fill='#FF8787')
+        else: d.arc(R((124, 176, 150, 204)), 10, 170, fill=INK, width=4 * S); d.arc(R((150, 176, 176, 204)), 10, 170, fill=INK, width=4 * S)
+    else:
+        if mood == 'laugh' or (mouth and mood != 'sleep'): d.pieslice(R((124, 174, 176, 228)), 0, 180, fill='#C92A2A', outline=INK, width=3 * S); d.ellipse(R((136, 204, 164, 222)), fill='#FF8787')
+        elif mood == 'wow': d.ellipse(R((136, 184, 164, 226)), fill='#C92A2A', outline=INK, width=3 * S)
+        elif mood == 'sleep': d.ellipse(R((138, 192, 162, 212)), fill='#C92A2A', outline=INK, width=3 * S)
+        elif mood == 'smirk': d.arc(R((128, 176, 190, 212)), 10, 150, fill=INK, width=5 * S)
+        else: d.arc(R((122, 170, 178, 210)), 20, 160, fill=INK, width=5 * S)
+    out = im.resize((w0, h0), Image.LANCZOS); _AV[key] = out; return out
+
+
 def make_lop(th, out, D):
     if not _LOP: _LOP.extend(json.load(open(os.path.join(M.ROOT, 'data', 'lop.json'), encoding='utf8')))
     rid = os.environ.get('RID') or D.get('rid')
@@ -1836,7 +1950,7 @@ def make_lop(th, out, D):
     for yy in (1290, 1650):
         dd.rounded_rectangle((50, yy, W - 50, yy + 70), 22, fill='#B07A42'); dd.rounded_rectangle((50, yy, W - 50, yy + 18), 12, fill='#C99560'); dd.rectangle((120, yy + 70, 156, yy + 150), fill='#6B4423'); dd.rectangle((W - 156, yy + 70, W - 120, yy + 150), fill='#6B4423')
     for key, x, y in _LSEAT:
-        dd.ellipse((x - 120, y - 120, x + 120, y + 120), fill=_LBG[key])
+        if key != 'cuoi': dd.ellipse((x - 120, y - 120, x + 120, y + 120), fill=_LBG[key])
 
     def draw(t):
         im = st.base(t); im.alpha_composite(desk)
@@ -1846,7 +1960,8 @@ def make_lop(th, out, D):
         who = sg[2]; em, nm, *_ = _LSP[who]; u = t - sg[0]
         talking = cur is not None and cur[2] == who
         bob = 10 * abs(math.sin(t * 11)) if talking else 0
-        M.paste_emoji(im, em if not (who == 'teo' and talking) else '😲', W / 2, cardy - 150 - bob, int(210 * (0.8 + 0.2 * ease_back(u / 0.25))))
+        lg = 0 <= si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9
+        paste_c(im, _avatar(who, 'laugh' if lg else ('wow' if (who == 'teo' and talking) else 'n'), 1 if (talking and int(t * 9) % 2 == 0) else 0), W / 2, cardy - 142 - bob, 0.76 * (0.85 + 0.15 * ease_back(u / 0.25)))
         paste_c(im, sdim[who], W / 2, cardy - 20); paste_c(im, imgs[id(sg)], W / 2, cardy + 140, ease_back(u / 0.25))
         if 'sổ' in sg[3] and who == 'co' and u > 0.4: M.paste_emoji(im, '📒', W - 210, cardy + 235, 90, rot=-10 + 8 * math.sin(t * 12))
         if si >= 0 and si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9: laugh = True
@@ -1854,12 +1969,14 @@ def make_lop(th, out, D):
         for key, x, y in _LSEAT:
             if key in names and key != 'co' and not (key == 'cuoi' and not (si == len(ep['skits']) - 1 and any(s[2] == 'cuoi' and t >= s[0] for s in segs))): paste_c(im, nsm[key], x, y + 150)
             if key == 'cuoi' and not (si == len(ep['skits']) - 1 and any(s[2] == 'cuoi' and t >= s[0] for s in segs)): continue
+            if key == 'cuoi': ImageDraw.Draw(im).ellipse((x - 120, y - 120, x + 120, y + 120), fill=_LBG[key])
             face = _LEXTRA.get(key, _LSP.get(key, ('🙂',))[0])
             act = talking and who == key
             if laugh: face = '😂'
             elif key == 'teo': face = '😴' if not act else '😲'
             yy = y - (28 * abs(math.sin(t * 9)) if (act or laugh) else 4 * math.sin(t * 2 + x))
-            M.paste_emoji(im, face, x, yy, int(215 * (1.2 if act else 1.0)))
+            mo = 'laugh' if laugh else ('sleep' if key == 'teo' and not act else 'wow' if key == 'teo' else 'smirk' if key == 'bin' and not act else 'n')
+            paste_c(im, _avatar(key, mo, 1 if (act and int(t * 9) % 2 == 0) else 0), x, yy - 12, 0.78 * (1.12 if act else 1.0))
             if key == 'teo' and not act: M.paste_emoji(im, '💤', x + 100, yy - 110 - 18 * math.sin(t * 3), 80)
             if act: M.paste_emoji(im, '💬', x + 110, yy - 120, 86)
         if laugh: confetti(im, t - skit_t[si][1], seed=KC + si, n=22)
