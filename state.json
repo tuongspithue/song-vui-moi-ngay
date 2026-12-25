@@ -1,6 +1,6 @@
 {
- "counter": 229,
- "last_time": 1798201934.0584774,
+ "counter": 230,
+ "last_time": 1798237852.4972513,
  "pending": [],
  "history": [
   {
@@ -1034,6 +1034,14 @@
    "post": "1160422583646992",
    "video": "1550210050495465",
    "t": "2026-12-25 12:32"
+  },
+  {
+   "kind": "thi",
+   "id": "thi-baothuc-live+cta",
+   "n": 229,
+   "post": "1160894563599794",
+   "video": "2146024869355716",
+   "t": "2026-12-25 22:30"
   }
  ],
  "board_src": {
@@ -1051,7 +1059,7 @@
   "tienganh": 18,
   "vuatv": 19,
   "cups": 7,
-  "thi": 6,
+  "thi": 7,
   "lop": 3
  },
  "used": {
@@ -1069,7 +1077,8 @@
    "odd-⚽+🏀-🤎+💛-🍿|clone|2+🍿-🥑+🥑|hue|1@4,3,8"
   ],
   "thi": [
-   "thi-nhodai-family"
+   "thi-nhodai-family",
+   "thi-baothuc-live+cta"
   ],
   "dungsai": [
    "ds-153"
