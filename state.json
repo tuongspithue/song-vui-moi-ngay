@@ -1,6 +1,6 @@
 {
- "counter": 228,
- "last_time": 1798190720.1492605,
+ "counter": 229,
+ "last_time": 1798201934.0584774,
  "pending": [],
  "history": [
   {
@@ -1026,6 +1026,14 @@
    "post": "1160268720329045",
    "video": "1111283298652914",
    "t": "2026-12-25 09:25"
+  },
+  {
+   "kind": "lop",
+   "id": "lop-daotriet",
+   "n": 228,
+   "post": "1160422583646992",
+   "video": "1550210050495465",
+   "t": "2026-12-25 12:32"
   }
  ],
  "board_src": {
@@ -1044,12 +1052,13 @@
   "vuatv": 19,
   "cups": 7,
   "thi": 6,
-  "lop": 2
+  "lop": 3
  },
  "used": {
   "lop": [
    "lop-kiemtra",
-   "lop-chiabai"
+   "lop-chiabai",
+   "lop-daotriet"
   ],
   "emoji": [
    "SE05",
