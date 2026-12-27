@@ -51,16 +51,16 @@ ODD_PAIRS = [
 # Lịch tuần 30 bài (từ 9/12): Thứ 2-6 mỗi ngày 4 bài (6:30, 11:45, 16:30, 19:30), Thứ 7 và Chủ nhật mỗi ngày 5 bài (thêm 7:30). Mỗi tuần (theo lượt xem YouTube 9/12): Tìm khác biệt 6, Đuổi hình 5, Vua Tiếng Việt 4, Mèo đố 4, Quy luật 4, 10 giây tiếng Anh 4, Đúng hay Sai 3.
 # Đuổi hình, Tìm khác biệt, tiếng Anh ưu tiên khung 16:30-21:00 (tốt nhất theo thống kê). PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
 WEEK_PLAN = [
-    ['thi', 'quyluat', 'odd', 'emoji', 'lop'],  # Thứ 2
-    ['thi', 'meo', 'emoji', 'odd', 'lop'],  # Thứ 3
-    ['thi', 'vuatv', 'odd', 'emoji', 'lop'],  # Thứ 4
-    ['thi', 'tienganh', 'emoji', 'odd', 'lop'],  # Thứ 5
-    ['thi', 'dungsai', 'odd', 'emoji', 'lop'],  # Thứ 6
-    ['thi', 'cups', 'emoji', 'odd', 'lop'],  # Thứ 7
-    ['thi', 'vuatv', 'odd', 'emoji', 'lop'],  # Chủ nhật
+    ['thi', 'odd', 'emoji'],  # Thứ 2
+    ['lop', 'meo', 'emoji'],  # Thứ 3
+    ['thi', 'odd', 'emoji'],  # Thứ 4
+    ['lop', 'meo', 'emoji'],  # Thứ 5
+    ['thi', 'odd', 'emoji'],  # Thứ 6
+    ['lop', 'odd', 'emoji'],  # Thứ 7
+    ['thi', 'meo', 'emoji'],  # Chủ nhật
 ]
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
-DAY_TIMES = [[(5, 30), (6, 30), (11, 45), (16, 30), (19, 30)]] * 7  # Thứ 2 ... Chủ nhật, giờ Việt Nam
+DAY_TIMES = [[(11, 45), (16, 30), (19, 30)]] * 7  # Thứ 2 ... Chủ nhật, giờ Việt Nam
 KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt', 'cups': 'Tìm mèo dưới ly', 'thi': 'Hội thi AI nhất', 'lop': 'Lớp học nhí nhố'}
 
 
@@ -1696,7 +1696,9 @@ def make_thi(th, out, D):
     cfg = _THI_MODES[mode]; cs = ep['c']; n = len(cs); rng = random.Random(KC * 7 + 3)
     # ---- âm thanh và mốc thời gian
     tr = Track(); tr.put(sfx_whoosh(), 0.0)
-    e = tr.put(say(ep['hook'], CAT_VOICES, 'hk', '+8%', '+22Hz'), 0.25, 'cat'); t_h = e + 0.15
+    _hk = ep['hook']
+    if _cfg_get('thi_teaser', True): _hk = ep['title'].capitalize() + '? Xem đến thí sinh cuối, bất ngờ lắm!'  # móc ngắn, gợi tò mò, giữ người xem đến cuối
+    e = tr.put(say(_hk, CAT_VOICES, 'hk', '+8%', '+22Hz'), 0.25, 'cat'); t_h = e + 0.15
     tr.put(sfx_riser(0.5), t_h - 0.1); tr.put(sfx_bonk(), t_h + 0.4)
     segs = []; t = t_h + 0.95
     for i, cn in enumerate(cs):
@@ -1944,6 +1946,8 @@ def make_lop(th, out, D):
     if not _LOP: _LOP.extend(json.load(open(os.path.join(M.ROOT, 'data', 'lop.json'), encoding='utf8')))
     rid = os.environ.get('RID') or D.get('rid')
     ep = next((e for e in _LOP if rid and e['id'] == str(rid).strip()), None) or _LOP[fresh_idx('lop', [(e['id'],) for e in _LOP], KC, ['lop-%s' % e['id'] for e in _LOP], D)]
+    _mx = int(_cfg_get('lop_max_skits', 0) or 0)
+    if _mx and len(ep['skits']) > _mx: ep = dict(ep); ep['skits'] = ep['skits'][:_mx - 1] + [ep['skits'][-1]]  # gọn lại: giữ chân người xem (video ngắn giữ chân tốt hơn)
     tr = Track(); tr.put(sfx_whoosh(), 0.0)
     segs = []  # (t0, t1, who, text, skit)
 

@@ -1,7 +1,6 @@
 name: cau-hoi-tuan
 on:
-  schedule:
-    - cron: '15 1 * * 0'   # 08:15 sáng Chủ nhật (giờ Việt Nam)
+  # schedule tạm tắt 28/12 (video tuần giữ chân chỉ 4%): cron '15 1 * * 0'
   workflow_dispatch:
 permissions:
   actions: write

@@ -7,17 +7,17 @@
  *  Lịch tuần 30 tin: Thứ 2-6 mỗi ngày 4 tin, Thứ 7 và Chủ nhật mỗi ngày 5 tin. 7 loạt (Tìm emoji khác biệt, 10 giây tiếng Anh, Mèo đố, Quy luật nào đây, Đúng hay sai, Đuổi hình bắt chữ, Vua Tiếng Việt) xoay vòng liên tục theo thứ tự tin. Mỗi tin cũng được đăng vào Tin (Story). */
 var CFG = {
   GH_REPO: 'tuongspithue/song-vui-moi-ngay',
-  WEEKDAY_TIMES: [[5, 30], [6, 30], [11, 45], [16, 30], [19, 30]],            // Thứ 2-6: 5 tin (5:30 là Hội thi)
-  WEEKEND_TIMES: [[5, 30], [6, 30], [11, 45], [16, 30], [19, 30]],            // Thứ 7, Chủ nhật: 5 tin
+  WEEKDAY_TIMES: [[11, 45], [16, 30], [19, 30]],            // 3 tin/ngày (giữ 4 loạt hiệu quả nhất)
+  WEEKEND_TIMES: [[11, 45], [16, 30], [19, 30]],
   WEEK_PLAN: [
-    ['thi', 'quyluat', 'odd', 'emoji', 'lop'],
-    ['thi', 'meo', 'emoji', 'odd', 'lop'],
-    ['thi', 'vuatv', 'odd', 'emoji', 'lop'],
-    ['thi', 'tienganh', 'emoji', 'odd', 'lop'],
-    ['thi', 'dungsai', 'odd', 'emoji', 'lop'],
-    ['thi', 'cups', 'emoji', 'odd', 'lop'],
-    ['thi', 'vuatv', 'odd', 'emoji', 'lop']
-  ],   // 35 tin/tuần (5 tin/ngày: Hội thi, Tìm emoji, Đuổi hình, Lớp học mỗi ngày; 1 khung xoay các loạt còn lại), Thứ 2 ... Chủ nhật (khớp reel/show.py)
+    ['thi', 'odd', 'emoji'],
+    ['lop', 'meo', 'emoji'],
+    ['thi', 'odd', 'emoji'],
+    ['lop', 'meo', 'emoji'],
+    ['thi', 'odd', 'emoji'],
+    ['lop', 'odd', 'emoji'],
+    ['thi', 'meo', 'emoji']
+  ],   // 21 tin/tuần (3 tin/ngày), Thứ 2 ... Chủ nhật (khớp reel/show.py)
   EPOCH: '2026-11-23',                    // một ngày Thứ Hai
   THINK: 8,                               // số giây cho người xem suy nghĩ (4-12)
   EVENT: 'dang_tin'
