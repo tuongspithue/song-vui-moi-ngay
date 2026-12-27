@@ -206,40 +206,6 @@
   "ask": "Chuyện ngủ gục buồn cười nhất của bạn là gì?"
  },
  {
-  "id": "quenbai",
-  "mode": "class",
-  "title": "AI HAY QUÊN NHẤT LỚP",
-  "hook": "Hội thi hay quên nhất lớp! Hôm nay ai sẽ quên nhiều nhất?",
-  "c": [
-   {
-    "label": "BẠN A",
-    "scene": "🎒 📕 😅",
-    "show": "Quên mang sách!",
-    "line": "Bạn thứ nhất đến lớp mà quên mang sách, tay không bước vào, rất tự tin. Cả lớp trầm trồ!",
-    "bot": "No book today!"
-   },
-   {
-    "label": "BẠN B",
-    "scene": "🖊️ 📓 😬",
-    "show": "Quên cả bút lẫn vở!",
-    "line": "Bạn thứ hai quên luôn bút và vở, còn hỏi mượn cô giáo cây bút. Ban giám khảo ngớ người!",
-    "bot": "No pen, no notebook!"
-   },
-   {
-    "label": "BẠN C",
-    "scene": "📱 🎒 🙂",
-    "show": "Quên hết, nhưng nhớ điện thoại!",
-    "line": "Cuối cùng là bạn thứ ba. Bạn quên sách, quên vở, quên cả làm bài, nhưng điện thoại thì sạc đầy và nhớ mang theo!",
-    "bot": ""
-   }
-  ],
-  "final": "Không cần thi tiếp! Huy chương hay quên thuộc về bạn thứ ba, vì bạn chỉ quên đúng những thứ cần nhớ!",
-  "winner": "BẠN C VÔ ĐỊCH!",
-  "bot_end": "Phone fully charged!",
-  "tags": "#HoiThi #LopHoc #Hai",
-  "ask": "Bạn từng quên gì ngớ ngẩn nhất? Kể nhanh nào!"
- },
- {
   "id": "nhakien",
   "mode": "family",
   "title": "AI KIÊN NHẪN NHẤT NHÀ",
@@ -716,40 +682,6 @@
   "ask": "Cái lần bạn bị bắt gặp chép bài là khi nào? Thú nhận đi!"
  },
  {
-  "id": "noichuyen",
-  "mode": "class",
-  "title": "AI NÓI CHUYỆN RIÊNG GIỎI NHẤT LỚP",
-  "hook": "Hội thi nói chuyện riêng giỏi nhất lớp đã bắt đầu! Hôm nay ai sẽ nói cả tiết mà cô không nghe thấy?",
-  "c": [
-   {
-    "label": "BÀN 1",
-    "scene": "🤐 👄 💬",
-    "show": "Nói chuyện mà môi không hề mấp máy!",
-    "line": "Đầu tiên là Bàn Một. Hai bạn nói chuyện suốt cả tiết mà môi không hề nhúc nhích, như hai bạn bụng ngữ đang diễn xiếc!",
-    "bot": "Ventriloquists!"
-   },
-   {
-    "label": "BÀN 2",
-    "scene": "📃 ✈️ 🤭",
-    "show": "Chuyền giấy qua bảy bàn đến đúng người!",
-    "line": "Tiếp theo là Bàn Hai. Bạn ấy gấp mảnh giấy thành máy bay, chuyền qua bảy bàn, vòng qua đầu cô giáo mà đến đúng người nhận!",
-    "bot": "Paper mail service!"
-   },
-   {
-    "label": "BẠN CUỐI LỚP",
-    "scene": "🤫 😶 🗣️",
-    "show": "Cô quay lại, cả lớp im, mình bạn nói tiếp!",
-    "line": "Cuối cùng là bạn cuối lớp. Cô giáo vừa quay lại, cả lớp im phăng phắc, chỉ mình bạn ấy vẫn say sưa kể chuyện rồi hỏi: ủa sao mọi người im hết vậy?",
-    "bot": ""
-   }
-  ],
-  "final": "Cả lớp im lặng nghe bạn kể trọn vẹn câu chuyện! Huy chương vàng thuộc về bạn cuối lớp, ban giám khảo xin phép nộp phạt đứng góc lớp!",
-  "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
-  "bot_end": "Everyone stopped. Except him!",
-  "tags": "#HoiThi #NoiChuyen #Hai",
-  "ask": "Chuyện bạn hay nói nhất trong giờ học là gì? Bình luận nhé!"
- },
- {
   "id": "dentruong",
   "mode": "class",
   "title": "AI ĐẾN TRƯỜNG MUỘN SÁNG TẠO NHẤT",
@@ -852,40 +784,6 @@
   "ask": "Bạn từng giấu thứ gì ở trường mà không bị phát hiện?"
  },
  {
-  "id": "hocbai",
-  "mode": "class",
-  "title": "AI HỌC BÀI NƯỚC RÚT NHẤT LỚP",
-  "hook": "Hội thi học bài nước rút nhất lớp, chính thức bắt đầu! Còn năm phút nữa là kiểm tra, ai sẽ nhớ nhiều nhất?",
-  "c": [
-   {
-    "label": "TỔ 1",
-    "scene": "📖 ⏰ 💨",
-    "show": "Đọc hết một chương trong mười phút ra chơi!",
-    "line": "Đầu tiên là Tổ Một. Chỉ trong mười phút ra chơi, bạn ấy đọc hết cả một chương dài, lật sách nhanh đến mức sách bốc khói!",
-    "bot": "Speed reader!"
-   },
-   {
-    "label": "TỔ 2",
-    "scene": "🧠 ✏️ 😵",
-    "show": "Học thuộc cả bài trong lúc cô phát đề!",
-    "line": "Tiếp theo là Tổ Hai. Trong lúc cô đi phát đề, bạn ấy học thuộc luôn cả bài, miệng lẩm bẩm không ngừng, nhìn như đang niệm thần chú!",
-    "bot": "Last minute genius!"
-   },
-   {
-    "label": "BẠN CUỐI LỚP",
-    "scene": "📕 😳 ❓",
-    "show": "Mở sách ra mới biết kiểm tra chương năm!",
-    "line": "Cuối cùng là bạn cuối lớp. Bạn ấy mở sách ra, thì thầm: chương năm hả? Hóa ra là có chương năm, nhưng bạn ấy mới học tới chương hai!",
-    "bot": ""
-   }
-  ],
-  "final": "Bạn ấy nhìn đề, nhìn cô, nhìn trần nhà rồi mỉm cười tự tin: câu nào cũng viết đáp án khác nhau! Huy chương vàng thuộc về bạn cuối lớp!",
-  "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
-  "bot_end": "Chapter five? There is a chapter five?",
-  "tags": "#HoiThi #HocBai #Hai",
-  "ask": "Bạn học bài nước rút lần nào đáng nhớ nhất? Kể nhanh nào!"
- },
- {
   "id": "lixi",
   "mode": "family",
   "title": "AI LÌ XÌ HÀO PHÓNG NHẤT NHÀ",
@@ -918,40 +816,6 @@
   "bot_end": "Grandma is the real bank!",
   "tags": "#HoiThi #LiXi #Hai",
   "ask": "Lì xì nào làm bạn nhớ nhất? Kể cho Mèo nghe nhé!"
- },
- {
-  "id": "giauan",
-  "mode": "family",
-  "title": "AI GIẤU ĐỒ ĂN VẶT KỸ NHẤT NHÀ",
-  "hook": "Hội thi giấu đồ ăn vặt kỹ nhất nhà, chính thức bắt đầu! Ai sẽ giấu mà không ai tìm ra?",
-  "c": [
-   {
-    "label": "CON",
-    "scene": "🍪 👟 🤭",
-    "show": "Giấu bánh quy trong đôi giày!",
-    "line": "Đầu tiên là bạn nhỏ. Bạn ấy giấu gói bánh quy trong đôi giày để ở góc tủ, không ai ngờ, vì cả nhà đều nghĩ giày thì chỉ để đi!",
-    "bot": "Smelly but safe!"
-   },
-   {
-    "label": "BA",
-    "scene": "🥜 🧰 🤫",
-    "show": "Giấu hạt dưa trong thùng dụng cụ!",
-    "line": "Tiếp theo là ba. Ba giấu gói hạt dưa trong thùng dụng cụ sửa xe, bên cạnh chiếc cờ lê, vì biết chắc mẹ sẽ không bao giờ mở ra!",
-    "bot": "Tool box snack bar!"
-   },
-   {
-    "label": "MẸ",
-    "scene": "🍫 🧹 🕵️",
-    "show": "Giấu socola kỹ quá, ba tháng sau tự không nhớ!",
-    "line": "Cuối cùng là mẹ. Mẹ giấu thanh socola sâu trong ngăn tủ cuối cùng, kỹ đến mức ba tháng sau mẹ tự tìm cũng không ra, đến khi thấy thì đã hết hạn!",
-    "bot": ""
-   }
-  ],
-  "final": "Giấu giỏi đến mức chính chủ cũng bị lừa! Huy chương vàng thuộc về mẹ, ban giám khảo xin phép đi lục tủ!",
-  "winner": "MẸ VÔ ĐỊCH!",
-  "bot_end": "Even mom forgot it!",
-  "tags": "#HoiThi #GiauAn #Hai",
-  "ask": "Bạn giấu đồ ăn vặt ở đâu trong nhà? Khai thật đi!"
  },
  {
   "id": "thamtu",
@@ -1088,142 +952,6 @@
   "bot_end": "He eats like a king!",
   "tags": "#HoiThi #MiGoi #Hai",
   "ask": "Món mì gói sáng tạo nhất bạn từng ăn là gì? Kể nhanh nào!"
- },
- {
-  "id": "ketxe",
-  "mode": "live",
-  "title": "AI CHỊU KẸT XE GIỎI NHẤT",
-  "hook": "Trực tiếp giờ tan tầm! Hội thi chịu kẹt xe, bắt đầu!",
-  "c": [
-   {
-    "label": "TÀI XẾ 1",
-    "scene": "🚗 🎶 🎤",
-    "show": "Hát hết cả album trong lúc kẹt xe!",
-    "line": "Tài xế thứ nhất kẹt xe ba tiếng, mở nhạc hát hết cả album, còn tặng thêm màn đệm bằng còi xe. Xe bên cạnh cũng vỗ tay.",
-    "bot": "Traffic concert!"
-   },
-   {
-    "label": "TÀI XẾ 2",
-    "scene": "🚗 🍜 🥤",
-    "show": "Ăn trưa, uống trà sữa ngay trên xe!",
-    "line": "Tài xế thứ hai kẹt xe bốn tiếng, ăn trưa, uống trà sữa, rồi ngủ một giấc trên ghế lái. Tỉnh dậy xe phía trước chỉ nhúc nhích được một mét.",
-    "bot": "Lunch in traffic!"
-   },
-   {
-    "label": "NGƯỜI ĐI BỘ",
-    "scene": "🚶 🛵 😎",
-    "show": "Đi bộ vượt qua cả dòng xe!",
-    "line": "Cuối cùng là một chú đi bộ. Chú đi qua tài xế thứ nhất, đi qua tài xế thứ hai, đến nơi trước cả hai, còn quay lại vẫy tay chào rất lịch sự.",
-    "bot": ""
-   }
-  ],
-  "final": "Kẹt xe giỏi mấy cũng không bằng đi bộ! Huy chương thuộc về chú đi bộ, hai tài xế xin phép bỏ xe chạy theo!",
-  "winner": "CHÚ ĐI BỘ VÔ ĐỊCH!",
-  "bot_end": "He walked faster than cars!",
-  "tags": "#HoiThi #KetXe #Hai",
-  "ask": "Bạn từng kẹt xe lâu nhất bao nhiêu phút? Bình luận số nhé!"
- },
- {
-  "id": "baothuc",
-  "mode": "live",
-  "title": "AI DẬY SỚM GIỎI NHẤT",
-  "hook": "Trực tiếp lúc năm giờ sáng! Hội thi dậy sớm, bắt đầu!",
-  "c": [
-   {
-    "label": "NGƯỜI 1",
-    "scene": "⏰ 5️⃣ 😴",
-    "show": "Cài năm cái báo thức, tắt cả năm!",
-    "line": "Thí sinh thứ nhất cài năm cái báo thức, mỗi cái cách nhau một phút. Cả năm cái đều reo, cả năm cái đều bị tắt, mà người vẫn ngủ ngon lành.",
-    "bot": "Five alarms, zero wake!"
-   },
-   {
-    "label": "NGƯỜI 2",
-    "scene": "🎺 🥁 🛌",
-    "show": "Báo thức là cả dàn nhạc giao hưởng!",
-    "line": "Thí sinh thứ hai cài bản giao hưởng lớn nhất lịch sử làm báo thức. Hàng xóm dậy hết, chỉ mình thí sinh trở mình nói: nhạc hay quá, ru ngủ ghê.",
-    "bot": "Even the neighbors woke!"
-   },
-   {
-    "label": "NGƯỜI 3",
-    "scene": "🌅 😎 🐓",
-    "show": "Dậy lúc năm giờ, không cần báo thức!",
-    "line": "Cuối cùng là một anh thức dậy đúng năm giờ, không báo thức, không ai gọi. Cả khán đài nín thở. Anh mỉm cười: hôm nay là ngày đi chơi!",
-    "bot": ""
-   }
-  ],
-  "final": "Hóa ra ai cũng dậy sớm được, chỉ cần đúng ngày đi chơi! Huy chương thuộc về người thứ ba, ban giám khảo xin phép đặt báo thức đi chơi!",
-  "winner": "NGƯỜI THỨ BA VÔ ĐỊCH!",
-  "bot_end": "Alarm needs a holiday!",
-  "tags": "#HoiThi #DaySom #Hai",
-  "ask": "Hôm nào bạn dậy sớm tự nhiên nhất? Bình luận nhé!"
- },
- {
-  "id": "sieuthi",
-  "mode": "live",
-  "title": "AI ĐI SIÊU THỊ KHÔNG PHÁ SẢN",
-  "hook": "Trực tiếp từ siêu thị! Hội thi đi chợ không lố ngân sách, bắt đầu!",
-  "c": [
-   {
-    "label": "MẸ",
-    "scene": "📝 🛒 ✅",
-    "show": "Mua đúng ba món trong danh sách!",
-    "line": "Thí sinh thứ nhất là mẹ. Mẹ cầm tờ danh sách ba món, đi thẳng đến kệ, lấy đúng ba món rồi ra quầy tính tiền. Cả siêu thị im lặng vì quá kỷ luật.",
-    "bot": "Perfect list!"
-   },
-   {
-    "label": "BA",
-    "scene": "🛒 🍿 🎁",
-    "show": "Đi mua mắm, về với cả giỏ khuyến mãi!",
-    "line": "Thí sinh thứ hai là ba. Ba vào mua một chai nước mắm, đi qua quầy khuyến mãi, và ra về với hai mươi ba món, trong đó có một cái nồi hấp cỡ bự.",
-    "bot": "He forgot the fish sauce!"
-   },
-   {
-    "label": "CON",
-    "scene": "🧒 🍬 😭",
-    "show": "Khóc đúng một giọt, bắt mẹ mua kẹo!",
-    "line": "Cuối cùng là bạn nhỏ. Bạn đứng trước kệ kẹo, nhìn mẹ, rơi đúng một giọt nước mắt. Mẹ thở dài, lấy kẹo, bỏ vào giỏ, còn nói: lần này thôi nhé!",
-    "bot": ""
-   }
-  ],
-  "final": "Mẹ lập danh sách, ba phá danh sách, nhưng con mới phá luôn kế hoạch của mẹ! Huy chương thuộc về bạn nhỏ!",
-  "winner": "BẠN NHỎ VÔ ĐỊCH!",
-  "bot_end": "One tear, one candy!",
-  "tags": "#HoiThi #SieuThi #Hai",
-  "ask": "Món bạn hay lỡ mua ngoài danh sách là gì? Bình luận thật lòng nhé!"
- },
- {
-  "id": "cupdien",
-  "mode": "live",
-  "title": "AI CHỊU CÚP ĐIỆN GIỎI NHẤT",
-  "hook": "Trực tiếp giữa đêm tối! Hội thi chịu cúp điện, bắt đầu!",
-  "c": [
-   {
-    "label": "BA",
-    "scene": "🔦 😤 🦟",
-    "show": "Rọi đèn pin đánh muỗi trong bóng tối!",
-    "line": "Thí sinh thứ nhất là ba. Ba cầm đèn pin trong tay này, vợt muỗi tay kia, săn lùng muỗi suốt một tiếng. Bóng ba in lên tường như một chiến binh.",
-    "bot": "Mosquito war!"
-   },
-   {
-    "label": "CON",
-    "scene": "📱 😱 🔋",
-    "show": "Pin điện thoại còn hai phần trăm, hoảng loạn!",
-    "line": "Thí sinh thứ hai là bạn nhỏ. Điện thoại còn hai phần trăm, bạn ôm khư khư như ôm con, thì thầm: con xin lỗi, con không sạc kịp.",
-    "bot": "Poor little phone!"
-   },
-   {
-    "label": "CẢ XÓM",
-    "scene": "🍉 🌙 😆",
-    "show": "Cả xóm ra hiên ngồi ăn dưa hấu, kể chuyện!",
-    "line": "Cuối cùng là cả xóm. Điện tắt, mọi người kéo ra hiên ngồi, chia dưa hấu, kể chuyện cũ. Có người nói: ước gì cúp điện thêm tí nữa!",
-    "bot": ""
-   }
-  ],
-  "final": "Điện tắt nhưng tình hàng xóm bật sáng! Huy chương thuộc về cả xóm, ban giám khảo xin phép mang dưa hấu qua!",
-  "winner": "CẢ XÓM VÔ ĐỊCH!",
-  "bot_end": "Power out, joy on!",
-  "tags": "#HoiThi #CupDien #Hai",
-  "ask": "Cúp điện lần nào vui nhất của nhà bạn? Kể nhé!"
  },
  {
   "id": "lieuan",
