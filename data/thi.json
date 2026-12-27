@@ -33,7 +33,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "He hung up on his wife! Run!",
   "tags": "#HoiThi #AiLieuNhat #Hai",
-  "ask": "Bạn còn biết ai liều hơn nữa không? Kể cho Mèo nghe!"
+  "ask": "Bạn còn biết ai liều hơn nữa không?"
  },
  {
   "id": "nong",
@@ -67,7 +67,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "It is forty degrees and he says it is cool!",
   "tags": "#HoiThi #ChiuNong #Hai",
-  "ask": "Chỗ bạn nóng nhất là ở đâu? Bình luận nhé!"
+  "ask": "Chỗ bạn nóng nhất là ở đâu?"
  },
  {
   "id": "kiennhan",
@@ -169,7 +169,7 @@
   "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
   "bot_end": "Blank paper, full of thoughts!",
   "tags": "#HoiThi #LopHoc #Hai",
-  "ask": "Bạn lười nhất lớp ở chuyện gì? Thú nhận đi!"
+  "ask": "Bạn lười nhất lớp ở chuyện gì?"
  },
  {
   "id": "nguloop",
@@ -237,7 +237,7 @@
   "winner": "MẸ VÔ ĐỊCH!",
   "bot_end": "Mom waits forever. Go clean your room!",
   "tags": "#HoiThi #GiaDinh #Hai",
-  "ask": "Nhà bạn ai kiên nhẫn nhất? Gắn thẻ người đó!"
+  "ask": "Nhà bạn ai kiên nhẫn nhất?"
  },
  {
   "id": "timdo",
@@ -305,7 +305,7 @@
   "winner": "MẸ VÔ ĐỊCH!",
   "bot_end": "Mom remembers everything!",
   "tags": "#HoiThi #GiaDinh #Hai",
-  "ask": "Nhà bạn ai nhớ dai nhất? Gắn thẻ ngay!"
+  "ask": "Nhà bạn ai nhớ dai nhất?"
  },
  {
   "id": "ancay",
@@ -339,7 +339,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Ten chilies! Little spicy, he says!",
   "tags": "#HoiThi #AnCay #Hai",
-  "ask": "Bạn ăn cay được mấy phần? Bình luận từ 1 đến 10!"
+  "ask": "Bạn ăn cay được mấy phần?"
  },
  {
   "id": "thuckhuya",
@@ -373,7 +373,7 @@
   "winner": "HỌC SINH VÔ ĐỊCH!",
   "bot_end": "Going to bed early... at three AM!",
   "tags": "#HoiThi #ThucKhuya #Hai",
-  "ask": "Bạn thức khuya để làm gì? Thật lòng nhé!"
+  "ask": "Bạn thức khuya để làm gì?"
  },
  {
   "id": "quaduong",
@@ -441,7 +441,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Five minutes means one hour!",
   "tags": "#HoiThi #ChinhXac #Hai",
-  "ask": "Câu hẹn giờ của bạn bè bạn trễ nhất là bao lâu? Bình luận nhé!"
+  "ask": "Câu hẹn giờ của bạn bè bạn trễ nhất là bao lâu?"
  },
  {
   "id": "chongnang",
@@ -475,7 +475,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Is he a ninja? Run!",
   "tags": "#HoiThi #ChongNang #Hai",
-  "ask": "Bạn chống nắng kín đến cỡ nào? Chấm điểm từ 1 đến 10 nhé!"
+  "ask": "Bạn chống nắng kín đến cỡ nào?"
  },
  {
   "id": "damphan",
@@ -509,7 +509,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Free onions! The real winner!",
   "tags": "#HoiThi #TraGia #Hai",
-  "ask": "Chiêu trả giá thần thánh của bạn là gì? Chia sẻ ngay!"
+  "ask": "Chiêu trả giá thần thánh của bạn là gì?"
  },
  {
   "id": "songsot",
@@ -543,7 +543,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "He survived without wifi! Legend!",
   "tags": "#HoiThi #SongSot #Hai",
-  "ask": "Bạn trụ được bao lâu khi mất wifi? Bình luận số phút nhé!"
+  "ask": "Bạn trụ được bao lâu khi mất wifi?"
  },
  {
   "id": "nhanh",
@@ -577,7 +577,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Honk! Under one second!",
   "tags": "#HoiThi #Nhanh #Hai",
-  "ask": "Bạn từng bị bấm còi nhanh nhất là khi nào? Kể nhé!"
+  "ask": "Bạn từng bị bấm còi nhanh nhất là khi nào?"
  },
  {
   "id": "tintuc",
@@ -611,7 +611,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "The neighbor network is unbeatable!",
   "tags": "#HoiThi #TinTuc #Hai",
-  "ask": "Chuyện đồn nhanh nhất ở xóm bạn là gì? Bình luận nhẹ thôi nhé!"
+  "ask": "Chuyện đồn nhanh nhất ở xóm bạn là gì?"
  },
  {
   "id": "hieukhach",
@@ -645,7 +645,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Please, I am full!",
   "tags": "#HoiThi #HieuKhach #Hai",
-  "ask": "Bạn từng bị ép ăn thêm mấy bát? Bình luận số bát nhé!"
+  "ask": "Bạn từng bị ép ăn thêm mấy bát?"
  },
  {
   "id": "chepbai",
@@ -679,7 +679,7 @@
   "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
   "bot_end": "He copied the name too! Genius!",
   "tags": "#HoiThi #ChepBai #Hai",
-  "ask": "Cái lần bạn bị bắt gặp chép bài là khi nào? Thú nhận đi!"
+  "ask": "Cái lần bạn bị bắt gặp chép bài là khi nào?"
  },
  {
   "id": "dentruong",
@@ -713,7 +713,7 @@
   "winner": "BẠN CUỐI LỚP VÔ ĐỊCH!",
   "bot_end": "Too early! The gate is closed!",
   "tags": "#HoiThi #DiMuon #Hai",
-  "ask": "Lý do đi trễ lầy nhất của bạn là gì? Kể cho cả nhà cười!"
+  "ask": "Lý do đi trễ lầy nhất của bạn là gì?"
  },
  {
   "id": "giavo",
@@ -815,7 +815,7 @@
   "winner": "BÀ NGOẠI VÔ ĐỊCH!",
   "bot_end": "Grandma is the real bank!",
   "tags": "#HoiThi #LiXi #Hai",
-  "ask": "Lì xì nào làm bạn nhớ nhất? Kể cho Mèo nghe nhé!"
+  "ask": "Lì xì nào làm bạn nhớ nhất?"
  },
  {
   "id": "thamtu",
@@ -849,7 +849,7 @@
   "winner": "MẸ VÔ ĐỊCH!",
   "bot_end": "Mom has super hearing!",
   "tags": "#HoiThi #ThamTu #Hai",
-  "ask": "Bạn từng bị mẹ bắt quả tang ăn vụng chưa? Kể đi!"
+  "ask": "Bạn từng bị mẹ bắt quả tang ăn vụng chưa?"
  },
  {
   "id": "videocall",
@@ -883,7 +883,7 @@
   "winner": "BA VÔ ĐỊCH!",
   "bot_end": "Unmute, Dad!",
   "tags": "#HoiThi #VideoCall #Hai",
-  "ask": "Người nhà bạn gọi video lỗi nhất là ai? Gắn thẻ nhé!"
+  "ask": "Người nhà bạn gọi video lỗi nhất là ai?"
  },
  {
   "id": "dondep",
@@ -985,7 +985,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "He lied bravely!",
   "tags": "#HoiThi #LieuAn #Hai",
-  "ask": "Món mẹ nấu bạn từng khen dù không ngon là gì? Thú nhận đi!"
+  "ask": "Món mẹ nấu bạn từng khen dù không ngon là gì?"
  },
  {
   "id": "lieunoi",
@@ -1019,7 +1019,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "He said the soup is salty! Run!",
   "tags": "#HoiThi #LieuNoi #Hai",
-  "ask": "Câu nói thật nào khiến bạn hối hận nhất? Thú nhận đi!"
+  "ask": "Câu nói thật nào khiến bạn hối hận nhất?"
  },
  {
   "id": "lieunhan",
@@ -1087,7 +1087,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "The cabinet strikes back!",
   "tags": "#HoiThi #LieuMoTu #Hai",
-  "ask": "Cái tủ nào ở nhà bạn không ai dám mở? Bình luận nhé!"
+  "ask": "Cái tủ nào ở nhà bạn không ai dám mở?"
  },
  {
   "id": "lieuhua",
@@ -1121,7 +1121,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Dad promised and slept!",
   "tags": "#HoiThi #LieuHua #Hai",
-  "ask": "Lời hứa nào của ba mẹ bạn chưa thực hiện nổi? Bình luận!"
+  "ask": "Lời hứa nào của ba mẹ bạn chưa thực hiện nổi?"
  },
  {
   "id": "lieucat",
@@ -1155,7 +1155,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "He trusted the barber! Brave!",
   "tags": "#HoiThi #LieuCatToc #Hai",
-  "ask": "Lần cắt tóc hỏng nhất của bạn thế nào? Kể cho Mèo nghe!"
+  "ask": "Lần cắt tóc hỏng nhất của bạn thế nào?"
  },
  {
   "id": "lieumua",
@@ -1223,7 +1223,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "One percent battery! Legend!",
   "tags": "#HoiThi #LieuDiXa #Hai",
-  "ask": "Bạn từng bị hết pin ở nơi xa lạ chưa? Kể chuyện đó đi!"
+  "ask": "Bạn từng bị hết pin ở nơi xa lạ chưa?"
  },
  {
   "id": "giantra",
@@ -1257,7 +1257,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Five people paid three times!",
   "tags": "#HoiThi #GianhTraTien #Hai",
-  "ask": "Bạn từng giành trả tiền thắng hay thua? Bình luận nhé!"
+  "ask": "Bạn từng giành trả tiền thắng hay thua?"
  },
  {
   "id": "xinloi",
@@ -1291,7 +1291,7 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Not okay at all!",
   "tags": "#HoiThi #XinLoi #Hai",
-  "ask": "Câu nói nào của mẹ khiến bạn sợ nhất? Bình luận nhé!"
+  "ask": "Câu nói nào của mẹ khiến bạn sợ nhất?"
  },
  {
   "id": "hopdai",
@@ -1325,7 +1325,7 @@
   "winner": "NHÂN VIÊN VÔ ĐỊCH!",
   "bot_end": "Camera off, genius on!",
   "tags": "#HoiThi #HopDai #Hai",
-  "ask": "Cuộc họp nào của bạn đáng lẽ chỉ cần một cái email? Kể nhé!"
+  "ask": "Cuộc họp nào của bạn đáng lẽ chỉ cần một cái email?"
  },
  {
   "id": "chupanh",
@@ -1359,7 +1359,7 @@
   "winner": "MẸ VÔ ĐỊCH!",
   "bot_end": "200 photos, one winner!",
   "tags": "#HoiThi #ChupAnh #Hai",
-  "ask": "Bức ảnh gia đình nào của nhà bạn buồn cười nhất? Kể nhé!"
+  "ask": "Bức ảnh gia đình nào của nhà bạn buồn cười nhất?"
  },
  {
   "id": "xinvs",
@@ -1393,7 +1393,7 @@
   "winner": "BẠN C VÔ ĐỊCH!",
   "bot_end": "Honest and unlucky!",
   "tags": "#HoiThi #XinVeSinh #Hai",
-  "ask": "Lý do xin ra khỏi lớp lầy nhất của bạn là gì? Thú nhận đi!"
+  "ask": "Lý do xin ra khỏi lớp lầy nhất của bạn là gì?"
  },
  {
   "id": "tutin",
@@ -1427,6 +1427,6 @@
   "winner": "VIỆT NAM VÔ ĐỊCH!",
   "bot_end": "Encore! Please no!",
   "tags": "#HoiThi #TuTin #Hai",
-  "ask": "Bài karaoke bạn tự tin nhất là bài nào? Bình luận nhé!"
+  "ask": "Bài karaoke bạn tự tin nhất là bài nào?"
  }
 ]

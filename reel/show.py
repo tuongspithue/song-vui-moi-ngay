@@ -1674,6 +1674,32 @@ def _wrap_img(text, size, fg, maxw=860, lines=3, weight=None):
     return im
 
 
+def _karaoke(text, size, maxw=860, lines=4, weight=None):
+    """Phụ đề từng từ (karaoke): trả về (danh sách ảnh, mốc thời gian tương đối 0..1 của từng từ). Từ đang đọc màu vàng, từ chưa đọc mờ hơn."""
+    f = M.font(M.TAGFONT, size, weight); words = text.split(); rows, cur = [], []
+    for w_ in words:
+        t_ = ' '.join(cur + [w_])
+        if cur and f.getlength(t_) > maxw: rows.append(cur); cur = [w_]
+        else: cur.append(w_)
+    rows.append(cur)
+    if len(rows) > lines: return _karaoke(text, size - 6, maxw, lines, weight)
+    a, ds = f.getmetrics(); lh = int((a + ds) * 1.1); W_, H_ = maxw + 40, lh * len(rows) + 24; sp = f.getlength(' ')
+    pos = []
+    for ri, r_ in enumerate(rows):
+        tw = sum(f.getlength(w_) for w_ in r_) + sp * (len(r_) - 1); x = (W_ - tw) / 2
+        for w_ in r_: pos.append((w_, x, 8 + ri * lh)); x += f.getlength(w_) + sp
+    imgs = []
+    for cur_i in range(len(pos)):
+        im = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for i, (w_, x, y) in enumerate(pos):
+            col = (255, 224, 102, 255) if i == cur_i else (255, 255, 255, 255) if i < cur_i else (255, 255, 255, 165)
+            d.text((x, y), w_, font=f, fill=col, stroke_width=4, stroke_fill=(20, 20, 40, 255))
+        imgs.append(im)
+    wt = [len(w_) + 1 for w_, _, _ in pos]; tot = float(sum(wt)); acc = 0; marks = []
+    for x in wt: marks.append(acc / tot); acc += x
+    return imgs, marks
+
+
 _JCOL = ['#E03131', '#1C7ED6', '#2F9E44', '#F59F00', '#AE3EC9', '#0CA678', '#F06595']
 _JBG = ['#FFE3E3', '#D0EBFF', '#D3F9D8', '#FFF3BF', '#F3D9FA', '#C3FAE8', '#FFDEEB']
 
@@ -1969,12 +1995,12 @@ def make_lop(th, out, D):
     tq = t; e = speak('co', ep['ask'], tq, 'ask'); segs.append((tq, e, 'co', ep['ask'], 99)); tr.put(sfx_win(), e - 0.5); total = e + 1.5
     tr.put(music.calm_bgm(total, tr.speak, seed=KC + 9), 0.0)
     audio, env = tr.mix(total)
-    st = Stage(th, ep['title'], '🏫', total, env, tr.speak, char_y=1700, char_size=230)
+    st = Stage(th, ep['title'].split(': ', 1)[-1], '🏫', total, env, tr.speak, char_y=1700, char_size=230)  # thanh tiêu đề chỉ ghi tên tập, tên loạt đã có ở nhãn bên dưới
     card = _thi_card('class'); tags = [pill(sk['tag'], 46, '#E8590C', '#FFFFFF') for sk in ep['skits']] + [pill('LỚP HỌC NHÍ NHỐ', 50, '#E03131', '#FFFFFF', '🏫')]
     names = {k: pill(v[1], 36, '#FFFFFF', '#1B1B2F') for k, v in _LSP.items()}
     sdim = {k: pill(v[1], 34, _SPC[k], '#FFFFFF') for k, v in _LSP.items()}
     nsm = {k: pill(v[1], 28, '#FFFFFF', '#1B1B2F') for k, v in _LSP.items()}
-    imgs = {id(s): _wrap_img(s[3], 54, '#FFFFFF', 860, 4, 800) for s in segs}
+    imgs = {id(s): _karaoke(s[3], 54, 860, 4, 800) for s in segs}
     cardy = 650; desk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(desk)
     for yy in (1290, 1650):
         dd.rounded_rectangle((50, yy, W - 50, yy + 70), 22, fill='#B07A42'); dd.rounded_rectangle((50, yy, W - 50, yy + 18), 12, fill='#C99560'); dd.rectangle((120, yy + 70, 156, yy + 150), fill='#6B4423'); dd.rectangle((W - 156, yy + 70, W - 120, yy + 150), fill='#6B4423')
@@ -1992,7 +2018,8 @@ def make_lop(th, out, D):
         lg = 0 <= si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9
         cot = cur is not None and cur[2] == 'co'
         paste_c(im, _avatar('co', 'laugh' if lg else 'smirk', 1 if (cot and int(t * 9) % 2 == 0) else 0), W / 2, cardy - 142 - (8 * abs(math.sin(t * 11)) if cot else 0), 0.76)
-        paste_c(im, sdim[who], W / 2, cardy - 20); paste_c(im, imgs[id(sg)], W / 2, cardy + 140, ease_back(u / 0.25))
+        paste_c(im, sdim[who], W / 2, cardy - 20); _ki, _km = imgs[id(sg)]; _pr = max(0.0, min(0.999, (t - sg[0]) / max(0.3, sg[1] - sg[0]))); _wi = max(i for i, m_ in enumerate(_km) if m_ <= _pr)
+        paste_c(im, _ki[_wi], W / 2, cardy + 140, ease_back(u / 0.25))
         if 'sổ' in sg[3] and who == 'co' and u > 0.4: M.paste_emoji(im, '📒', W - 210, cardy + 235, 90, rot=-10 + 8 * math.sin(t * 12))
         if si >= 0 and si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9: laugh = True
         else: laugh = False
