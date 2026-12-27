@@ -87,43 +87,31 @@
     ]
    },
    {
-    "tag": "TIẾN BỘ TỪNG PHÚT",
+    "tag": "NGHE NHẦM",
     "lines": [
      [
       "co",
-      "Cả lớp trật tự. Có bạn vừa bước vào."
+      "Cuối Lớp, tuần này em làm trực nhật."
      ],
      [
       "cuoi",
-      "Em tới sớm quá cô ơi!"
+      "Dạ? Cô bảo em được thưởng nhật ký ạ?"
      ],
      [
       "co",
-      "Em đến muộn bốn mươi lăm phút."
+      "Trực nhật. Không phải thưởng nhật ký."
      ],
      [
       "cuoi",
-      "Dạ tuần trước em muộn một tiếng. Em đang tiến bộ ạ!"
-     ],
-     [
-      "co",
-      "Cô công nhận. Phạt: ngồi bàn đầu, để cô theo dõi sự tiến bộ."
-     ],
-     [
-      "cuoi",
-      "Vậy mai em đến sớm cho cô khỏi theo dõi nhé?"
+      "Dạ, em tưởng cô tặng em quyển nhật ký màu hồng!"
      ],
      [
       "ti",
-      "Cô ơi! Bạn ấy đang mặc cả với cô!"
+      "Cô ơi! Bạn ấy đeo tai nghe mà không bật nhạc!"
      ],
      [
       "co",
-      "Tí, em mách đúng lúc. Phạt: từ mai em ngồi cạnh bạn ấy, và báo cô chính xác mỗi sáng bạn muộn mấy phút."
-     ],
-     [
-      "ti",
-      "Dạ... em xin rút lại ạ!"
+      "Cô thấy. Từ mai tai nghe để ở nhà, chổi để ở tay em."
      ]
     ]
    }
@@ -219,31 +207,31 @@
     ]
    },
    {
-    "tag": "NỘP BÀI MUỘN",
+    "tag": "BÁN ĐÁP ÁN",
     "lines": [
      [
-      "co",
-      "Có bạn nộp bài giữa giờ ra chơi."
-     ],
-     [
       "cuoi",
-      "Em nộp sớm hơn lần trước ạ!"
+      "Psst, cả lớp! Đáp án đề hôm nay, mười nghìn một câu!"
      ],
      [
       "co",
-      "Lần trước em nộp sau khi cô chấm xong."
+      "Cuối Lớp."
      ],
      [
       "cuoi",
-      "Vậy là em tiến bộ hai bước ạ!"
+      "Dạ cô, em bán giảm giá cho cô năm mươi phần trăm ạ!"
      ],
      [
       "co",
-      "Cô trừ một điểm mỗi phút muộn. Em được âm ba điểm."
+      "Em có đáp án thật không?"
      ],
      [
       "cuoi",
-      "Âm cũng là số mà cô. Em đạt rồi!"
+      "Dạ, em chưa làm bài, nhưng em bán chứ không dùng ạ."
+     ],
+     [
+      "co",
+      "Cô tịch thu hàng hóa. Và cô chấm em điểm kinh doanh: không."
      ]
     ]
    }
@@ -343,31 +331,31 @@
     ]
    },
    {
-    "tag": "MẸ BẠN CUỐI LỚP",
+    "tag": "NGHE NHẦM",
     "lines": [
      [
       "co",
-      "Mẹ Cuối Lớp nhắn: con luôn về sau cùng, mẹ rất lo."
+      "Cuối Lớp, mai nhớ mời phụ huynh đến họp."
      ],
      [
       "cuoi",
-      "Dạ, em ở lại giữ trật tự cho lớp ạ."
+      "Dạ? Cô bảo mai em được phụ huynh mời đi ăn họp ạ?"
      ],
      [
       "co",
-      "Lớp đã ra về hết. Em giữ trật tự cho ai?"
+      "Họp phụ huynh. Không phải ăn họp."
      ],
      [
       "cuoi",
-      "Dạ, cho cái ghế ạ. Ghế rất ngoan."
+      "Dạ, em nghe thành ăn hộp. Em đã chọn nhà hàng rồi ạ!"
      ],
      [
       "ti",
-      "Cô ơi! Bạn ấy ngủ quên sau giờ học!"
+      "Cô ơi! Bạn ấy đặt bàn cho cả nhà!"
      ],
      [
       "co",
-      "Cô sẽ nhắn mẹ: con rất giữ trật tự, với cái ghế."
+      "Hủy bàn. Mai mẹ em đến lớp, nghe cô kể chuyện về em, ăn hộp sau."
      ]
     ]
    }
@@ -447,27 +435,27 @@
     ]
    },
    {
-    "tag": "TIẾN BỘ CỦA CUỐI LỚP",
+    "tag": "TÍNH ĐIỂM THEO KIẾN THỨC",
     "lines": [
      [
       "cuoi",
-      "Cô ơi! Em chạy xong rồi ạ!"
+      "Cô ơi! Em chạy xong ba vòng rồi ạ!"
      ],
      [
       "co",
-      "Cả lớp đã ngồi nghỉ mười phút rồi."
+      "Cả lớp chạy hai vòng. Sao em ba vòng?"
      ],
      [
       "cuoi",
-      "Dạ, em chạy chậm để tiết kiệm sức, chạy được tới tận bây giờ ạ!"
+      "Dạ, em đếm cả vòng bạn Tèo ngã ạ, tính là vòng bonus!"
      ],
      [
       "ti",
-      "Cô ơi! Bạn ấy đi bộ!"
+      "Cô ơi! Bạn ấy đếm cả lúc ngồi nghỉ!"
      ],
      [
       "co",
-      "Cô thấy. Nhưng em không dừng. Cô chấm điểm kiên trì."
+      "Cô tính điểm thông minh. Nhưng cô chỉ tính vòng chạy, vòng ngồi thì không."
      ]
     ]
    }
@@ -563,27 +551,27 @@
     ]
    },
    {
-    "tag": "CUỐI LỚP TẢ CÔ",
+    "tag": "THI SĨ",
     "lines": [
      [
       "co",
-      "Cuối Lớp, em tả cô thử xem."
+      "Cuối Lớp, em làm thơ tả cô thử xem."
      ],
      [
       "cuoi",
-      "Dạ, cô em rất đẹp, rất hiền, và không bao giờ phạt ạ!"
+      "Dạ, cô ơi cô đẹp như mưa, bài tập em chưa, cô đừng phạt em chưa."
      ],
      [
       "co",
-      "Em đọc lại câu cuối."
+      "Vần của em rất lạ."
      ],
      [
       "cuoi",
-      "Dạ, không bao giờ phạt... em vừa nghĩ ra ạ."
+      "Dạ, em hay làm thơ khi sắp bị phạt. Thơ còn cứu được mười phần trăm."
      ],
      [
       "co",
-      "Cô sẽ ghi vào sổ câu em nói. Và em chép lại một trăm lần."
+      "Cô đã cho em mười phần trăm. Còn chín mươi phần trăm là bài văn viết lại."
      ]
     ]
    }
@@ -675,27 +663,31 @@
     ]
    },
    {
-    "tag": "CUỐI LỚP TRỄ GIÁNG SINH",
+    "tag": "GHI ƯỚC MƠ",
     "lines": [
      [
       "cuoi",
-      "Cô ơi! Chúc mừng Giáng sinh! Em tới sớm quá ạ!"
+      "Cô ơi! Em đã gửi thư cho ông Noel!"
      ],
      [
       "co",
-      "Hôm nay là lễ, em được nghỉ rồi."
+      "Em xin quà gì?"
      ],
      [
       "cuoi",
-      "Dạ, em tới sớm để nhận quà trước ạ!"
-     ],
-     [
-      "ti",
-      "Cô ơi! Bạn ấy muốn nhận quà không cần làm gì!"
+      "Dạ, em xin ông Noel tặng cô một ngày không cần chấm bài ạ!"
      ],
      [
       "co",
-      "Quà của em: cô tặng đồng hồ báo thức. Nó rất hợp với em."
+      "Em xin quà cho cô, hay xin cho em?"
+     ],
+     [
+      "cuoi",
+      "Dạ, cho cả hai. Vì cô không chấm thì em không bị điểm thấp ạ."
+     ],
+     [
+      "co",
+      "Em thành thật đến mức cô không nỡ giận. Cô chấm em thêm điểm Giáng sinh."
      ]
     ]
    }
@@ -771,23 +763,31 @@
     ]
    },
    {
-    "tag": "ROBOT VÀ TÈO ỨNG CỬ",
+    "tag": "DỰ ĐOÁN KẾT QUẢ",
     "lines": [
      [
-      "rb",
-      "I promise: no human mistake. Everything by algorithm."
-     ],
-     [
-      "teo",
-      "Dạ có! Em hứa: cả lớp được ngủ trưa ạ!"
-     ],
-     [
       "cuoi",
-      "Em hứa: đến muộn không bị phạt ạ!"
+      "Em dự đoán kết quả cuộc bầu cử trước khi bỏ phiếu ạ!"
      ],
      [
       "co",
-      "Cuối Lớp, em ứng cử trễ nhưng cô thích. Cô chọn Tèo, vì em hứa dễ nhất."
+      "Em dự đoán sao?"
+     ],
+     [
+      "cuoi",
+      "Dạ, Tèo thắng, vì Tèo hứa ít việc nhất, và cô sẽ ghi tên em vào danh sách chịu trách nhiệm."
+     ],
+     [
+      "co",
+      "Em đoán trúng hai phần ba. Phần thứ ba cô còn đang cân nhắc."
+     ],
+     [
+      "ti",
+      "Cô ơi! Bạn ấy đoán đúng hết!"
+     ],
+     [
+      "co",
+      "Cô đồng ý. Em làm trọng tài kiểm phiếu, để lần sau dự đoán cho chuẩn."
      ]
     ]
    }
@@ -875,27 +875,31 @@
     ]
    },
    {
-    "tag": "CUỐI LỚP XIN LẠI",
+    "tag": "NGHE NHẦM",
     "lines": [
      [
+      "co",
+      "Cuối Lớp, cô cấm mang điện thoại vào lớp."
+     ],
+     [
       "cuoi",
-      "Cô ơi, trả điện thoại cho em ạ!"
+      "Dạ? Cô cho mang điện thoại vào lớp ạ?"
      ],
      [
       "co",
-      "Cuối giờ cô trả."
+      "Cấm!"
      ],
      [
       "cuoi",
-      "Dạ, đến cuối giờ em mới đến lớp. Cô trả cho em lúc đó nhé!"
+      "Dạ, em nghe là cô cho mang. Em mang ba cái rồi ạ!"
+     ],
+     [
+      "ti",
+      "Cô ơi! Bạn ấy có ba cái trong ba túi áo!"
      ],
      [
       "co",
-      "Cô thấy hợp lý. Cô giữ máy, em giữ đúng giờ. Khi nào em đến đúng giờ, cô trả."
-     ],
-     [
-      "cuoi",
-      "Vậy... em xin để lại điện thoại làm kỷ niệm ạ."
+      "Cô thu cả ba. Và cô tặng em cái máy trợ thính dùng thử."
      ]
     ]
    }
@@ -987,27 +991,27 @@
     ]
    },
    {
-    "tag": "CUỐI LỚP MANG QUÀ",
+    "tag": "BÁN ĐỒ ĂN VẶT",
     "lines": [
      [
       "cuoi",
-      "Cô ơi, em mang bánh mời cả lớp ạ!"
+      "Bim bim cay, kẹo dẻo, nước ngọt! Giá học sinh, ai mua không?"
      ],
      [
       "co",
-      "Em đến muộn mà vẫn mang bánh."
+      "Cuối Lớp, em bán hàng trong lớp?"
      ],
      [
       "cuoi",
-      "Dạ, em tới muộn vì mua bánh ạ!"
+      "Dạ, em chỉ phục vụ cuối giờ ạ!"
      ],
      [
       "ti",
-      "Cô ơi! Bánh này là bánh hôm qua!"
+      "Cô ơi! Bạn ấy bán giá cao gấp đôi căng tin!"
      ],
      [
       "co",
-      "Cô công nhận em thật thà. Cô phạt em vì thật thà... cô ăn trước."
+      "Cô là khách hàng đầu tiên. Cô mua toàn bộ, cô tịch thu luôn, và cô cảm ơn doanh thu của em."
      ]
     ]
    }
@@ -1095,31 +1099,27 @@
     ]
    },
    {
-    "tag": "TÈO KHÔNG BẬT MÁY",
+    "tag": "SỬA MÁY ĐỒ CỔ",
     "lines": [
      [
-      "co",
-      "Tèo, máy em chưa bật."
-     ],
-     [
-      "teo",
-      "Dạ có! Em đợi máy khởi động ạ."
+      "cuoi",
+      "Cô ơi, em sửa được máy tính! Em có cách rất hiệu quả!"
      ],
      [
       "co",
-      "Em quên bấm nút nguồn."
-     ],
-     [
-      "teo",
-      "Dạ, em tưởng máy tự khởi động như bạn Bin tự bào chữa ạ."
+      "Cách gì?"
      ],
      [
       "cuoi",
-      "Cô ơi! Em đã bật máy từ hôm qua, em quên tắt ạ!"
+      "Dạ, em đập nhẹ vào cạnh máy ạ. Máy sẽ biết mình sai."
+     ],
+     [
+      "ti",
+      "Cô ơi! Bạn ấy vừa đập màn hình!"
      ],
      [
       "co",
-      "Hóa đơn tiền điện, cô gửi em."
+      "Máy biết mình sai rồi. Còn em thì chưa. Em lau màn hình bằng áo em đi."
      ]
     ]
    }
@@ -1207,31 +1207,31 @@
     ]
    },
    {
-    "tag": "CUỐI LỚP ĐƯỢC GỌI",
+    "tag": "TRẢ LỜI TRÚNG TỦ",
     "lines": [
      [
       "co",
-      "Cuối Lớp, em lên bảng."
+      "Cuối Lớp, định luật Ohm là gì?"
      ],
      [
       "cuoi",
-      "Dạ, em mới tới, chưa kịp học bài ạ."
+      "Dạ, hiệu điện thế bằng cường độ nhân điện trở ạ!"
      ],
      [
       "co",
-      "Cô cho em đọc bài hôm nay luôn, ngay trên bảng."
+      "Đúng."
      ],
      [
       "cuoi",
-      "Dạ, em tự học trên bảng nhé cô!"
+      "Dạ?! Cô nói đúng ạ?! Em đoán trúng thật ạ?!"
      ],
      [
       "ti",
-      "Cô ơi! Bạn ấy đang chép bài của em!"
+      "Cô ơi! Bạn ấy không hề học bài!"
      ],
      [
       "co",
-      "Cô vừa phát hiện cả hai: người mách và người chép."
+      "Cô biết. Nhưng cô cho em mười điểm vì thật thà. Và cô cho em đoán thêm năm câu nữa."
      ]
     ]
    }
@@ -1307,23 +1307,31 @@
     ]
    },
    {
-    "tag": "LỜI PHÊ CỦA CUỐI LỚP",
+    "tag": "NGHE TIN ĐỒN",
     "lines": [
      [
+      "cuoi",
+      "Cô ơi, em nghe nói học bạ năm nay có chữ ký của cả hiệu trưởng ạ!"
+     ],
+     [
       "co",
-      "Học bạ của Cuối Lớp: Học sinh nhiệt tình, tiếc là chưa đến lớp."
+      "Học bạ năm nào cũng có chữ ký của hiệu trưởng."
      ],
      [
       "cuoi",
-      "Dạ, lời phê hay quá ạ. Em muốn đóng khung!"
-     ],
-     [
-      "ti",
-      "Cô ơi! Bạn ấy đang cười!"
+      "Dạ, em tưởng chữ ký năm nay thật ạ."
      ],
      [
       "co",
-      "Cô phê tiếp: Học sinh có tinh thần lạc quan nhất lớp."
+      "Những năm trước cũng là chữ ký thật."
+     ],
+     [
+      "cuoi",
+      "Vậy... lời phê của cô năm trước cũng là thật ạ?"
+     ],
+     [
+      "co",
+      "Thật. Cô còn nhớ nguyên văn, để cô đọc lại cho cả lớp."
      ]
     ]
    }
@@ -1407,23 +1415,31 @@
     ]
    },
    {
-    "tag": "CUỐI LỚP NỘP BÀI",
+    "tag": "VẼ KHÔNG AI HIỂU",
     "lines": [
      [
       "cuoi",
-      "Cô ơi! Em vẽ xong rồi ạ! Em vẽ ngôi trường lúc em đến sớm!"
+      "Cô ơi! Em vẽ xong rồi, tên bức tranh là: Cô đang cười!"
      ],
      [
       "co",
-      "Tờ giấy trắng."
+      "Bức tranh này có một hình tròn và hai chấm."
      ],
      [
       "cuoi",
-      "Dạ, vì em chưa từng đến sớm, nên chưa có gì để vẽ."
+      "Dạ, đó là mặt cô cười ạ!"
      ],
      [
       "co",
-      "Cô cho em mười điểm vì thật thà, và âm mười điểm vì đến muộn."
+      "Cô giận mà em vẽ cô cười?"
+     ],
+     [
+      "cuoi",
+      "Dạ, em vẽ cô cười để cô đỡ giận ạ."
+     ],
+     [
+      "co",
+      "Chiêu này hay. Cô cười thật. Và cô vẫn trừ điểm vì thiếu mắt."
      ]
     ]
    }
@@ -1515,27 +1531,27 @@
     ]
    },
    {
-    "tag": "CUỐI LỚP THÀNH THẬT",
+    "tag": "THẬT THÀ PHŨ PHÀNG",
     "lines": [
      [
-      "cuoi",
-      "Cô ơi, em đến muộn vì em ngủ quên, chứ không phải vì mưa ạ."
-     ],
-     [
       "co",
-      "Cô rất cảm động. Hôm nay em thành thật."
+      "Cuối Lớp, em có làm bài tập không?"
      ],
      [
       "cuoi",
-      "Dạ, em thành thật vì em hết cớ rồi ạ."
-     ],
-     [
-      "ti",
-      "Cô ơi! Bạn ấy thành thật vì cô nhìn chằm chằm!"
+      "Dạ không ạ. Em định làm, nhưng em nhìn bài tập, bài tập nhìn em, và em thua."
      ],
      [
       "co",
-      "Cô thưởng cho em: cô không ghi sổ. Lần này thôi."
+      "Em thua cái gì?"
+     ],
+     [
+      "cuoi",
+      "Dạ, thua cuộc thi nhìn nhau ạ."
+     ],
+     [
+      "co",
+      "Cô thích thái độ trung thực. Phạt: em thắng bài tập bằng cách làm xong nó."
      ]
     ]
    }
@@ -1627,27 +1643,31 @@
     ]
    },
    {
-    "tag": "NA KHÔNG HÀI LÒNG",
+    "tag": "XEM ĐIỂM NGƯỢC",
     "lines": [
      [
-      "na",
-      "Cô ơi, em được 9,5. Em xin phúc khảo ạ!"
+      "cuoi",
+      "Cô ơi! Em được 2 điểm ạ!"
      ],
      [
       "co",
-      "Em muốn lấy nửa điểm cuối?"
-     ],
-     [
-      "na",
-      "Dạ, em muốn biết em sai chỗ nào ạ."
+      "Em vui à?"
      ],
      [
       "cuoi",
-      "Cô ơi, em được 2 điểm, em cũng muốn biết em đúng chỗ nào ạ!"
+      "Dạ, vì em nhìn ngược. Em tưởng là 5 điểm ạ!"
      ],
      [
       "co",
-      "Câu hỏi hay. Cô cần chấm lại để tìm."
+      "Hai và năm không giống nhau khi nhìn ngược."
+     ],
+     [
+      "cuoi",
+      "Dạ, nhưng em thích nhìn ngược. Cả cuộc đời em đều tốt hơn."
+     ],
+     [
+      "co",
+      "Cô sẽ để em ngồi nhìn ngược. Từ nay em ngồi bàn đầu, quay lưng lên bảng."
      ]
     ]
    }
@@ -1731,27 +1751,31 @@
     ]
    },
    {
-    "tag": "CUỐI LỚP CHÚC TẾT",
+    "tag": "LÌ XÌ THỬ",
     "lines": [
      [
       "cuoi",
-      "Chúc cô năm mới học sinh luôn đến sớm ạ!"
+      "Cô ơi! Em xin chúc cô năm mới, và em xin cô lì xì trước một bài tập ạ!"
      ],
      [
       "co",
-      "Cô cảm ơn. Cô chúc em năm mới đến muộn ít hơn."
+      "Em xin lì xì bài tập?"
      ],
      [
       "cuoi",
-      "Dạ, em xin phép chúc cô điều ngược lại ạ!"
-     ],
-     [
-      "ti",
-      "Cô ơi! Bạn ấy chúc cô gặp học sinh đến muộn!"
+      "Dạ, em xin ít thôi. Một bài, nhưng không cần làm ạ."
      ],
      [
       "co",
-      "Cô ghi sổ. Lời chúc này cô giữ."
+      "Bài tập mà không làm thì gọi là tờ giấy."
+     ],
+     [
+      "cuoi",
+      "Dạ, em xin tờ giấy lì xì ạ!"
+     ],
+     [
+      "co",
+      "Cô cho. Tờ giấy có ghi: năm mới làm bài đúng hạn."
      ]
     ]
    }
@@ -1975,35 +1999,31 @@
     ]
    },
    {
-    "tag": "CHÀO BUỔI SÁNG",
+    "tag": "DỊCH SAI MÀ HAY",
     "lines": [
      [
+      "co",
+      "Cuối Lớp, em dịch câu: I am hungry."
+     ],
+     [
       "cuoi",
-      "Good morning, teacher!"
+      "Dạ, nghĩa là: tôi là con chuột đói."
      ],
      [
       "co",
-      "Em chào buổi sáng vào lúc tan học."
+      "Hungry là đói. Hamster mới là chuột."
      ],
      [
       "cuoi",
-      "Dạ, đó là múi giờ nước ngoài ạ."
-     ],
-     [
-      "co",
-      "Nước nào đang buổi sáng lúc năm giờ chiều?"
-     ],
-     [
-      "cuoi",
-      "Dạ... nước nào cũng có người ngủ muộn ạ."
+      "Dạ, em nghe giống nhau ạ."
      ],
      [
       "ti",
-      "Cô ơi! Bạn ấy vừa tự nhận là người ngủ muộn!"
+      "Cô ơi! Bạn ấy nghe bằng tai nghe không dây!"
      ],
      [
       "co",
-      "Cô ghi nhận. Tối nay em ngủ sớm, mai em chào buổi sáng đúng giờ."
+      "Hèn gì. Em tháo tai nghe ra, cô dịch lại: em đói thật, vì em chưa ăn sáng."
      ]
     ]
    }
@@ -2099,31 +2119,31 @@
     ]
    },
    {
-    "tag": "ĐIỂM HẸN",
+    "tag": "CHỤP ẢNH ĐẸP",
     "lines": [
      [
       "cuoi",
-      "Cô ơi! Em đến điểm hẹn rồi ạ!"
+      "Cô ơi! Em chụp được ảnh cả lớp rồi ạ!"
      ],
      [
       "co",
-      "Cả lớp đã về từ lâu rồi."
+      "Cho cô xem."
      ],
      [
       "cuoi",
-      "Dạ, em đến điểm hẹn của chuyến đi năm ngoái ạ."
+      "Dạ, ảnh này có cả lớp, trừ em vì em chụp ạ."
      ],
      [
       "co",
-      "Tức là em đi dã ngoại sớm một năm."
+      "Sao ai cũng nhắm mắt?"
      ],
      [
       "cuoi",
-      "Dạ, em tiến bộ: năm nay em tới sớm ba trăm sáu mươi ngày ạ!"
+      "Dạ, em bấm lúc cô nói: cả lớp nhắm mắt nghỉ một phút."
      ],
      [
       "co",
-      "Cô cho em điểm kiên trì, và một tấm bản đồ năm nay."
+      "Em chụp ảnh tài tình nhất. Cô sẽ để làm ảnh bìa học bạ."
      ]
     ]
    }
@@ -2215,27 +2235,27 @@
     ]
    },
    {
-    "tag": "TỔ MỘT NGƯỜI",
+    "tag": "LÀM TRỌNG TÀI",
     "lines": [
      [
       "cuoi",
-      "Cô ơi, tổ em đứng cuối bảng thi đua!"
+      "Cô ơi, em xin làm trọng tài thi đua ạ!"
      ],
      [
       "co",
-      "Vì em hay đến muộn."
+      "Em muốn làm trọng tài?"
      ],
      [
       "cuoi",
-      "Dạ, em cứu tổ bằng cách đứng cuối cùng ạ."
+      "Dạ, em chỉ chấm cho những bạn cho em mượn bút ạ."
      ],
      [
       "ti",
-      "Cô ơi! Bạn ấy xin chuyển sang tổ không có ai!"
+      "Cô ơi! Bạn ấy muốn hối lộ bằng bút!"
      ],
      [
       "co",
-      "Cô lập tổ mới cho em: tổ một người, vừa đứng nhất, vừa đứng cuối."
+      "Cô công nhận hệ thống minh bạch. Nhưng trọng tài thì cô tự làm."
      ]
     ]
    }
@@ -2315,31 +2335,27 @@
     ]
    },
    {
-    "tag": "TỰ MÁCH",
+    "tag": "MÁCH NGƯỢC",
     "lines": [
      [
       "cuoi",
-      "Cô ơi! Em mách: em đến muộn ạ!"
+      "Cô ơi! Em mách bạn Tí chưa mách ạ!"
      ],
      [
       "co",
-      "Em mách chính em?"
+      "Em mách cái gì?"
      ],
      [
       "cuoi",
-      "Dạ, để cô đỡ tốn công mách ạ."
-     ],
-     [
-      "co",
-      "Em tự khai, cô giảm nửa án. Muộn một tiếng, phạt nửa tiếng."
+      "Dạ, hôm nay Tí chưa mách ai, em lo bạn ấy bị ốm ạ!"
      ],
      [
       "ti",
-      "Cô ơi! Bạn ấy giành nghề mách lẻo của em!"
+      "Cô ơi! Em đang bận ghi sổ!"
      ],
      [
       "co",
-      "Tí, em thất nghiệp rồi. Cô giao em nghề mới: gọi bạn Cuối Lớp dậy mỗi sáng."
+      "Cô thích sự quan tâm đặc biệt này. Tí, em cầm sổ đi hỏi thăm sức khỏe cả lớp."
      ]
     ]
    }
@@ -2419,27 +2435,31 @@
     ]
    },
    {
-    "tag": "ROBOT NHỚ HẾT",
+    "tag": "DỰ ĐOÁN ĐỀ THI",
     "lines": [
      [
-      "rb",
-      "I studied all textbook in one second."
+      "cuoi",
+      "Cô ơi! Em đoán được đề thi rồi ạ!"
      ],
      [
       "co",
-      "Vậy em thuộc hết?"
-     ],
-     [
-      "rb",
-      "I stored all. But I cannot retrieve."
+      "Em đoán bằng cách nào?"
      ],
      [
       "cuoi",
-      "Cô ơi, em cũng vậy! Em nhớ hết, chỉ là chưa tới lớp!"
+      "Dạ, em nhìn nét mặt cô. Cô cười ít, tức là đề khó ạ."
      ],
      [
       "co",
-      "Cả lớp đang ở trạng thái đó. Cô tạm gọi là: thi thử, đề do cô chọn."
+      "Cô đang cười nhiều."
+     ],
+     [
+      "cuoi",
+      "Dạ, cô cười nhiều là cô sắp ra đề kinh khủng ạ!"
+     ],
+     [
+      "co",
+      "Em đoán đúng. Cô thưởng em quyền trả lời câu đầu tiên."
      ]
     ]
    }
@@ -2523,27 +2543,27 @@
     ]
    },
    {
-    "tag": "TẠM BIỆT",
+    "tag": "LÀM BẠN VỚI ZORG",
     "lines": [
      [
-      "rb",
-      "Zorg must go. Spaceship is parked in school yard."
+      "cuoi",
+      "Cô ơi! Em làm bạn với Zorg rồi ạ!"
      ],
      [
       "co",
-      "Đậu trước cổng trường là sai quy định."
-     ],
-     [
-      "rb",
-      "Zorg gives teacher a gift: free planet."
+      "Em nói chuyện với bạn ấy bằng gì?"
      ],
      [
       "cuoi",
-      "Cô ơi! Em đến muộn, em tưởng em là người ngoài hành tinh!"
+      "Dạ, bằng bim bim ạ. Zorg thích vị cay ạ."
+     ],
+     [
+      "rb",
+      "Teacher, this snack is better than my planet food."
      ],
      [
       "co",
-      "Em đến muộn chứ đâu ngoài hành tinh. Tặng cô hành tinh nào? Cô lấy một hành tinh không có bài kiểm tra."
+      "Cô tịch thu cả bim bim lẫn liên minh quốc tế."
      ]
     ]
    }
@@ -2631,23 +2651,31 @@
     ]
    },
    {
-    "tag": "CÓ ĐIỆN LẠI",
+    "tag": "BÓI BÀI TỐI",
     "lines": [
      [
       "cuoi",
-      "Cô ơi! Em tới rồi! Hôm nay em đến đúng lúc mất điện, trời tối nên không ai thấy em muộn!"
+      "Cô ơi, em dự báo lát nữa có điện lại ạ!"
      ],
      [
       "co",
-      "Đèn vừa sáng. Thấy hết rồi."
+      "Em dự báo bằng cách nào?"
      ],
      [
       "cuoi",
-      "Dạ... em xin quay lại bóng tối ạ."
+      "Dạ, em nghe tiếng máy lạnh bên lớp kế bên bật ạ!"
      ],
      [
       "co",
-      "Cô vừa phát hiện nghề phù hợp cho em: thợ cắt điện chuyên nghiệp."
+      "Bên lớp kế bên có máy phát. Lớp mình thì không."
+     ],
+     [
+      "cuoi",
+      "Dạ, vậy em dự báo lại: lớp mình mất điện đến hết giờ ạ."
+     ],
+     [
+      "co",
+      "Dự báo đúng. Em được thưởng: ngồi quạt cho cả lớp."
      ]
     ]
    }
@@ -2739,31 +2767,27 @@
     ]
    },
    {
-    "tag": "THÚ CƯNG MUỘN",
+    "tag": "TÊN THÚ CƯNG",
     "lines": [
      [
       "cuoi",
-      "Cô ơi! Em đến muộn vì em đi dạo với con rùa!"
+      "Cô ơi, em mang thú cưng tên là Bài Tập ạ!"
      ],
      [
       "co",
-      "Rùa đi chậm."
+      "Tên lạ vậy?"
      ],
      [
       "cuoi",
-      "Dạ, em nghĩ đó là lý do."
+      "Dạ, vì ai nhìn thấy nó cũng muốn chạy xa ạ."
+     ],
+     [
+      "ti",
+      "Cô ơi! Nó là con nhện to bằng bàn tay!"
      ],
      [
       "co",
-      "Em chọn rùa vì rùa đi chậm giống em hay là vì em biết cô sẽ khen?"
-     ],
-     [
-      "cuoi",
-      "Dạ, vì rùa không bao giờ bị phạt muộn ạ."
-     ],
-     [
-      "co",
-      "Cô vừa phạt rùa vì đồng phạm. Cả hai đứng ngoài hành lang."
+      "Bài Tập, ra ngoài ngay. Và Cuối Lớp, em đi cùng."
      ]
     ]
    }
@@ -2851,23 +2875,31 @@
     ]
    },
    {
-    "tag": "KẾT THÚC",
+    "tag": "DU HÀNH THỬ",
     "lines": [
      [
       "cuoi",
-      "Cô ơi! Em dùng máy thời gian để đến lớp sớm!"
+      "Cô ơi! Em vừa du hành đến năm sau ạ!"
      ],
      [
       "co",
-      "Em đến sớm chưa?"
+      "Em thấy gì?"
      ],
      [
       "cuoi",
-      "Dạ, em đến sớm hơn hôm qua một chút, nhưng vẫn muộn hơn hôm kia ạ."
+      "Dạ, em thấy cô vẫn đang nhắc em: Cuối Lớp, em đang làm gì đấy?"
      ],
      [
       "co",
-      "Em vừa tính được: em đến muộn có quy luật. Cô sẽ công bố nó trong giờ Toán."
+      "Cô thấy tương lai của em rất rõ."
+     ],
+     [
+      "cuoi",
+      "Dạ, em xin quay lại hiện tại. Hiện tại ít bị nhắc hơn."
+     ],
+     [
+      "co",
+      "Em sai. Hiện tại cô vẫn đang nhắc."
      ]
     ]
    }
