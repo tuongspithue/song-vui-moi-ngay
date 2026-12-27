@@ -1747,7 +1747,7 @@ def make_thi(th, out, D):
     ask = ep.get('ask', ''); t_ask = t_win + 0.3; total = t_win + 1.8
     if ask: ea = tr.put(say(ask, CAT_VOICES, 'ask', '+8%', '+22Hz'), t_ask, 'cat'); total = ea + 1.6
     bg = music.calm_bgm(total, tr.speak, seed=KC + 5).copy(); i0, i1 = int((segs[-1]['t0'] - 0.05) * SR), int(t_run * SR); bg[i0:i1] = 0  # nhạc tắt cái rụp ở cú twist
-    tr.put(bg, 0.0)
+    tr.put(bg * 0.7, 0.0)
     audio, env = tr.mix(total)
     # ---- hình
     st = Stage(th, ep['title'], '🏆', total, env, tr.speak, char_y=1690, char_size=230)
@@ -1987,13 +1987,13 @@ def make_lop(th, out, D):
     tr.put(sfx_riser(0.4), t - 0.5); tr.put(sfx_bonk(), t - 0.1); t += 0.3
     skit_t = []; n = 0
     for si, sk in enumerate(ep['skits']):
-        st0 = t; tr.put(sfx_ting(), t); t += 0.55
+        st0 = t; tr.put(sfx_ting(), t); tr.put(sfx_whoosh() * 0.7, max(0.0, t - 0.12)); t += 0.55
         for who, text in sk['lines']:
             if who == 'teo' and 'Dạ có' in text: tr.put(sfx_pop(), t)
             e = speak(who, text, t, f'l{n}'); n += 1; segs.append((t, e, who, text, si)); t = e + 0.3
         skit_t.append((st0, t)); tr.put(sfx_clap(1.3, si + KC) * 0.9, t); t += 0.9
     tq = t; e = speak('co', ep['ask'], tq, 'ask'); segs.append((tq, e, 'co', ep['ask'], 99)); tr.put(sfx_win(), e - 0.5); total = e + 1.5
-    tr.put(music.calm_bgm(total, tr.speak, seed=KC + 9), 0.0)
+    tr.put(music.calm_bgm(total, tr.speak, seed=KC + 9) * 0.7, 0.0)  # nhạc nền nhỏ lại để lời thoại và hiệu ứng nổi
     audio, env = tr.mix(total)
     st = Stage(th, ep['title'].split(': ', 1)[-1], '🏫', total, env, tr.speak, char_y=1700, char_size=230)  # thanh tiêu đề chỉ ghi tên tập, tên loạt đã có ở nhãn bên dưới
     card = _thi_card('class'); tags = [pill(sk['tag'], 46, '#E8590C', '#FFFFFF') for sk in ep['skits']] + [pill('LỚP HỌC NHÍ NHỐ', 50, '#E03131', '#FFFFFF', '🏫')]
