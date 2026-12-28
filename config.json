@@ -1,20 +1,18 @@
 {
  "paused": false,
- "disabled": [
-  "vuatv",
-  "dungsai",
-  "quyluat",
-  "tienganh",
-  "cups",
-  "tuan"
- ],
+ "lop_max_skits": 3,
  "quiet": {
-  "from": 23,
   "to": 5,
-  "on": false
+  "on": false,
+  "from": 23
  },
- "long": false,
- "cat_speed": 10,
+ "disabled": [
+  "tienganh",
+  "quyluat",
+  "dungsai",
+  "cups"
+ ],
  "cat_pitch": 12,
- "lop_max_skits": 3
+ "long": false,
+ "cat_speed": 10
 }
