@@ -1,6 +1,6 @@
 {
- "counter": 241,
- "last_time": 1798374745.5522423,
+ "counter": 242,
+ "last_time": 1798432819.1376517,
  "pending": [],
  "history": [
   {
@@ -1130,6 +1130,14 @@
    "post": "1162481913441059",
    "video": "2247365452856507",
    "t": "2026-12-27 12:32"
+  },
+  {
+   "kind": "thi",
+   "id": "thi-videocall-family",
+   "n": 241,
+   "post": "1163172096705374",
+   "video": "2045268852812504",
+   "t": "2026-12-28 04:40"
   }
  ],
  "board_src": {
@@ -1147,7 +1155,7 @@
   "tienganh": 18,
   "vuatv": 20,
   "cups": 8,
-  "thi": 9,
+  "thi": 10,
   "lop": 5
  },
  "used": {
@@ -1174,7 +1182,8 @@
    "thi-nhodai-family",
    "thi-baothuc-live+cta",
    "thi-timdo-family",
-   "thi-giavo-class"
+   "thi-giavo-class",
+   "thi-videocall-family"
   ],
   "dungsai": [
    "ds-153"
