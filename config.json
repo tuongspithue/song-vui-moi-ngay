@@ -1,10 +1,9 @@
 {
- "paused": false,
- "lop_max_skits": 3,
+ "cat_pitch": 12,
  "quiet": {
-  "to": 5,
+  "from": 23,
   "on": false,
-  "from": 23
+  "to": 5
  },
  "disabled": [
   "tienganh",
@@ -12,7 +11,8 @@
   "dungsai",
   "cups"
  ],
- "cat_pitch": 12,
  "long": false,
- "cat_speed": 10
+ "cat_speed": 15,
+ "paused": false,
+ "lop_max_skits": 3
 }
