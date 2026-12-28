@@ -2092,6 +2092,19 @@ def want_long(kind, D):
     return KC % 2 == 1
 
 
+_HT_NICHE = {'lop': ['#LopHocNhiNho', '#HaiHocDuong'], 'thi': ['#HoiThiAI', '#AiLieuNhat'], 'emoji': ['#DuoiHinhBatChu', '#DoVui'], 'odd': ['#TimDiemKhacBiet', '#BrainTeaser'],
+             'meo': ['#CauDoVui', '#Riddle'], 'dungsai': ['#DungHaySai', '#KienThucVui'], 'quyluat': ['#QuyLuat', '#IQ'], 'tienganh': ['#HocTiengAnh', '#TiengAnhMoiNgay'],
+             'vuatv': ['#VuaTiengViet', '#DoVui'], 'cups': ['#TimMeoDuoiLy', '#ThuThachMat'], 'tuan': ['#ThuThachIQ', '#DoVui']}
+_HT_BROAD = ['#FBReels', '#XuHuong', '#Reels', '#ViralReels']   # 1 thẻ phủ rộng, xoay vòng
+_HT_MOOD = ['#HaiHuoc', '#GiaiTri', '#VuiMoiNgay', '#Funny']    # 1 thẻ cảm xúc, xoay vòng
+
+
+def _hashtags(kind):
+    """Facebook Reels 2026: 3-5 thẻ là tối ưu (1 thẻ thương hiệu + 2 thẻ chủ đề + 1 thẻ rộng + 1 thẻ cảm xúc); nhồi nhiều thẻ bị coi là spam."""
+    n = _HT_NICHE.get(kind, ['#DoVui'])
+    return ' '.join(['#SongVuiMoiNgay'] + n + [_HT_BROAD[KC % len(_HT_BROAD)], _HT_MOOD[(KC // 2 + len(kind)) % len(_HT_MOOD)]])
+
+
 def build(kind, c, D):
     """Dựng video cho một loạt. Trả về (đường dẫn video, chú thích, mã nội dung)."""
     global C, THINK, KC, SEASON
@@ -2111,6 +2124,8 @@ def build(kind, c, D):
         th[2], th[3], th[6] = season.pick_bg(SEASON, KC * 5 + sum(map(ord, kind)) * 3 + _vn_days())
     out = f'{WORK}/final.mp4'
     cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'cups': make_cups, 'thi': make_thi, 'lop': make_lop, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
+    try: cap = cap.rsplit('\n\n#', 1)[0] + '\n\n' + _hashtags(kind)
+    except Exception as e: print('Thẻ lỗi', e)
     if D.get('cta') or kind == 'tuan':  # mỗi tuần một lần ở mỗi loạt: thêm màn kêu gọi theo dõi
         try:
             V = _append_cta(out, th); cid = str(cid) + '+cta'
