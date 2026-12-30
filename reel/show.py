@@ -1804,7 +1804,7 @@ def make_thi(th, out, D):
                 if s['tw'] and t < s['t_line']:
                     if t >= s['t_say']:
                         pr = min(0.999, (t - s['t_say']) / max(0.3, s['t_line'] - s['t_say'])); paste_c(im, kar[max(q for q, m_ in enumerate(kmk) if m_ <= pr)], W / 2, cardy + 165)
-                else: paste_c(im, texts[s['i']], W / 2, cardy + 215, ease_back((t - s['t_line']) / 0.2 if s['tw'] else (u - 0.1) / 0.25))
+                else: paste_c(im, texts[s['i']], W / 2, cardy + 185, ease_back((t - s['t_line']) / 0.2 if s['tw'] else (u - 0.1) / 0.25))
                 pp = pops[s['i']]
                 if pp and s['t_pop'] <= t < s['t_sc']:
                     uu = t - s['t_pop']; py = 520 + 12 * math.sin(t * 38) * (1 if t < s['t_sc'] - 0.1 else 0); paste_c(im, pp[1], W / 2, py - 85, ease_back(uu / 0.2)); paste_c(im, pp[0], W / 2, py, ease_back(uu / 0.25))
@@ -2108,10 +2108,9 @@ def make_lop(th, out, D):
         talking = cur is not None and cur[2] == who and sg[4] != 99
         bob = 10 * abs(math.sin(t * 11)) if talking else 0
         lg = 0 <= si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9
-        cot = talking and who == 'co'
-        paste_c(im, _avatar('co', 'laugh' if lg else 'smirk', 1 if (cot and int(t * 9) % 2 == 0) else 0), W / 2, cardy - 142 - (8 * abs(math.sin(t * 11)) if cot else 0), 0.76)
+        paste_c(im, _avatar(who, 'laugh' if lg else 'wow' if who == 'teo' else 'smirk' if who in ('co', 'bin') else 'n', 1 if (talking and int(t * 9) % 2 == 0) else 0), W / 2, cardy - 142 - (8 * abs(math.sin(t * 11)) if talking else 0), 0.76 * (0.85 + 0.15 * ease_back(u / 0.2)))  # bảng hiện đúng mặt người đang nói
         paste_c(im, sdim[who], W / 2, cardy - 20); _ki, _km = imgs[id(sg)]; _pr = 0.999 if sg[4] == 99 else max(0.0, min(0.999, (t - sg[0]) / max(0.3, sg[1] - sg[0]))); _wi = max(i for i, m_ in enumerate(_km) if m_ <= _pr)
-        paste_c(im, _ki[_wi], W / 2, cardy + 140, ease_back(u / 0.25))
+        paste_c(im, _ki[_wi], W / 2, cardy + 140, 0.75 + 0.25 * ease_back(u / 0.2))
         if 'sổ' in sg[3] and who == 'co' and u > 0.4: M.paste_emoji(im, '📒', W - 210, cardy + 235, 90, rot=-10 + 8 * math.sin(t * 12))
         if si >= 0 and si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9: laugh = True
         else: laugh = False
@@ -2228,7 +2227,8 @@ def build(kind, c, D):
     if SEASON:  # lời chúc theo dịp trong chú thích
         try:
             head, tags = cap.rsplit('\n\n#', 1)
-            cap = f"{head}\n\n{SEASON['emoji']} {SEASON['greet'].rstrip('!')}! · {SEASON['en']}\n\n#{tags} " + ' '.join('#' + x for x in SEASON['tags'].split())
+            _st = ['#' + x for x in SEASON['tags'].split()][:2]; tags = ' '.join(('#' + tags).split()[:5 - len(_st)] + _st)[1:]  # dịp lễ: vẫn tối đa 5 thẻ
+            cap = f"{head}\n\n{SEASON['emoji']} {SEASON['greet'].rstrip('!')}! · {SEASON['en']}\n\n#{tags}"
         except Exception as e: print('Lời chúc lỗi', e)
     if D.get('q_vi'):  # câu nói vui của ngày đưa vào chú thích
         qs = f"😹 Mèo Vui: “{str(D['q_vi']).strip()}”" + (f"\n🤖 Robot Tây: “{str(D['q_en']).strip()}”" if D.get('q_en') else '')
