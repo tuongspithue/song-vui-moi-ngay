@@ -260,7 +260,7 @@ def _paste_clip(canvas, im, cx, cy):
 def card(main, sub, fname, weight, fill, fg, subfg, w=940, maxh=620, tail=None, header=None, accent='#D6336C', top=None, max_size=88, sub_ratio=0.6):
     """Thẻ chữ bo góc (có bóng, có 'đuôi' chỉ về nhân vật đang nói). Trả về ảnh RGBA, tâm thẻ = tâm ảnh."""
     try:  # chữ phụ màu vàng/nhạt trên thẻ sáng khó đọc: đổi sang cam đậm
-        if isinstance(fill, str) and isinstance(subfg, str) and M.lum(M.hexrgb(fill)) > 200 and M.lum(M.hexrgb(subfg)) > 150: subfg = '#C2410C'
+        if KIND not in ('odd', 'meo', 'emoji') and isinstance(fill, str) and isinstance(subfg, str) and M.lum(M.hexrgb(fill)) > 200 and M.lum(M.hexrgb(subfg)) > 150: subfg = '#C2410C'
     except Exception: pass
     pad = 52; inner = w - 2 * pad
     hh = 70 if header else 0
@@ -298,7 +298,7 @@ def card(main, sub, fname, weight, fill, fg, subfg, w=940, maxh=620, tail=None, 
 
 def pill(text, size, fill, fg, emoji=None, fname=None, weight=None):
     try:  # chữ trắng trên nền sáng (vàng, cam nhạt) khó đọc: tự đổi sang chữ đậm
-        if str(fg).upper() == '#FFFFFF' and isinstance(fill, str) and M.lum(M.hexrgb(fill)) > 165: fg = '#1B1B2F'
+        if KIND not in ('odd', 'meo', 'emoji') and str(fg).upper() == '#FFFFFF' and isinstance(fill, str) and M.lum(M.hexrgb(fill)) > 165: fg = '#1B1B2F'
     except Exception: pass
     f = M.font(fname or M.TAGFONT, size, weight); tw = int(f.getlength(text)); e = int(size * 1.25) if emoji else 0
     w, h = tw + e + (16 if emoji else 0) + 2 * int(size * 0.8), int(size * 1.9)
@@ -320,7 +320,7 @@ def ring(p, num, fg, bg, r=108):
     d.arc((c - R, c - R, c + R, c + R), -90, -90 + 360 * p, fill=fg, width=22 * S)
     im = im.resize((size // S, size // S), Image.LANCZOS)
     f = M.font(M.TAGFONT, 120); d = ImageDraw.Draw(im); t = str(num); tw = f.getlength(t); a, ds = f.getmetrics()
-    d.text((im.width / 2 - tw / 2, im.height / 2 - (a + ds) / 2 - 4), t, font=f, fill='#1B1B2F' if isinstance(fg, str) and M.lum(M.hexrgb(fg)) > 150 else fg)
+    d.text((im.width / 2 - tw / 2, im.height / 2 - (a + ds) / 2 - 4), t, font=f, fill='#1B1B2F' if KIND not in ('odd', 'meo', 'emoji') and isinstance(fg, str) and M.lum(M.hexrgb(fg)) > 150 else fg)
     return im
 
 
@@ -455,7 +455,7 @@ def make_meo(th, out, D):
     t_bz = e + 0.05; tr.put(sfx_buzz(), t_bz)
     t_rv = t_bz + 0.5; tr.put(sfx_ting(), t_rv); tr.put(sfx_win(), t_rv + 0.05)
     e = tr.put(a1, t_rv - 0.35, 'cat'); e = tr.put(a2, max(e, t_rv + 0.6) + 0.1, 'bot')
-    t_end = e + 0.1; tr.put(lg[:int(SR * 1.3)] * 0.9, t_end, 'cat'); total = t_end + 1.4
+    t_end = e + 0.1; tr.put(lg * 0.9, t_end, 'cat'); total = t_end + 2.5
     tr.put(music.calm_bgm(total, tr.speak, seed=4), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, f'MÈO ĐỐ · TẬP {C + 1}', '😺', total, env, tr.speak)
@@ -469,7 +469,7 @@ def make_meo(th, out, D):
     else:
         end_p = pill('Bạn đoán mất mấy giây?', 44, th[6], '#FFFFFF', '⏱️')
         end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰')
-    cdl = pill('Đáp án của bạn là gì?', 32, '#FFFFFF', th[5])
+    cdl = pill('Gõ đáp án vào bình luận!', 32, '#FFFFFF', th[5])
     CY = 660
 
     def draw(t):
@@ -527,21 +527,21 @@ def _odd_levels(kc):
 
 
 def make_odd(th, out, D):
-    levels = _odd_levels(int(os.environ.get('RID') or KC)); del levels[1]  # 3 màn (dễ, khó, siêu khó) thay vì 4: gọn khoảng 30 giây
-    for lv, d in zip(levels, (THINK - 4.0, THINK - 1.5, THINK)): lv['dur'] = max(3.0, d)
+    levels = _odd_levels(int(os.environ.get('RID') or KC))
+    for lv, d in zip(levels, (THINK - 3.0, THINK - 1.5, THINK, THINK + 3.0)): lv['dur'] = d
     tr = Track(); t = 0.0
-    lines = [hook('odd'), 'Khó hơn này!', 'Màn cuối, siêu khó! Nó nằm ở hàng mấy, cột mấy?']
+    lines = [hook('odd') + ' Màn một.', 'Màn hai!', 'Màn ba. Khó đấy!', 'Màn cuối, siêu khó! Hãy tự tìm nhé. Tìm ra thì bình luận hàng và cột!']
     for li, lv in enumerate(levels):
         v = say(lines[li], CAT_VOICES, f'l{li}', '+8%', '+22Hz')
         lv['t0'] = t; tr.put(sfx_whoosh(), t); e = tr.put(v, t + 0.1, 'cat')
-        if li == 2: lv['t0'] = t; lv['cdstart'] = e + 0.1  # màn cuối: đồng hồ chạy sau khi Mèo nói xong
+        if li == 3: lv['t0'] = t; lv['cdstart'] = e + 0.1  # màn cuối: đồng hồ chạy sau khi Mèo nói xong
         else: lv['cdstart'] = t
-        tr.put(music.acc_ticks(lv['dur'], final=(li == 2)), lv['cdstart'])
+        tr.put(music.acc_ticks(lv['dur'], final=(li == 3)), lv['cdstart'])
         lv['t1'] = lv['cdstart'] + lv['dur']
-        if li < 2: tr.put(sfx_ting(), lv['t1']); t = lv['t1'] + 1.1
+        if li < 3: tr.put(sfx_ting(), lv['t1']); t = lv['t1'] + 1.3
         else: tr.put(music.timeup(), lv['t1']); t = lv['t1'] + 0.3
-    v = say('Nhà bạn ai tinh mắt nhất?', CAT_VOICES, 'end', '+6%', '+22Hz'); b = say('Not me!', BOT_VOICES, 'endb', '+0%', '-6Hz', robot=True)
-    t_end = t; e = tr.put(v, t_end + 0.1, 'cat'); e = tr.put(b, e + 0.1, 'bot'); tr.put(get_laugh(C, 1.0) * 0.7, e, 'cat'); total = e + 1.0
+    v = say('Bạn tìm được mấy màn?', CAT_VOICES, 'end', '+6%', '+22Hz'); b = say('Comment the row and column of the odd emoji!', BOT_VOICES, 'endb', '+0%', '-6Hz', robot=True)
+    t_end = t; e = tr.put(v, t_end + 0.1, 'cat'); e = tr.put(b, e + 0.1, 'bot'); tr.put(get_laugh(C, 1.6) * 0.7, e, 'cat'); total = e + 1.7
     tr.put(music.odd_bgm(levels, t_end, total, tr.speak), 0.0)  # nhạc nền nhanh dần, hạ nhỏ khi có người nói
     audio, env = tr.mix(total)
     st = Stage(th, f'TÌM EMOJI KHÁC BIỆT · TẬP {C + 1}', '🔍', total, env, tr.speak, char_y=1460, char_size=190)
@@ -558,16 +558,16 @@ def make_odd(th, out, D):
                 M.paste_emoji(full, lv['b'] if (c, r) == lv['pos'] else lv['a'], c * cs + cs / 2, r * cs + cs / 2, sz)
         lv['full'] = full
         dim = full.copy(); dim.putalpha(dim.getchannel('A').point(lambda v: int(v * 0.25))); lv['dim'] = dim
-        lv['tag'] = pill(f"MÀN {li + 1}/3" + ('  ·  TỰ TÌM' if li == 2 else ''), 40, th[6], '#FFFFFF')
+        lv['tag'] = pill(f"MÀN {li + 1}/4" + ('  ·  TỰ TÌM' if li == 3 else ''), 40, th[6], '#FFFFFF')
     # màn cuối: số hàng, cột chạy dọc/ngang mép lưới để khán giả bình luận vị trí
-    cs4 = levels[-1]['cs']; lay = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); d4 = ImageDraw.Draw(lay)
-    for k in range(levels[-1]['n']):
+    cs4 = levels[3]['cs']; lay = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); d4 = ImageDraw.Draw(lay)
+    for k in range(levels[3]['n']):
         d4.text((30 + k * cs4 + cs4 / 2, 15), str(k + 1), font=lab, fill=th[6], anchor='mm')
         d4.text((15, 30 + k * cs4 + cs4 / 2), str(k + 1), font=lab, fill=th[6], anchor='mm')
-    levels[-1]['labels'] = lay
-    endc = card('Nhà bạn ai tinh mắt nhất?', 'Màn cuối: hàng mấy, cột mấy?', th[0], th[1], th[4], th[5], th[6], maxh=420)
+    levels[3]['labels'] = lay
+    endc = card('Bạn tìm được mấy màn?', 'Màn 4: bình luận hàng và cột nhé!', th[0], th[1], th[4], th[5], th[6], maxh=420)
     tz = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); fz = pill(CTA_PILLS[C % len(CTA_PILLS)], 36, th[6], '#FFFFFF', '🔔')
-    hint4 = pill('Hàng mấy, cột mấy?', 26, '#FFFFFF', th[5], '💬')
+    hint4 = pill('Gõ hàng, cột vào bình luận!', 26, '#FFFFFF', th[5], '💬')
 
     def draw(t):
         im = st.base(t)
@@ -581,9 +581,9 @@ def make_odd(th, out, D):
                     for c in range(n):
                         p = (u - (r + c) * 0.16 / (2 * n)) / 0.16
                         if p > 0: M.paste_emoji(im, lv['b'] if (c, r) == lv['pos'] else lv['a'], GX + c * cs + cs / 2, GY + r * cs + cs / 2, max(4, int(sz * ease_back(p))))
-            elif t < lv['t1'] or li == 2:  # màn cuối không bao giờ lộ đáp án
+            elif t < lv['t1'] or li == 3:  # màn cuối không bao giờ lộ đáp án
                 im.alpha_composite(lv['full'], (GX, GY))
-                if li == 2: im.alpha_composite(lv['labels'], (GX - 30, GY - 30))
+                if li == 3: im.alpha_composite(lv['labels'], (GX - 30, GY - 30))
             else:
                 v = t - lv['t1']; im.alpha_composite(lv['dim'], (GX, GY))
                 cx, cy = GX + ox * cs + cs / 2, GY + oy * cs + cs / 2
@@ -592,20 +592,20 @@ def make_odd(th, out, D):
             d = ImageDraw.Draw(im); left = max(0, 1 - max(0, t - lv['cdstart']) / lv['dur'])  # thanh thời gian
             d.rounded_rectangle((GX, 1337, GX + GS, 1359), 12, fill=(255, 255, 255, 150))
             if left > 0: d.rounded_rectangle((GX, 1337, GX + max(24, GS * left), 1359), 12, fill='#FF3B30' if left < 0.3 else th[6])
-            paste_c(im, lv['tag'], W / 2, 1460 if li < 2 else 1385, 0.6 + 0.4 * ease_back(u / 0.3))
-            if li == 2: paste_c(im, hint4, W / 2, 1460, ease_back((u - 0.5) / 0.3))
+            paste_c(im, lv['tag'], W / 2, 1460 if li < 3 else 1385, 0.6 + 0.4 * ease_back(u / 0.3))
+            if li == 3: paste_c(im, hint4, W / 2, 1460, ease_back((u - 0.5) / 0.3))
         else:
             paste_c(im, endc, W / 2, 800, 0.5 + 0.5 * ease_back((t - t_end) / 0.3))
             paste_c(im, tz, W / 2, 1090, ease_back((t - t_end - 0.4) / 0.3)); paste_c(im, fz, W / 2, 1175, ease_back((t - t_end - 0.6) / 0.3))
-        rev = any(lv['t1'] <= t < lv['t1'] + 1.1 for lv in levels[:2])
+        rev = any(lv['t1'] <= t < lv['t1'] + 1.3 for lv in levels[:3])
         st.char(im, 'cat', '😹' if t >= t_end + 2 else '😸' if rev else '😺', t, x=200); st.char(im, 'bot', '🤖', t, over='👏' if rev else '🤔', x=880)
         return im
 
     L = levels
-    encode(draw, total, audio, out, shots=(0.2, L[0]['t0'] + 2, L[0]['t1'] + 0.6, L[1]['t0'] + 2, L[2]['t0'] + 3, L[2]['t1'] - 0.5, t_end + 1.5))
+    encode(draw, total, audio, out, shots=(0.2, L[0]['t0'] + 2, L[0]['t1'] + 0.6, L[1]['t0'] + 2, L[2]['t0'] + 2, L[3]['t0'] + 3, L[3]['t1'] - 0.5, t_end + 1.5))
     bs = lambda x: x.split('|')[0]
-    return (f"🔍 Tìm emoji khác biệt: {' · '.join(bs(lv['a']) + bs(lv['b']) if bs(lv['a']) != bs(lv['b']) else bs(lv['a']) for lv in levels)} \nBa màn khó dần, màn cuối dành cho bạn tự tìm: nó nằm ở hàng mấy, cột mấy? Nhà bạn ai tinh mắt nhất?\n"
-            "Spot the odd emoji! 3 levels, the last one is all yours. Which row, which column?\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + '+' + lv['b'] for lv in levels) + '@%d,%d,%d' % (levels[-1]['pos'][1] + 1, levels[-1]['pos'][0] + 1, levels[-1]['n'])
+    return (f"🔍 Tìm emoji khác biệt: {' · '.join(bs(lv['a']) + bs(lv['b']) if bs(lv['a']) != bs(lv['b']) else bs(lv['a']) for lv in levels)} (4 màn khó dần)\n4 màn khó dần, màn cuối dành cho bạn tự tìm. Tìm ra thì bình luận hàng và cột nhé!\n"
+            "Spot the odd emoji! 4 levels, the last one is all yours. Comment the row and column when you find it!\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + '+' + lv['b'] for lv in levels) + '@%d,%d,%d' % (levels[3]['pos'][1] + 1, levels[3]['pos'][0] + 1, levels[3]['n'])
 
 # ------------------------------------------------------------------ Câu hỏi của tuần: công bố lời giải màn 4 "Tìm emoji khác biệt" và câu 2 "Vua Tiếng Việt" trong tuần
 def _tuan_items(D):
@@ -1105,7 +1105,7 @@ def _single(th, out, title, emoji, ask_text, qmain, qsub, amain, asub, a_vi, a_e
 
 
 HOOKS = {
-    'odd': ['Mắt bạn tinh cỡ nào? Thử ngay!', 'Chỉ có một emoji lạc loài, bạn tìm ra không?', 'Nhìn kỹ nhé, thủ phạm đang trốn đâu đó!', 'Ba màn, càng về cuối càng khó!',
+    'odd': ['Mắt bạn tinh cỡ nào? Thử ngay!', 'Chỉ có một emoji lạc loài, bạn tìm ra không?', 'Nhìn kỹ nhé, thủ phạm đang trốn đâu đó!', 'Bốn màn, càng về cuối càng khó. Sẵn sàng chưa?',
             'Đừng chớp mắt, kẻo lỡ mất!', 'Ai mắt tinh thì thử nào!', 'Một giây lơ là là tìm không ra đâu!', 'Thử thách mắt cú vọ bắt đầu!'],
     'vuatv': ['Tiếng Việt của bạn giỏi cỡ nào?', 'Dám thử tiếng Việt cùng mình không?', 'Nghe quen mà dễ nhầm lắm đấy!', 'Câu này nhiều người viết sai đó!',
               'Cô giáo Ngữ văn nhìn thấy là mỉm cười ngay!', 'Thử xem bạn có làm Vua Tiếng Việt được không!', 'Hai câu thôi, nhưng không dễ đâu!', 'Đừng vội, nghĩ kỹ rồi hãy trả lời!'],
@@ -1295,7 +1295,7 @@ def make_emoji(th, out, D):
     t_gs = t_cd + 0.5; tr.put(gs, t_gs, 'bot'); t_hint = t_cd + THINK * 0.62; tr.put(sfx_pop(), t_hint)
     t_rv = t_cd + THINK; tr.put(sfx_ting(), t_rv); tr.put(sfx_win(), t_rv + 0.05)
     e = tr.put(a1, t_rv + 0.25, 'cat'); e = tr.put(a2, e + 0.15, 'bot')
-    t_end = e; tr.put(get_laugh(C, 1.1) * 0.8, t_end, 'cat'); total = t_end + 1.2
+    t_end = e; tr.put(get_laugh(C, 1.8) * 0.8, t_end, 'cat'); total = t_end + 1.9
     tr.put(music.calm_bgm(total, tr.speak, seed=1), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, f'ĐUỔI HÌNH BẮT CHỮ · TẬP {C + 1}', '🧩', total, env, tr.speak)
@@ -2206,7 +2206,6 @@ def build(kind, c, D):
     except Exception: KC = C
     try: THINK = float(min(12, max(4, float(D.get('think') or THINK))))
     except Exception: pass
-    if kind in ('meo', 'emoji'): THINK = min(THINK, float(_cfg_get('think_fast', 6)))  # đố nhanh: người xem trung bình chỉ ở lại 5-8 giây
     os.makedirs(WORK, exist_ok=True); M.ensure_fonts()
     set_format(want_long(kind, D)); print('Khung hình:', 'ngang (video dài)' if IS_LONG else 'dọc (Reel/Shorts)')
     music.STYLE = KC * 13 + sum(map(ord, kind)) * 7  # mỗi video một cách phối nhạc nền khác nhau
