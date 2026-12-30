@@ -11,11 +11,11 @@ var CFG = {
   WEEKEND_TIMES: [[7, 30], [11, 45], [14, 0], [16, 30], [19, 30], [21, 0]],
   WEEK_PLAN: [
     ['tienganh', 'thi', 'quyluat', 'odd', 'emoji', 'vuatv'],
-    ['dungsai', 'lop', 'tienganh', 'meo', 'emoji', 'cups'],
+    ['dungsai', 'lop', 'tienganh', 'meo', 'emoji', 'nhip'],
     ['quyluat', 'thi', 'vuatv', 'odd', 'emoji', 'dungsai'],
-    ['tienganh', 'lop', 'cups', 'meo', 'emoji', 'quyluat'],
+    ['tienganh', 'lop', 'cups', 'meo', 'emoji', 'nhip'],
     ['vuatv', 'thi', 'dungsai', 'odd', 'emoji', 'tienganh'],
-    ['cups', 'lop', 'quyluat', 'odd', 'emoji', 'tienganh'],
+    ['cups', 'lop', 'quyluat', 'odd', 'emoji', 'nhip'],
     ['vuatv', 'thi', 'dungsai', 'meo', 'emoji', 'cups']
   ],   // mốc 7:30/14:00/21:00 dành cho loạt đang tắt: bật ở bảng điều khiển là tự đăng, không đụng 3 mốc chính (khớp reel/show.py)
   EPOCH: '2026-11-23',                    // một ngày Thứ Hai
@@ -215,6 +215,8 @@ function POST_THI() { return _send(false, true, 'thi'); }
 function PREVIEW_THI() { return _send(true, false, 'thi'); }
 function POST_LOP() { return _send(false, true, 'lop'); }
 function PREVIEW_LOP() { return _send(true, false, 'lop'); }
+function POST_NHIP() { return _send(false, true, 'nhip'); }
+function PREVIEW_NHIP() { return _send(true, false, 'nhip'); }
 function POST_VUATV() { return _send(false, true, 'vuatv'); }
 function PREVIEW_VUATV() { return _send(true, false, 'vuatv'); }
 /** Thử thách IQ siêu khó của tuần (tự chạy 08:15 sáng Chủ nhật bằng GitHub Actions tuan.yml): lời giải màn 4 Tìm emoji khác biệt + câu 2 Vua Tiếng Việt trong tuần. */

@@ -52,16 +52,16 @@ ODD_PAIRS = [
 # Đuổi hình, Tìm khác biệt, tiếng Anh ưu tiên khung 16:30-21:00 (tốt nhất theo thống kê). PHẢI khớp CFG trong Apps Script (appscript/Code.gs).
 WEEK_PLAN = [
     ['tienganh', 'thi', 'quyluat', 'odd', 'emoji', 'vuatv'],  # Thứ 2
-    ['dungsai', 'lop', 'tienganh', 'meo', 'emoji', 'cups'],  # Thứ 3
+    ['dungsai', 'lop', 'tienganh', 'meo', 'emoji', 'nhip'],  # Thứ 3
     ['quyluat', 'thi', 'vuatv', 'odd', 'emoji', 'dungsai'],  # Thứ 4
-    ['tienganh', 'lop', 'cups', 'meo', 'emoji', 'quyluat'],  # Thứ 5
+    ['tienganh', 'lop', 'cups', 'meo', 'emoji', 'nhip'],  # Thứ 5
     ['vuatv', 'thi', 'dungsai', 'odd', 'emoji', 'tienganh'],  # Thứ 6
-    ['cups', 'lop', 'quyluat', 'odd', 'emoji', 'tienganh'],  # Thứ 7
+    ['cups', 'lop', 'quyluat', 'odd', 'emoji', 'nhip'],  # Thứ 7
     ['vuatv', 'thi', 'dungsai', 'meo', 'emoji', 'cups'],  # Chủ nhật
 ]
 WEEK_EPOCH = '2026-11-23'  # một ngày Thứ Hai
 DAY_TIMES = [[(7, 30), (11, 45), (14, 0), (16, 30), (19, 30), (21, 0)]] * 7  # giờ Việt Nam; 7:30, 14:00, 21:00 là mốc dự phòng cho loạt đang tắt (bỏ qua khi tắt)
-KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt', 'cups': 'Tìm mèo dưới ly', 'thi': 'Hội thi AI nhất', 'lop': 'Lớp học nhí nhố'}
+KIND_VI = {'thu': 'Thử thách mới', 'odd': 'Tìm emoji khác biệt', 'meo': 'Mèo đố', 'emoji': 'Đuổi hình bắt chữ', 'tienganh': '10 giây tiếng Anh', 'quyluat': 'Quy luật nào đây', 'dungsai': 'Đúng hay sai', 'vuatv': 'Vua Tiếng Việt', 'cups': 'Tìm mèo dưới ly', 'thi': 'Hội thi AI nhất', 'lop': 'Lớp học nhí nhố', 'nhip': 'Đọc theo nhịp'}
 
 
 def slot_kind(day, idx):
@@ -78,9 +78,11 @@ def teaser():
     """Hẹn bài kế tiếp theo lịch thật: (giờ, tên loạt)."""
     t = time.gmtime(time.time() + 7 * 3600); now = t.tm_hour * 60 + t.tm_min
     day = int((time.time() + 7 * 3600) // 86400) - _epoch_day()
+    off = _cfg_get('disabled', []) or []  # loạt đang tắt ở bảng điều khiển thì không hẹn
     for i, (h, m) in enumerate(DAY_TIMES[day % 7]):
-        if h * 60 + m > now + 20: return f"{h}:{m:02d}", KIND_VI[slot_kind(day, i)]
-    h, m = DAY_TIMES[(day + 1) % 7][0]; return f"{h}:{m:02d} mai", KIND_VI[slot_kind(day + 1, 0)]
+        if h * 60 + m > now + 20 and slot_kind(day, i) not in off: return f"{h}:{m:02d}", KIND_VI[slot_kind(day, i)]
+    i = next((k for k in range(len(DAY_TIMES[(day + 1) % 7])) if slot_kind(day + 1, k) not in off), 0)
+    h, m = DAY_TIMES[(day + 1) % 7][i]; return f"{h}:{m:02d} mai", KIND_VI[slot_kind(day + 1, i)]
 
 
 def load_v2(): return json.load(open(os.path.join(M.ROOT, 'data', 'content_v2.json'), encoding='utf8'))
@@ -123,14 +125,15 @@ def say(text, voices, tag, rate='+0%', pitch='+0Hz', robot=False):
         return np.zeros(int(SR * max(0.9, len(text) / 15.0)))
     import edge_tts
     mp3, wav, last = f'{WORK}/{tag}.mp3', f'{WORK}/{tag}.wav', None
-    for k in range(6):
-        v = voices[(k // 2) % len(voices)]
+    waits = (2, 4, 8, 15, 30, 45, 60, 75)  # dịch vụ giọng đọc hay nghẽn vài phút: chờ dài dần thay vì bỏ tin
+    for k in range(len(waits) + 1):
+        v = voices[(k // 3) % len(voices)]
         try:
             asyncio.run(edge_tts.Communicate(text, v, rate=rate, pitch=pitch).save(mp3))
             if os.path.getsize(mp3) > 1000:
                 M.to_wav(mp3, wav); x = trim(M.read_wav(wav)); break
         except Exception as e:
-            last = e; print('TTS lỗi', tag, v, e); time.sleep(2 + k)
+            last = e; print('TTS lỗi', tag, v, str(e)[:120]); time.sleep(waits[min(k, len(waits) - 1)])
     else:
         raise RuntimeError(f'TTS thất bại ({tag}): {last}')
     if robot:  # giọng hơi "máy"
@@ -256,6 +259,9 @@ def _paste_clip(canvas, im, cx, cy):
 
 def card(main, sub, fname, weight, fill, fg, subfg, w=940, maxh=620, tail=None, header=None, accent='#D6336C', top=None, max_size=88, sub_ratio=0.6):
     """Thẻ chữ bo góc (có bóng, có 'đuôi' chỉ về nhân vật đang nói). Trả về ảnh RGBA, tâm thẻ = tâm ảnh."""
+    try:  # chữ phụ màu vàng/nhạt trên thẻ sáng khó đọc: đổi sang cam đậm
+        if isinstance(fill, str) and isinstance(subfg, str) and M.lum(M.hexrgb(fill)) > 200 and M.lum(M.hexrgb(subfg)) > 150: subfg = '#C2410C'
+    except Exception: pass
     pad = 52; inner = w - 2 * pad
     hh = 70 if header else 0
     ft = M.font(M.TAGFONT, 34) if top else None
@@ -291,6 +297,9 @@ def card(main, sub, fname, weight, fill, fg, subfg, w=940, maxh=620, tail=None, 
 
 
 def pill(text, size, fill, fg, emoji=None, fname=None, weight=None):
+    try:  # chữ trắng trên nền sáng (vàng, cam nhạt) khó đọc: tự đổi sang chữ đậm
+        if str(fg).upper() == '#FFFFFF' and isinstance(fill, str) and M.lum(M.hexrgb(fill)) > 165: fg = '#1B1B2F'
+    except Exception: pass
     f = M.font(fname or M.TAGFONT, size, weight); tw = int(f.getlength(text)); e = int(size * 1.25) if emoji else 0
     w, h = tw + e + (16 if emoji else 0) + 2 * int(size * 0.8), int(size * 1.9)
     im = Image.new('RGBA', (w + 24, h + 28), (0, 0, 0, 0))
@@ -311,7 +320,7 @@ def ring(p, num, fg, bg, r=108):
     d.arc((c - R, c - R, c + R, c + R), -90, -90 + 360 * p, fill=fg, width=22 * S)
     im = im.resize((size // S, size // S), Image.LANCZOS)
     f = M.font(M.TAGFONT, 120); d = ImageDraw.Draw(im); t = str(num); tw = f.getlength(t); a, ds = f.getmetrics()
-    d.text((im.width / 2 - tw / 2, im.height / 2 - (a + ds) / 2 - 4), t, font=f, fill=fg)
+    d.text((im.width / 2 - tw / 2, im.height / 2 - (a + ds) / 2 - 4), t, font=f, fill='#1B1B2F' if isinstance(fg, str) and M.lum(M.hexrgb(fg)) > 150 else fg)
     return im
 
 
@@ -446,7 +455,7 @@ def make_meo(th, out, D):
     t_bz = e + 0.05; tr.put(sfx_buzz(), t_bz)
     t_rv = t_bz + 0.5; tr.put(sfx_ting(), t_rv); tr.put(sfx_win(), t_rv + 0.05)
     e = tr.put(a1, t_rv - 0.35, 'cat'); e = tr.put(a2, max(e, t_rv + 0.6) + 0.1, 'bot')
-    t_end = e + 0.1; tr.put(lg * 0.9, t_end, 'cat'); total = t_end + 2.5
+    t_end = e + 0.1; tr.put(lg[:int(SR * 1.3)] * 0.9, t_end, 'cat'); total = t_end + 1.4
     tr.put(music.calm_bgm(total, tr.speak, seed=4), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, f'MÈO ĐỐ · TẬP {C + 1}', '😺', total, env, tr.speak)
@@ -460,7 +469,7 @@ def make_meo(th, out, D):
     else:
         end_p = pill('Bạn đoán mất mấy giây?', 44, th[6], '#FFFFFF', '⏱️')
         end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰')
-    cdl = pill('Gõ đáp án vào bình luận!', 32, '#FFFFFF', th[5])
+    cdl = pill('Đáp án của bạn là gì?', 32, '#FFFFFF', th[5])
     CY = 660
 
     def draw(t):
@@ -518,21 +527,21 @@ def _odd_levels(kc):
 
 
 def make_odd(th, out, D):
-    levels = _odd_levels(int(os.environ.get('RID') or KC))
-    for lv, d in zip(levels, (THINK - 3.0, THINK - 1.5, THINK, THINK + 3.0)): lv['dur'] = d
+    levels = _odd_levels(int(os.environ.get('RID') or KC)); del levels[1]  # 3 màn (dễ, khó, siêu khó) thay vì 4: gọn khoảng 30 giây
+    for lv, d in zip(levels, (THINK - 4.0, THINK - 1.5, THINK)): lv['dur'] = max(3.0, d)
     tr = Track(); t = 0.0
-    lines = [hook('odd') + ' Màn một.', 'Màn hai!', 'Màn ba. Khó đấy!', 'Màn cuối, siêu khó! Hãy tự tìm nhé. Tìm ra thì bình luận hàng và cột!']
+    lines = [hook('odd'), 'Khó hơn này!', 'Màn cuối, siêu khó! Nó nằm ở hàng mấy, cột mấy?']
     for li, lv in enumerate(levels):
         v = say(lines[li], CAT_VOICES, f'l{li}', '+8%', '+22Hz')
         lv['t0'] = t; tr.put(sfx_whoosh(), t); e = tr.put(v, t + 0.1, 'cat')
-        if li == 3: lv['t0'] = t; lv['cdstart'] = e + 0.1  # màn cuối: đồng hồ chạy sau khi Mèo nói xong
+        if li == 2: lv['t0'] = t; lv['cdstart'] = e + 0.1  # màn cuối: đồng hồ chạy sau khi Mèo nói xong
         else: lv['cdstart'] = t
-        tr.put(music.acc_ticks(lv['dur'], final=(li == 3)), lv['cdstart'])
+        tr.put(music.acc_ticks(lv['dur'], final=(li == 2)), lv['cdstart'])
         lv['t1'] = lv['cdstart'] + lv['dur']
-        if li < 3: tr.put(sfx_ting(), lv['t1']); t = lv['t1'] + 1.3
+        if li < 2: tr.put(sfx_ting(), lv['t1']); t = lv['t1'] + 1.1
         else: tr.put(music.timeup(), lv['t1']); t = lv['t1'] + 0.3
-    v = say('Bạn tìm được mấy màn?', CAT_VOICES, 'end', '+6%', '+22Hz'); b = say('Comment the row and column of the odd emoji!', BOT_VOICES, 'endb', '+0%', '-6Hz', robot=True)
-    t_end = t; e = tr.put(v, t_end + 0.1, 'cat'); e = tr.put(b, e + 0.1, 'bot'); tr.put(get_laugh(C, 1.6) * 0.7, e, 'cat'); total = e + 1.7
+    v = say('Nhà bạn ai tinh mắt nhất?', CAT_VOICES, 'end', '+6%', '+22Hz'); b = say('Not me!', BOT_VOICES, 'endb', '+0%', '-6Hz', robot=True)
+    t_end = t; e = tr.put(v, t_end + 0.1, 'cat'); e = tr.put(b, e + 0.1, 'bot'); tr.put(get_laugh(C, 1.0) * 0.7, e, 'cat'); total = e + 1.0
     tr.put(music.odd_bgm(levels, t_end, total, tr.speak), 0.0)  # nhạc nền nhanh dần, hạ nhỏ khi có người nói
     audio, env = tr.mix(total)
     st = Stage(th, f'TÌM EMOJI KHÁC BIỆT · TẬP {C + 1}', '🔍', total, env, tr.speak, char_y=1460, char_size=190)
@@ -549,16 +558,16 @@ def make_odd(th, out, D):
                 M.paste_emoji(full, lv['b'] if (c, r) == lv['pos'] else lv['a'], c * cs + cs / 2, r * cs + cs / 2, sz)
         lv['full'] = full
         dim = full.copy(); dim.putalpha(dim.getchannel('A').point(lambda v: int(v * 0.25))); lv['dim'] = dim
-        lv['tag'] = pill(f"MÀN {li + 1}/4" + ('  ·  TỰ TÌM' if li == 3 else ''), 40, th[6], '#FFFFFF')
+        lv['tag'] = pill(f"MÀN {li + 1}/3" + ('  ·  TỰ TÌM' if li == 2 else ''), 40, th[6], '#FFFFFF')
     # màn cuối: số hàng, cột chạy dọc/ngang mép lưới để khán giả bình luận vị trí
-    cs4 = levels[3]['cs']; lay = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); d4 = ImageDraw.Draw(lay)
-    for k in range(levels[3]['n']):
+    cs4 = levels[-1]['cs']; lay = Image.new('RGBA', (GS + 60, GS + 60), (0, 0, 0, 0)); d4 = ImageDraw.Draw(lay)
+    for k in range(levels[-1]['n']):
         d4.text((30 + k * cs4 + cs4 / 2, 15), str(k + 1), font=lab, fill=th[6], anchor='mm')
         d4.text((15, 30 + k * cs4 + cs4 / 2), str(k + 1), font=lab, fill=th[6], anchor='mm')
-    levels[3]['labels'] = lay
-    endc = card('Bạn tìm được mấy màn?', 'Màn 4: bình luận hàng và cột nhé!', th[0], th[1], th[4], th[5], th[6], maxh=420)
+    levels[-1]['labels'] = lay
+    endc = card('Nhà bạn ai tinh mắt nhất?', 'Màn cuối: hàng mấy, cột mấy?', th[0], th[1], th[4], th[5], th[6], maxh=420)
     tz = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); fz = pill(CTA_PILLS[C % len(CTA_PILLS)], 36, th[6], '#FFFFFF', '🔔')
-    hint4 = pill('Gõ hàng, cột vào bình luận!', 26, '#FFFFFF', th[5], '💬')
+    hint4 = pill('Hàng mấy, cột mấy?', 26, '#FFFFFF', th[5], '💬')
 
     def draw(t):
         im = st.base(t)
@@ -572,9 +581,9 @@ def make_odd(th, out, D):
                     for c in range(n):
                         p = (u - (r + c) * 0.16 / (2 * n)) / 0.16
                         if p > 0: M.paste_emoji(im, lv['b'] if (c, r) == lv['pos'] else lv['a'], GX + c * cs + cs / 2, GY + r * cs + cs / 2, max(4, int(sz * ease_back(p))))
-            elif t < lv['t1'] or li == 3:  # màn cuối không bao giờ lộ đáp án
+            elif t < lv['t1'] or li == 2:  # màn cuối không bao giờ lộ đáp án
                 im.alpha_composite(lv['full'], (GX, GY))
-                if li == 3: im.alpha_composite(lv['labels'], (GX - 30, GY - 30))
+                if li == 2: im.alpha_composite(lv['labels'], (GX - 30, GY - 30))
             else:
                 v = t - lv['t1']; im.alpha_composite(lv['dim'], (GX, GY))
                 cx, cy = GX + ox * cs + cs / 2, GY + oy * cs + cs / 2
@@ -583,20 +592,20 @@ def make_odd(th, out, D):
             d = ImageDraw.Draw(im); left = max(0, 1 - max(0, t - lv['cdstart']) / lv['dur'])  # thanh thời gian
             d.rounded_rectangle((GX, 1337, GX + GS, 1359), 12, fill=(255, 255, 255, 150))
             if left > 0: d.rounded_rectangle((GX, 1337, GX + max(24, GS * left), 1359), 12, fill='#FF3B30' if left < 0.3 else th[6])
-            paste_c(im, lv['tag'], W / 2, 1460 if li < 3 else 1385, 0.6 + 0.4 * ease_back(u / 0.3))
-            if li == 3: paste_c(im, hint4, W / 2, 1460, ease_back((u - 0.5) / 0.3))
+            paste_c(im, lv['tag'], W / 2, 1460 if li < 2 else 1385, 0.6 + 0.4 * ease_back(u / 0.3))
+            if li == 2: paste_c(im, hint4, W / 2, 1460, ease_back((u - 0.5) / 0.3))
         else:
             paste_c(im, endc, W / 2, 800, 0.5 + 0.5 * ease_back((t - t_end) / 0.3))
             paste_c(im, tz, W / 2, 1090, ease_back((t - t_end - 0.4) / 0.3)); paste_c(im, fz, W / 2, 1175, ease_back((t - t_end - 0.6) / 0.3))
-        rev = any(lv['t1'] <= t < lv['t1'] + 1.3 for lv in levels[:3])
+        rev = any(lv['t1'] <= t < lv['t1'] + 1.1 for lv in levels[:2])
         st.char(im, 'cat', '😹' if t >= t_end + 2 else '😸' if rev else '😺', t, x=200); st.char(im, 'bot', '🤖', t, over='👏' if rev else '🤔', x=880)
         return im
 
     L = levels
-    encode(draw, total, audio, out, shots=(0.2, L[0]['t0'] + 2, L[0]['t1'] + 0.6, L[1]['t0'] + 2, L[2]['t0'] + 2, L[3]['t0'] + 3, L[3]['t1'] - 0.5, t_end + 1.5))
+    encode(draw, total, audio, out, shots=(0.2, L[0]['t0'] + 2, L[0]['t1'] + 0.6, L[1]['t0'] + 2, L[2]['t0'] + 3, L[2]['t1'] - 0.5, t_end + 1.5))
     bs = lambda x: x.split('|')[0]
-    return (f"🔍 Tìm emoji khác biệt: {' · '.join(bs(lv['a']) + bs(lv['b']) if bs(lv['a']) != bs(lv['b']) else bs(lv['a']) for lv in levels)} (4 màn khó dần)\n4 màn khó dần, màn cuối dành cho bạn tự tìm. Tìm ra thì bình luận hàng và cột nhé!\n"
-            "Spot the odd emoji! 4 levels, the last one is all yours. Comment the row and column when you find it!\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + '+' + lv['b'] for lv in levels) + '@%d,%d,%d' % (levels[3]['pos'][1] + 1, levels[3]['pos'][0] + 1, levels[3]['n'])
+    return (f"🔍 Tìm emoji khác biệt: {' · '.join(bs(lv['a']) + bs(lv['b']) if bs(lv['a']) != bs(lv['b']) else bs(lv['a']) for lv in levels)} \nBa màn khó dần, màn cuối dành cho bạn tự tìm: nó nằm ở hàng mấy, cột mấy? Nhà bạn ai tinh mắt nhất?\n"
+            "Spot the odd emoji! 3 levels, the last one is all yours. Which row, which column?\n\n#SongVuiMoiNgay #TimDiemKhacBiet #OddOneOut #EmojiChallenge #BrainTeaser"), 'odd-' + '-'.join(lv['a'] + '+' + lv['b'] for lv in levels) + '@%d,%d,%d' % (levels[-1]['pos'][1] + 1, levels[-1]['pos'][0] + 1, levels[-1]['n'])
 
 # ------------------------------------------------------------------ Câu hỏi của tuần: công bố lời giải màn 4 "Tìm emoji khác biệt" và câu 2 "Vua Tiếng Việt" trong tuần
 def _tuan_items(D):
@@ -1011,7 +1020,7 @@ _SPREAD = {}
 
 def fresh_idx(name, items, kc, ids, D, gap=4):
     """Như spread_idx nhưng bỏ qua kịch bản đã đăng (D['posted'], cũ -> mới); hết kho thì lấy bài đăng lâu nhất."""
-    posted = list(D.get('posted') or []); n = len(items)
+    posted = [str(x).split('+cta')[0].split('+long')[0] for x in (D.get('posted') or [])]; n = len(items)
     last = lambda i: max([k for k, x in enumerate(posted) if x == ids[i] or x.startswith(ids[i] + '-')] or [-1])
     for j in range(n):
         i = spread_idx(name, items, kc + j, gap)
@@ -1073,7 +1082,7 @@ def _single(th, out, title, emoji, ask_text, qmain, qsub, amain, asub, a_vi, a_e
     a_card = card(amain, asub, th[0], th[1], '#FFFFFF', afg, '#1971C2', header=header, accent='#2BAE66', top=top, maxh=600, max_size=110)
     end_p = pill('Bạn đoán đúng không?', 44, th[6], '#FFFFFF', '⏱️')
     end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰')
-    cdl = pill('Gõ đáp án vào bình luận!', 32, '#FFFFFF', th[5]); CY = 660
+    cdl = pill('Đáp án của bạn là gì?', 32, '#FFFFFF', th[5]); CY = 660
 
     def draw(t):
         im = st.base(t)
@@ -1096,7 +1105,7 @@ def _single(th, out, title, emoji, ask_text, qmain, qsub, amain, asub, a_vi, a_e
 
 
 HOOKS = {
-    'odd': ['Mắt bạn tinh cỡ nào? Thử ngay!', 'Chỉ có một emoji lạc loài, bạn tìm ra không?', 'Nhìn kỹ nhé, thủ phạm đang trốn đâu đó!', 'Bốn màn, càng về cuối càng khó. Sẵn sàng chưa?',
+    'odd': ['Mắt bạn tinh cỡ nào? Thử ngay!', 'Chỉ có một emoji lạc loài, bạn tìm ra không?', 'Nhìn kỹ nhé, thủ phạm đang trốn đâu đó!', 'Ba màn, càng về cuối càng khó!',
             'Đừng chớp mắt, kẻo lỡ mất!', 'Ai mắt tinh thì thử nào!', 'Một giây lơ là là tìm không ra đâu!', 'Thử thách mắt cú vọ bắt đầu!'],
     'vuatv': ['Tiếng Việt của bạn giỏi cỡ nào?', 'Dám thử tiếng Việt cùng mình không?', 'Nghe quen mà dễ nhầm lắm đấy!', 'Câu này nhiều người viết sai đó!',
               'Cô giáo Ngữ văn nhìn thấy là mỉm cười ngay!', 'Thử xem bạn có làm Vua Tiếng Việt được không!', 'Hai câu thôi, nhưng không dễ đâu!', 'Đừng vội, nghĩ kỹ rồi hãy trả lời!'],
@@ -1229,7 +1238,7 @@ def make_vuatv(th, out, D):
     r1 = card(ans_card, q1['ex'], th[0], th[1], '#FFFFFF', '#0B6B3A', '#1971C2', header='ĐÁP ÁN · ANSWER', accent='#2BAE66', maxh=700, max_size=90, sub_ratio=0.4)
     c2 = card(lt, hint, th[0], th[1], th[4], th[5], th[6], tail='left', top='Xếp lại các chữ cái thành từ có nghĩa', maxh=700, max_size=96, sub_ratio=0.45)
     tag1, tag2 = pill('CÂU 1/2', 40, th[6], '#FFFFFF'), pill('CÂU 2/2', 40, th[6], '#FFFFFF'); tag2c = pill('THỬ THÁCH: ĐOÁN TỪ', 40, th[6], '#FFFFFF')
-    cdl = pill('Gõ đáp án vào bình luận!', 32, '#FFFFFF', th[5]); end_p = pill('Gõ đáp án câu 2 vào bình luận!', 36, th[6], '#FFFFFF', '💬')
+    cdl = pill('Đáp án của bạn là gì?', 32, '#FFFFFF', th[5]); end_p = pill('Gõ đáp án câu 2 vào bình luận!', 36, th[6], '#FFFFFF', '💬')
     end_e = pill(f'Tiếp theo {teaser()[0]} · {teaser()[1]}', 32, '#FFFFFF', th[5], '⏰'); CY = 700
 
     def draw(t):
@@ -1286,7 +1295,7 @@ def make_emoji(th, out, D):
     t_gs = t_cd + 0.5; tr.put(gs, t_gs, 'bot'); t_hint = t_cd + THINK * 0.62; tr.put(sfx_pop(), t_hint)
     t_rv = t_cd + THINK; tr.put(sfx_ting(), t_rv); tr.put(sfx_win(), t_rv + 0.05)
     e = tr.put(a1, t_rv + 0.25, 'cat'); e = tr.put(a2, e + 0.15, 'bot')
-    t_end = e; tr.put(get_laugh(C, 1.8) * 0.8, t_end, 'cat'); total = t_end + 1.9
+    t_end = e; tr.put(get_laugh(C, 1.1) * 0.8, t_end, 'cat'); total = t_end + 1.2
     tr.put(music.calm_bgm(total, tr.speak, seed=1), 0.0)  # nhạc nền nhẹ, đổi theo từng video
     audio, env = tr.mix(total)
     st = Stage(th, f'ĐUỔI HÌNH BẮT CHỮ · TẬP {C + 1}', '🧩', total, env, tr.speak)
@@ -1674,7 +1683,7 @@ def _wrap_img(text, size, fg, maxw=860, lines=3, weight=None):
     return im
 
 
-def _karaoke(text, size, maxw=860, lines=4, weight=None):
+def _karaoke(text, size, maxw=860, lines=4, weight=None, dark=False):
     """Phụ đề từng từ (karaoke): trả về (danh sách ảnh, mốc thời gian tương đối 0..1 của từng từ). Từ đang đọc màu vàng, từ chưa đọc mờ hơn."""
     f = M.font(M.TAGFONT, size, weight); words = text.split(); rows, cur = [], []
     for w_ in words:
@@ -1682,7 +1691,7 @@ def _karaoke(text, size, maxw=860, lines=4, weight=None):
         if cur and f.getlength(t_) > maxw: rows.append(cur); cur = [w_]
         else: cur.append(w_)
     rows.append(cur)
-    if len(rows) > lines: return _karaoke(text, size - 6, maxw, lines, weight)
+    if len(rows) > lines: return _karaoke(text, size - 6, maxw, lines, weight, dark)
     a, ds = f.getmetrics(); lh = int((a + ds) * 1.1); W_, H_ = maxw + 40, lh * len(rows) + 24; sp = f.getlength(' ')
     pos = []
     for ri, r_ in enumerate(rows):
@@ -1693,7 +1702,8 @@ def _karaoke(text, size, maxw=860, lines=4, weight=None):
         im = Image.new('RGBA', (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         for i, (w_, x, y) in enumerate(pos):
             col = (255, 224, 102, 255) if i == cur_i else (255, 255, 255, 255) if i < cur_i else (255, 255, 255, 165)
-            d.text((x, y), w_, font=f, fill=col, stroke_width=4, stroke_fill=(20, 20, 40, 255))
+            if dark: d.text((x, y), w_, font=f, fill=(224, 49, 49, 255) if i == cur_i else (27, 27, 47, 255 if i < cur_i else 90))  # trên thẻ trắng
+            else: d.text((x, y), w_, font=f, fill=col, stroke_width=4, stroke_fill=(20, 20, 40, 255))
         imgs.append(im)
     wt = [len(w_) + 1 for w_, _, _ in pos]; tot = float(sum(wt)); acc = 0; marks = []
     for x in wt: marks.append(acc / tot); acc += x
@@ -1722,30 +1732,29 @@ def make_thi(th, out, D):
     cfg = _THI_MODES[mode]; cs = ep['c']; n = len(cs); rng = random.Random(KC * 7 + 3)
     # ---- âm thanh và mốc thời gian
     tr = Track(); tr.put(sfx_whoosh(), 0.0)
-    _hk = ep['hook']
-    if _cfg_get('thi_teaser', True): _hk = ep['title'].capitalize() + '? Xem đến thí sinh cuối, bất ngờ lắm!'  # móc ngắn, gợi tò mò, giữ người xem đến cuối
-    e = tr.put(say(_hk, CAT_VOICES, 'hk', '+8%', '+22Hz'), 0.25, 'cat'); t_h = e + 0.15
-    tr.put(sfx_riser(0.5), t_h - 0.1); tr.put(sfx_bonk(), t_h + 0.4)
-    segs = []; t = t_h + 0.95
+    _hk = ep['title'].capitalize() + '?'  # vào thẳng câu hỏi, không giới thiệu (số liệu: mất nửa người xem trong 5 giây đầu)
+    e = tr.put(say(_hk, CAT_VOICES, 'hk', '+8%', '+22Hz'), 0.1, 'cat'); t_h = e
+    tr.put(sfx_bonk(), t_h)
+    segs = []; t = t_h + 0.2
     for i, cn in enumerate(cs):
         tw = i == n - 1; s = dict(i=i, tw=tw, t0=t, cn=cn)
         if tw: tr.put(sfx_scratch(), t - 0.05)
         tr.put(sfx_whoosh(), t)
-        e = tr.put(say(cn['line'], CAT_VOICES, f'c{i}', '+8%', '+22Hz'), t + 0.3, 'cat'); s['t_line'] = e
+        _ln = cn['line'] if tw else cn['label'].capitalize() + ': ' + cn['show']  # hai thí sinh đầu nói một câu ngắn, dành thời gian cho cú bất ngờ cuối
+        e = tr.put(say(_ln, CAT_VOICES, f'c{i}', '+8%', '+22Hz'), t + 0.2, 'cat'); s['t_line'] = e; s['t_say'] = t + 0.2
         if cn.get('popup'): s['t_pop'] = t + 0.3 + 0.55 * (e - t - 0.3); tr.put(sfx_ring(1.4), s['t_pop'])
-        ts = e + 0.3; s['t_sc'] = ts; s['scores'] = [10, 10, 10] if tw else [rng.choice([8, 9, 9, 10]) for _ in range(3)]
+        ts = e + 0.12; s['t_sc'] = ts; s['scores'] = [10, 10, 10] if tw else [rng.choice([8, 9, 9, 10]) for _ in range(3)]
         for k in range(3): tr.put(sfx_ting(), ts + k * 0.2)
         if not tw:
-            tr.put(sfx_clap(1.8, i + KC) * 0.8, ts)
-            eb = tr.put(say(cn['bot'] or 'Wow!', BOT_VOICES, f'b{i}', '+0%', '-6Hz', robot=True), ts + 0.9, 'bot'); t = eb + 0.45; s['cheer'] = (ts, t)
+            tr.put(sfx_clap(1.0, i + KC) * 0.8, ts)
+            t = ts + 1.05; s['cheer'] = (ts, t)
         else: t = ts + 0.9
         s['t_end'] = t; segs.append(s)
     t_run = t; tr.put(sfx_siren(1.7), t_run)
     e = tr.put(say(ep['final'], CAT_VOICES, 'fin', '+8%', '+22Hz'), t_run + 0.2, 'cat')
     eb = tr.put(say(ep['bot_end'], BOT_VOICES, 'bfin', '+0%', '-6Hz', robot=True), e + 0.15, 'bot')
     t_win = max(eb, t_run + 2.2); tr.put(sfx_win(), t_win - 0.8)
-    ask = ep.get('ask', ''); t_ask = t_win + 0.3; total = t_win + 1.8
-    if ask: ea = tr.put(say(ask, CAT_VOICES, 'ask', '+8%', '+22Hz'), t_ask, 'cat'); total = ea + 1.6
+    ask = ep.get('ask', ''); t_ask = t_win + 0.3; total = t_win + (2.2 if ask else 1.0)  # câu hỏi cuối chỉ hiện chữ, không đọc
     bg = music.calm_bgm(total, tr.speak, seed=KC + 5).copy(); i0, i1 = int((segs[-1]['t0'] - 0.05) * SR), int(t_run * SR); bg[i0:i1] = 0  # nhạc tắt cái rụp ở cú twist
     tr.put(bg * 0.7, 0.0)
     audio, env = tr.mix(total)
@@ -1755,6 +1764,7 @@ def make_thi(th, out, D):
     title_img = _wrap_img('HỘI THI ' + ep['title'], 92, ink, 820, 4, 900)
     banners = [pill(f"THÍ SINH {s['i'] + 1}: {s['cn']['label']}", 46, '#E8590C' if s['tw'] else th[6], '#FFFFFF') for s in segs]
     texts = [_wrap_img(s['cn']['show'], 60, ink, 840, 3, 800) for s in segs]
+    kar, kmk = _karaoke(cs[-1]['line'], 48, 860, 4, 800, True)  # thí sinh cuối: chữ chạy theo lời, không lộ câu chốt
     win_pill = pill(ep['winner'], 58, '#E8590C', '#FFFFFF', '🥇')
     pops = [(pill(s['cn']['popup'], 62, '#262626', '#FFFFFF', s['cn'].get('popup_emoji', '📞')), pill('ĐANG GỌI...', 34, '#2F9E44', '#FFFFFF')) if s['cn'].get('popup') else None for s in segs]
     ask_img = _wrap_img(ep.get('ask', ' '), 56, '#FFFFFF', 860, 3, 900); ask_bg = Image.new('RGBA', (ask_img.width + 30, ask_img.height + 20), (0, 0, 0, 0)); ImageDraw.Draw(ask_bg).rounded_rectangle((0, 0, ask_bg.width - 1, ask_bg.height - 1), 40, fill='#E8590C'); ask_bg.alpha_composite(ask_img, (15, 10))
@@ -1773,8 +1783,8 @@ def make_thi(th, out, D):
         if t_run <= t < t_run + 0.6: u_ = t - t_run; shake = (16 * math.exp(-u_ * 4) * math.sin(u_ * 70), 12 * math.exp(-u_ * 4) * math.cos(u_ * 60))
         if t < segs[0]['t0']:  # ----- mở đầu: tên hội thi
             paste_c(im, card0, W / 2, cardy, 0.9 + 0.1 * ease_back(t / 0.4))
-            paste_c(im, title_img, W / 2, cardy - 20, 0.85 + 0.15 * ease_back((t - 0.2) / 0.4) + 0.02 * math.sin(t * 9))
-            M.paste_emoji(im, '🏆', W / 2, cardy - 215, int(130 + 14 * math.sin(t * 6)))
+            paste_c(im, title_img, W / 2, cardy + 50, 0.85 + 0.15 * ease_back((t - 0.2) / 0.4) + 0.02 * math.sin(t * 9))
+            M.paste_emoji(im, '🏆', W / 2, cardy - 200, int(120 + 14 * math.sin(t * 6)))
             if mode == 'live': paste_c(im, live_p, 215, 445)
             st.char(im, 'cat', '😺', t, x=W / 2, y=1500, size=400, boost=1.3)
             cheer = False; ru = -1
@@ -1789,9 +1799,12 @@ def make_thi(th, out, D):
                 paste_c(im, banners[s['i']], W / 2, 345, ease_back(u / 0.3))
                 ems = s['cn']['scene'].split(); k = len(ems)
                 for j, ch in enumerate(ems):
-                    p = ease_back((u - 0.15 - 0.12 * j) / 0.35); sz = 300 if k == 1 else 235 if k == 2 else 200
+                    p = ease_back((u - 0.08 * j) / 0.25); sz = 300 if k == 1 else 235 if k == 2 else 200
                     M.paste_emoji(im, ch, W / 2 + (j - (k - 1) / 2) * (310 if k == 2 else 270), cardy - 80 + 8 * math.sin(t * 3 + j), int(sz * max(0.05, p)), rot=7 * math.sin(t * 5 + j), alpha=min(1.0, max(0.0, p * 3)))
-                paste_c(im, texts[s['i']], W / 2, cardy + 215, ease_back((u - 0.5) / 0.3))
+                if s['tw'] and t < s['t_line']:
+                    if t >= s['t_say']:
+                        pr = min(0.999, (t - s['t_say']) / max(0.3, s['t_line'] - s['t_say'])); paste_c(im, kar[max(q for q, m_ in enumerate(kmk) if m_ <= pr)], W / 2, cardy + 165)
+                else: paste_c(im, texts[s['i']], W / 2, cardy + 215, ease_back((t - s['t_line']) / 0.2 if s['tw'] else (u - 0.1) / 0.25))
                 pp = pops[s['i']]
                 if pp and s['t_pop'] <= t < s['t_sc']:
                     uu = t - s['t_pop']; py = 520 + 12 * math.sin(t * 38) * (1 if t < s['t_sc'] - 0.1 else 0); paste_c(im, pp[1], W / 2, py - 85, ease_back(uu / 0.2)); paste_c(im, pp[0], W / 2, py, ease_back(uu / 0.25))
@@ -1826,8 +1839,81 @@ def make_thi(th, out, D):
     encode(draw, total, audio, out, shots=(t_h * 0.6, segs[0]['t0'] + 1.6, segs[0]['t_sc'] + 1.0, segs[-1]['t0'] + 1.2, segs[-1].get('t_pop', segs[-1]['t0'] + 1) + 0.6, segs[-1]['t_sc'] + 0.3, t_run + 0.5, t_win))
     rows = '\n'.join(f"{['1️⃣', '2️⃣', '3️⃣'][i]} {c['label']}: {c['show']}" for i, c in enumerate(cs[:-1]))
     cap = (f"🏆 HỘI THI {ep['title']}! Thí sinh nào sẽ thắng?\n\n{rows}\n3️⃣ ...và thí sinh cuối khiến ban giám khảo bỏ chạy! 😂\n\n"
-           "👇 " + ep.get('ask', 'Bạn nghĩ ai thắng? Bình luận nhé!') + " \n\n#SongVuiMoiNgay #HoiThi #VuiMoiNgay " + ep.get('tags', ''))
+           "👇 " + ep.get('ask', 'Bạn nghĩ ai thắng?') + " \n\n#SongVuiMoiNgay #HoiThi #VuiMoiNgay " + ep.get('tags', ''))
     return cap, f"thi-{ep['id']}-{mode}"
+
+
+# ------------------------------------------------------------------ Loạt "Đọc theo nhịp": 4 hình có tên gần âm, đọc to đúng phách, nhanh dần (nhạc tự tổng hợp)
+NHIP = [('dua', 'dưa 🍉 dừa 🥥 dứa 🍍 ngựa 🐴'), ('keo', 'kẹo 🍬 kéo ✂️ heo 🐷 mèo 🐱'), ('ca', 'cá 🐟 cà 🍅 gà 🐔 quà 🎁'), ('de', 'dê 🐐 dế 🦗 lê 🍐 ghế 🪑'),
+        ('cua', 'cua 🦀 rùa 🐢 vua 👑 mưa 🌧️'), ('may', 'mây ☁️ cây 🌳 giày 👟 váy 👗'), ('bo', 'bò 🐄 bơ 🥑 nơ 🎀 cờ 🚩'), ('khi', 'khỉ 🐒 bí 🎃 ví 👛 chỉ 🧵'),
+        ('tao', 'táo 🍎 áo 👕 pháo 🧨 sao ⭐'), ('den', 'đèn 💡 kèn 🎺 sen 🪷 kem 🍦'), ('voi', 'voi 🐘 vòi 🚰 môi 👄 nồi 🍲'), ('tho', 'thỏ 🐰 chó 🐶 nho 🍇 cỏ 🌿'),
+        ('chuoi', 'chuối 🍌 muối 🧂 suối 🏞️ núi ⛰️'), ('rang', 'răng 🦷 trăng 🌙 rắn 🐍 trứng 🥚'), ('banh', 'bánh 🍰 chanh 🍋 tranh 🖼️ canh 🥣'), ('ho', 'hổ 🐯 ngô 🌽 tô 🍜 ô ☂️'),
+        ('tim', 'tim ❤️ kim 🪡 chim 🐦 phim 🎬'), ('song', 'sóng 🌊 bóng ⚽ hồng 🌹 trống 🥁')]
+_NHIP_BPM = (104, 122, 142, 164)
+
+
+def _nhip_rounds(rng):
+    out = [[0, 0, 1, 1, 2, 2, 3, 3], [0, 1, 2, 3, 0, 1, 2, 3]]
+    for _ in range(2):  # hai màn cuối xáo trộn, không có hai hình giống nhau đứng liền
+        while True:
+            o = [0, 0, 1, 1, 2, 2, 3, 3]; rng.shuffle(o)
+            if all(a != b for a, b in zip(o, o[1:])) and o not in out: out.append(o); break
+    return out
+
+
+def make_nhip(th, out, D):
+    import unicodedata
+    rid = str(os.environ.get('RID') or D.get('rid') or '').strip()
+    st_ = next((x for x in NHIP if x[0] == rid), None) or NHIP[fresh_idx('nhip', [(x[1],) for x in NHIP], KC, ['nhip-' + x[0] for x in NHIP], D)]
+    tk = st_[1].split(); ws, em = tk[0::2], tk[1::2]; rounds = _nhip_rounds(random.Random(KC * 53 + sum(map(ord, st_[0]))))
+    tr = Track(); vw = [say(w_ + '!', CAT_VOICES, f'w{i}', '+0%', '+22Hz') for i, w_ in enumerate(ws)]
+    intro = ['Đọc to đúng nhịp, líu lưỡi là thua!', 'Đến lượt bạn!', 'Mất chữ rồi! Nhanh hơn!', 'Siêu tốc!']
+    t = 0.0; R = []
+    for i, order in enumerate(rounds):
+        b = 60.0 / _NHIP_BPM[i]; x = say(intro[i], CAT_VOICES, f'in{i}', '+12%', '+22Hz')
+        lead = max(4, int(math.ceil((len(x) / SR + 0.1) / b))) if i == 0 else 4  # nhịp lấy đà
+        r = dict(t0=t, b=b, go=t + lead * b, order=order); r['t1'] = r['go'] + 8 * b
+        tr.put(x if i == 0 else x[:int(SR * lead * b)], t + 0.02, 'cat'); tr.put(music.beat_loop(lead, 8, b, i), t)
+        if i == 0:
+            for k, o in enumerate(order): v = vw[o][:int(SR * b * 1.05)].copy(); m = min(len(v), 600); v[-m:] *= np.linspace(1, 0, m); tr.put(v, r['go'] + k * b, 'cat')
+        R.append(r); t = r['t1']
+    flat = unicodedata.normalize('NFD', ws[0].replace('đ', 'd')).encode('ascii', 'ignore').decode()
+    t_e = t; tr.put(sfx_scratch(), t_e); e = tr.put(say(f'{flat}, {flat}, {flat}... Oh no, my tongue!', BOT_VOICES, 'rb', '+10%', '-6Hz', robot=True), t_e + 0.15, 'bot')
+    e = tr.put(say('Nhà bạn ai đọc trọn bốn màn?', CAT_VOICES, 'ask', '+10%', '+22Hz'), e + 0.05, 'cat'); total = e + 0.5
+    audio, env = tr.mix(total)
+    st = Stage(th, 'ĐỌC THEO NHỊP', '🥁', total, env, tr.speak, char_y=1440, char_size=290)
+    CW, CHH, X0, Y0 = 240, 330, 60, 480; f = M.font(M.TAGFONT, 58, 800)
+    def cell(i, on, word):
+        im = Image.new('RGBA', (CW, CHH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((8, 8, CW - 8, CHH - 8), 36, fill='#FFE066' if on else '#FFFFFF', outline='#E8590C' if on else th[6], width=12 if on else 5)
+        M.paste_emoji(im, em[i], CW / 2, 128 if word else CHH / 2, 168 if word else 186)
+        if word: d.text((CW / 2, 268), ws[i], font=f, fill='#1B1B2F', anchor='mm')
+        return im
+    cells = {(i, on, w_): cell(i, on, w_) for i in range(4) for on in (0, 1) for w_ in (0, 1)}
+    tags = [pill(x, 46, c, '#FFFFFF') for x, c in (('MÀN 1 · NGHE MÈO ĐỌC', '#2F9E44'), ('MÀN 2 · ĐẾN LƯỢT BẠN', '#1C7ED6'), ('MÀN 3 · KHÔNG CÓ CHỮ', '#E8590C'), ('MÀN 4 · SIÊU TỐC', '#E03131'))]
+    endc = card('Nhà bạn ai đọc trọn 4 màn?', 'Who can finish all 4 rounds?', th[0], th[1], th[4], th[5], th[6], maxh=460)
+
+    def draw(t):
+        im = st.base(t)
+        if t < t_e:
+            ri = max(i for i, r in enumerate(R) if t >= r['t0']); r = R[ri]; u = t - r['t0']; b = r['b']; wd = 1 if ri < 2 else 0
+            k = int((t - r['go']) / b) if t >= r['go'] else -1; ph = ((t - r['t0']) % b) / b
+            paste_c(im, tags[ri], W / 2, 395, 1 + 0.06 * (1 - ph))
+            for q in range(8):
+                p = 1.0 if ri == 0 else ease_back((u - q * b * 0.3) / 0.18)  # hình bật ra dần trong nhịp lấy đà
+                if q == k: p = 1.13 - 0.10 * ph
+                if q != k and p > 0.02: paste_c(im, cells[(r['order'][q], 0, wd)], X0 + (q % 4) * CW + CW / 2, Y0 + (q // 4) * (CHH + 10) + CHH / 2, p)
+            if 0 <= k < 8: paste_c(im, cells[(r['order'][k], 1, wd)], X0 + (k % 4) * CW + CW / 2, Y0 + (k // 4) * (CHH + 10) + CHH / 2, 1.13 - 0.10 * ph)
+            y = 1440 - 34 * abs(math.sin(math.pi * u / b))  # hai nhân vật nhún đúng phách
+            st.char(im, 'cat', '😸' if ri < 2 else '🙀', t, y=y); st.char(im, 'bot', '🤖', t, y=1440 - 34 * abs(math.cos(math.pi * u / b)), over='💦' if ri > 1 else '🎵')
+        else:
+            u = t - t_e; paste_c(im, endc, W / 2, 780, 0.6 + 0.4 * ease_back(u / 0.3))
+            st.char(im, 'cat', '😹', t); st.char(im, 'bot', '🤖', t, over='😵')
+        return im
+
+    encode(draw, total, audio, out, shots=(0.1, R[0]['go'] + R[0]['b'] * 2.3, R[1]['go'] + 1, R[2]['go'] + 0.9, R[3]['go'] + 0.7, t_e + 0.8))
+    return (f"🥁 Đọc to theo nhịp: {', '.join(a + ' ' + b for a, b in zip(ws, em))}\nBốn màn nhanh dần, từ màn 3 là mất chữ. Líu lưỡi là thua! 😂\nSay the word on the beat, Vietnamese edition!\n\n"
+            "👇 Nhà bạn ai đọc trọn 4 màn?\n\n#SongVuiMoiNgay"), 'nhip-' + st_[0]
 
 
 # ------------------------------------------------------------------ Chuyên mục "Lớp học nhí nhố": nhiều tình huống, nhân vật cố định có chiêu lặp lại
@@ -1968,12 +2054,19 @@ def _avatar(who, mood='n', mouth=0, hand=0):
     out = im.resize((w0, h0), Image.LANCZOS); _AV[key] = out; return out
 
 
+_LOP_DONE = {'kiemtra', 'chiabai', 'daotriet', 'giotoan', 'thuhai'}  # đã đăng trọn các cảnh trước 30/12, không tách phần 2
+
+
 def make_lop(th, out, D):
     if not _LOP: _LOP.extend(json.load(open(os.path.join(M.ROOT, 'data', 'lop.json'), encoding='utf8')))
-    rid = os.environ.get('RID') or D.get('rid')
-    ep = next((e for e in _LOP if rid and e['id'] == str(rid).strip()), None) or _LOP[fresh_idx('lop', [(e['id'],) for e in _LOP], KC, ['lop-%s' % e['id'] for e in _LOP], D)]
-    _mx = int(_cfg_get('lop_max_skits', 0) or 0)
-    if _mx and len(ep['skits']) > _mx: ep = dict(ep); ep['skits'] = ep['skits'][:_mx - 1] + [ep['skits'][-1]]  # gọn lại: giữ chân người xem (video ngắn giữ chân tốt hơn)
+    rid = str(os.environ.get('RID') or D.get('rid') or '').strip()
+    # mỗi tập tách thành 2 video ngắn: phần 1 = hai cảnh đầu, phần 2 (_b) = cảnh ba + cảnh Cuối Lớp
+    parts = []
+    for e in _LOP:
+        parts.append((e, e['skits'][:2], e['id']))
+        if len(e['skits']) >= 4 and e['id'] not in _LOP_DONE: parts.append((e, [e['skits'][2], e['skits'][-1]], e['id'] + '_b'))
+    pt = next((p for p in parts if rid and p[2] == rid), None) or parts[fresh_idx('lop', [(p[2] + ' ' + ' '.join(k['tag'] for k in p[1]),) for p in parts], KC, ['lop-' + p[2] for p in parts], D)]
+    ep = dict(pt[0]); ep['skits'] = pt[1]; pid = pt[2]
     tr = Track(); tr.put(sfx_whoosh(), 0.0)
     segs = []  # (t0, t1, who, text, skit)
 
@@ -1983,16 +2076,15 @@ def make_lop(th, out, D):
         e = tr.put(x, at, 'cat' if who == 'co' else 'bot' if who == 'rb' else None)
         return e
 
-    t = 0.3; w0, txt0 = ep['hook']; e = speak(w0, txt0, t, 'hk'); segs.append((t, e, w0, txt0, -1)); t = e + 0.35
-    tr.put(sfx_riser(0.4), t - 0.5); tr.put(sfx_bonk(), t - 0.1); t += 0.3
+    t = 0.0  # vào thẳng cảnh 1, không lời dẫn
     skit_t = []; n = 0
     for si, sk in enumerate(ep['skits']):
-        st0 = t; tr.put(sfx_ting(), t); tr.put(sfx_whoosh() * 0.7, max(0.0, t - 0.12)); t += 0.55
+        st0 = t; tr.put(sfx_ting(), t); tr.put(sfx_whoosh() * 0.7, max(0.0, t - 0.12)); t += 0.12 if si == 0 else 0.35
         for who, text in sk['lines']:
             if who == 'teo' and 'Dạ có' in text: tr.put(sfx_pop(), t)
-            e = speak(who, text, t, f'l{n}'); n += 1; segs.append((t, e, who, text, si)); t = e + 0.3
-        skit_t.append((st0, t)); tr.put(sfx_clap(1.3, si + KC) * 0.9, t); t += 0.9
-    tq = t; e = speak('co', ep['ask'], tq, 'ask'); segs.append((tq, e, 'co', ep['ask'], 99)); tr.put(sfx_win(), e - 0.5); total = e + 1.5
+            e = speak(who, text, t, f'l{n}'); n += 1; segs.append((t, e, who, text, si)); t = e + 0.16
+        skit_t.append((st0, t)); tr.put(get_laugh(KC + si, 1.2) * 0.8, t); tr.put(sfx_clap(1.1, si + KC) * 0.6, t); t += 0.9
+    tq = t; segs.append((tq, tq + 2.0, 'co', ep['ask'], 99)); tr.put(sfx_win(), tq); total = tq + 2.2  # câu hỏi cuối chỉ hiện chữ
     tr.put(music.calm_bgm(total, tr.speak, seed=KC + 9) * 0.7, 0.0)  # nhạc nền nhỏ lại để lời thoại và hiệu ứng nổi
     audio, env = tr.mix(total)
     st = Stage(th, ep['title'].split(': ', 1)[-1], '🏫', total, env, tr.speak, char_y=1700, char_size=230)  # thanh tiêu đề chỉ ghi tên tập, tên loạt đã có ở nhãn bên dưới
@@ -2013,12 +2105,12 @@ def make_lop(th, out, D):
         si = sg[4]; tg = tags[-1] if si < 0 else tags[min(si, len(tags) - 2)]
         paste_c(im, card, W / 2, cardy, 1.0); paste_c(im, tg, W / 2, 345, ease_back((t - (skit_t[si][0] if 0 <= si < len(skit_t) else 0)) / 0.3) if si >= 0 else 1.0)
         who = sg[2]; em, nm, *_ = _LSP[who]; u = t - sg[0]
-        talking = cur is not None and cur[2] == who
+        talking = cur is not None and cur[2] == who and sg[4] != 99
         bob = 10 * abs(math.sin(t * 11)) if talking else 0
         lg = 0 <= si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9
-        cot = cur is not None and cur[2] == 'co'
+        cot = talking and who == 'co'
         paste_c(im, _avatar('co', 'laugh' if lg else 'smirk', 1 if (cot and int(t * 9) % 2 == 0) else 0), W / 2, cardy - 142 - (8 * abs(math.sin(t * 11)) if cot else 0), 0.76)
-        paste_c(im, sdim[who], W / 2, cardy - 20); _ki, _km = imgs[id(sg)]; _pr = max(0.0, min(0.999, (t - sg[0]) / max(0.3, sg[1] - sg[0]))); _wi = max(i for i, m_ in enumerate(_km) if m_ <= _pr)
+        paste_c(im, sdim[who], W / 2, cardy - 20); _ki, _km = imgs[id(sg)]; _pr = 0.999 if sg[4] == 99 else max(0.0, min(0.999, (t - sg[0]) / max(0.3, sg[1] - sg[0]))); _wi = max(i for i, m_ in enumerate(_km) if m_ <= _pr)
         paste_c(im, _ki[_wi], W / 2, cardy + 140, ease_back(u / 0.25))
         if 'sổ' in sg[3] and who == 'co' and u > 0.4: M.paste_emoji(im, '📒', W - 210, cardy + 235, 90, rot=-10 + 8 * math.sin(t * 12))
         if si >= 0 and si < len(skit_t) and skit_t[si][1] <= t < skit_t[si][1] + 0.9: laugh = True
@@ -2041,7 +2133,7 @@ def make_lop(th, out, D):
     encode(draw, total, audio, out, shots=tuple([0.6] + [skit_t[i][0] + 2.5 for i in range(len(skit_t))] + [total - 1.0]))
     cap = (f"🏫 {ep['title']}! Cô Mèo, Tí Mách, Bin Xoáy, Tèo Ngủ, Na Học Giỏi và Robot Tây lại gây náo loạn cả lớp! 😂\n\n"
            f"👇 {ep['ask']}\n\n#SongVuiMoiNgay " + ep.get('tags', ''))
-    return cap, f"lop-{ep['id']}"
+    return cap, 'lop-' + pid
 
 
 def _cta_pick():
@@ -2092,7 +2184,7 @@ def want_long(kind, D):
     return KC % 2 == 1
 
 
-_HT_NICHE = {'lop': ['#LopHocNhiNho', '#HaiHocDuong'], 'thi': ['#HoiThiAI', '#AiLieuNhat'], 'emoji': ['#DuoiHinhBatChu', '#DoVui'], 'odd': ['#TimDiemKhacBiet', '#BrainTeaser'],
+_HT_NICHE = {'nhip': ['#DocTheoNhip', '#SayTheWord'], 'lop': ['#LopHocNhiNho', '#HaiHocDuong'], 'thi': ['#HoiThiAI', '#AiLieuNhat'], 'emoji': ['#DuoiHinhBatChu', '#DoVui'], 'odd': ['#TimDiemKhacBiet', '#BrainTeaser'],
              'meo': ['#CauDoVui', '#Riddle'], 'dungsai': ['#DungHaySai', '#KienThucVui'], 'quyluat': ['#QuyLuat', '#IQ'], 'tienganh': ['#HocTiengAnh', '#TiengAnhMoiNgay'],
              'vuatv': ['#VuaTiengViet', '#DoVui'], 'cups': ['#TimMeoDuoiLy', '#ThuThachMat'], 'tuan': ['#ThuThachIQ', '#DoVui']}
 _HT_BROAD = ['#FBReels', '#XuHuong', '#Reels', '#ViralReels']   # 1 thẻ phủ rộng, xoay vòng
@@ -2115,6 +2207,7 @@ def build(kind, c, D):
     except Exception: KC = C
     try: THINK = float(min(12, max(4, float(D.get('think') or THINK))))
     except Exception: pass
+    if kind in ('meo', 'emoji'): THINK = min(THINK, float(_cfg_get('think_fast', 6)))  # đố nhanh: người xem trung bình chỉ ở lại 5-8 giây
     os.makedirs(WORK, exist_ok=True); M.ensure_fonts()
     set_format(want_long(kind, D)); print('Khung hình:', 'ngang (video dài)' if IS_LONG else 'dọc (Reel/Shorts)')
     music.STYLE = KC * 13 + sum(map(ord, kind)) * 7  # mỗi video một cách phối nhạc nền khác nhau
@@ -2123,7 +2216,7 @@ def build(kind, c, D):
     if SEASON:  # đổi màu nền, màu nhấn theo dịp
         th[2], th[3], th[6] = season.pick_bg(SEASON, KC * 5 + sum(map(ord, kind)) * 3 + _vn_days())
     out = f'{WORK}/final.mp4'
-    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'cups': make_cups, 'thi': make_thi, 'lop': make_lop, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
+    cap, cid = {'meo': make_meo, 'odd': make_odd, 'emoji': make_emoji, 'tuan': make_tuan, 'dungsai': make_dungsai, 'quyluat': make_quyluat, 'cups': make_cups, 'thi': make_thi, 'lop': make_lop, 'nhip': make_nhip, 'tienganh': make_tienganh, 'vuatv': make_vuatv, 'thu': make_thu}[kind](th, out, D)
     try: cap = cap.rsplit('\n\n#', 1)[0] + '\n\n' + _hashtags(kind)
     except Exception as e: print('Thẻ lỗi', e)
     if D.get('cta') or kind == 'tuan':  # mỗi tuần một lần ở mỗi loạt: thêm màn kêu gọi theo dõi

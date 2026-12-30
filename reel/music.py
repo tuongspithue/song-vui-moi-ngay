@@ -110,9 +110,9 @@ def section(sec, bpm, minor=False, key=0, dens=1, clap=False, seed=0):
 def odd_bgm(levels, t_end, total, speak, gain=0.20):
     """Nhạc nền theo màn: nhịp nhanh dần, đến màn cuối chuyển sang giọng thứ căng thẳng. Hạ nhỏ khi Mèo/Robot đang nói."""
     out = np.zeros(int(total * SR) + SR)
-    plan = [(levels[0]['t0'], levels[1]['t0'], 104, False, 0, 1, False), (levels[1]['t0'], levels[2]['t0'], 112, False, 2, 1, False),
-            (levels[2]['t0'], levels[3]['t0'], 122, False, 4, 1, True), (levels[3]['t0'], t_end, 132, True, 0, 2, True),
-            (t_end, total, 108, False, 0, 1, False)]
+    st = [(104, False, 0, 1, False), (112, False, 2, 1, False), (122, False, 4, 1, True), (132, True, 0, 2, True)]; n = len(levels)
+    ends = [lv['t0'] for lv in levels[1:]] + [t_end]
+    plan = [(lv['t0'], ends[i]) + (st[-1] if i == n - 1 else st[min(i, 2)]) for i, lv in enumerate(levels)] + [(t_end, total, 108, False, 0, 1, False)]
     for k, (a, b, bpm, minor, key, dens, clap) in enumerate(plan):
         x = section(b - a, bpm, minor, key, dens, clap, seed=k)
         if k == len(plan) - 1: x = x * np.linspace(1, 0.2, len(x))
@@ -176,3 +176,18 @@ def timeup(g=0.5):
     """Hết giờ ở màn cuối: tiếng trượt xuống 'ngao ngán' rồi im."""
     tt = _t(0.7); f = 700 * np.exp(-tt * 2.2)
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 4) * g
+
+
+def beat_loop(lead, n, b, lv=0):
+    """Nhịp cho "Đọc theo nhịp": lead phách lấy đà + n phách đọc, mỗi phách dài b giây. Tự tổng hợp."""
+    L = lead + n; out = np.zeros(int(SR * (L * b + 0.05))); rng = np.random.default_rng(11 + lv); key = 45 + 2 * lv
+    riff = (0, 3, 7, 10, 7, 3, 5, 7)
+    for k in range(L):
+        at = k * b; go = k >= lead
+        _add(out, _kick(0.6 if go else 0.4), at)
+        if k % 2: _add(out, _clap(rng, 0.34), at)
+        for h in range(2): _add(out, _hat(rng, 0.10), at + h * b / 2)
+        _add(out, _bass(_hz(key + (0, 0, 5, 7)[(k // 2) % 4]), min(0.4, b), 0.30), at)
+        _add(out, _marimba(_hz(key + 24 + riff[k % 8]), 0.25, 0.20), at); _add(out, _marimba(_hz(key + 24 + riff[(k + 3) % 8]), 0.2, 0.12), at + b / 2)
+        if not go and k >= lead - 4: tt = _t(0.07); _add(out, np.sin(2 * np.pi * (1320 if k == lead - 1 else 880) * tt) * np.exp(-tt * 30) * 0.35, at)
+    return out * 0.62
