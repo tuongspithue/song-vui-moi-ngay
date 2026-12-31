@@ -1,18 +1,19 @@
 {
+ "cat_pitch": 12,
+ "quiet": {
+  "from": 23,
+  "to": 5,
+  "on": false
+ },
  "paused": false,
+ "cat_speed": 15,
+ "lop_max_skits": 3,
  "disabled": [
   "tienganh",
   "quyluat",
   "dungsai",
-  "cups"
+  "cups",
+  "lop"
  ],
- "quiet": {
-  "on": false,
-  "to": 5,
-  "from": 23
- },
- "lop_max_skits": 3,
- "cat_pitch": 12,
- "long": false,
- "cat_speed": 15
+ "long": false
 }
