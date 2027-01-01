@@ -30,4 +30,8 @@ for h in st.get('history', []):
             row[m['name']] = val
     else:
         row['err_i'] = str(d)[:150]
+    if h in st['history'][-40:]:  # dấu hiệu bị hạn chế: trạng thái, quyền riêng tư, khoá bình luận
+        for k, f in (('status', 'status'), ('pub', 'published,privacy,embeddable,content_category'), ('can', 'comments.summary(true).limit(0){id}')):
+            c, d = get(v, fields=f)
+            row['x_' + k] = {a: b for a, b in d.items() if a != 'id'} if c == 200 else str(d)[:160]
     rows.append(row); print(json.dumps(row, ensure_ascii=False))
