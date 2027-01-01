@@ -1849,6 +1849,16 @@ NHIP = [('dua', 'dưa 🍉 dừa 🥥 dứa 🍍 ngựa 🐴'), ('keo', 'kẹo �
         ('tao', 'táo 🍎 áo 👕 pháo 🧨 sao ⭐'), ('den', 'đèn 💡 kèn 🎺 sen 🪷 kem 🍦'), ('voi', 'voi 🐘 vòi 🚰 môi 👄 nồi 🍲'), ('tho', 'thỏ 🐰 chó 🐶 nho 🍇 cỏ 🌿'),
         ('chuoi', 'chuối 🍌 muối 🧂 suối 🏞️ núi ⛰️'), ('rang', 'răng 🦷 trăng 🌙 rắn 🐍 trứng 🥚'), ('banh', 'bánh 🍰 chanh 🍋 tranh 🖼️ canh 🥣'), ('ho', 'hổ 🐯 ngô 🌽 tô 🍜 ô ☂️'),
         ('tim', 'tim ❤️ kim 🪡 chim 🐦 phim 🎬'), ('song', 'sóng 🌊 bóng ⚽ hồng 🌹 trống 🥁')]
+# Câu hỏi cuối riêng cho từng bộ từ (chữ Việt, phụ đề Anh): hỏi thật, vui, không xin bình luận
+NHIP_ASK = {'dua': ('Miệng bạn thế nào rồi, còn thẳng không?', 'How is your mouth doing?'), 'keo': ('Lưỡi bạn đã thắt nơ chưa?', 'Is your tongue tied in a bow yet?'),
+            'ca': ('Bạn vừa gọi con gà là con gì thế?', 'What did you just call the chicken?'), 'de': ('Bạn có vừa mời con dê ngồi ghế không?', 'Did you just offer the goat a chair?'),
+            'cua': ('Ai vừa phong con rùa làm vua đấy?', 'Who just crowned the turtle?'), 'may': ('Hàm bạn còn đủ ốc vít không?', 'Any screws loose in your jaw?'),
+            'bo': ('Bạn vừa đeo nơ cho bò hay cho bơ?', 'Did the cow get the bow, or the avocado?'), 'khi': ('Lưỡi bạn xin nghỉ phép chưa?', 'Has your tongue asked for a day off?'),
+            'tao': ('Người ngồi cạnh bạn đang nhìn bạn kiểu gì?', 'How is the person next to you looking at you?'), 'den': ('Miệng bạn cần bảo hành chưa?', 'Does your mouth need a repair?'),
+            'voi': ('Lưỡi bạn đang ở đâu, có còn trong miệng không?', 'Where is your tongue now?'), 'tho': ('Con chó vừa ăn nho hay ăn cỏ vậy?', 'Did the dog eat grapes or grass?'),
+            'chuoi': ('Bạn vừa chấm chuối với muối à?', 'Did you just dip a banana in salt?'), 'rang': ('Răng với lưỡi bạn đã làm hòa chưa?', 'Have your teeth and tongue made up?'),
+            'banh': ('Bạn vừa đọc hay vừa nhai thế?', 'Were you reading or chewing?'), 'ho': ('Hổ nghe bạn đọc xong có còn sợ bạn không?', 'Is the tiger scared of you now?'),
+            'tim': ('Tim bạn đập nhanh hơn hay lưỡi bạn nhanh hơn?', 'Which is faster, your heart or your tongue?'), 'song': ('Ai trong nhà vừa chạy ra xem bạn có sao không?', 'Did anyone come to check on you?')}
 _NHIP_BPM = (104, 122, 142, 164)
 
 
@@ -1868,7 +1878,7 @@ def make_nhip(th, out, D):
     tk = st_[1].split(); ws, em = tk[0::2], tk[1::2]; rounds = _nhip_rounds(random.Random(KC * 53 + sum(map(ord, st_[0]))))
     tr = Track(); vw = [say(w_ + '!', CAT_VOICES, f'w{i}', '+0%', '+22Hz') for i, w_ in enumerate(ws)]
     intro = ['Đọc to đúng nhịp, líu lưỡi là thua!', 'Đến lượt bạn!', 'Mất chữ rồi! Nhanh hơn!', 'Siêu tốc!']
-    t = 0.0; R = []
+    aq, aq_en = NHIP_ASK[st_[0]]; t = 0.0; R = []
     for i, order in enumerate(rounds):
         b = 60.0 / _NHIP_BPM[i]; x = say(intro[i], CAT_VOICES, f'in{i}', '+12%', '+22Hz')
         lead = max(4, int(math.ceil((len(x) / SR + 0.1) / b))) if i == 0 else 4  # nhịp lấy đà
@@ -1879,7 +1889,7 @@ def make_nhip(th, out, D):
         R.append(r); t = r['t1']
     flat = unicodedata.normalize('NFD', ws[0].replace('đ', 'd')).encode('ascii', 'ignore').decode()
     t_e = t; tr.put(sfx_scratch(), t_e); e = tr.put(say(f'{flat}, {flat}, {flat}... Oh no, my tongue!', BOT_VOICES, 'rb', '+10%', '-6Hz', robot=True), t_e + 0.15, 'bot')
-    e = tr.put(say('Nhà bạn ai đọc trọn bốn màn?', CAT_VOICES, 'ask', '+10%', '+22Hz'), e + 0.05, 'cat'); total = e + 0.5
+    e = tr.put(say(aq, CAT_VOICES, 'ask', '+10%', '+22Hz'), e + 0.05, 'cat'); total = e + 0.5
     audio, env = tr.mix(total)
     st = Stage(th, 'ĐỌC THEO NHỊP', '🥁', total, env, tr.speak, char_y=1440, char_size=290)
     CW, CHH, X0, Y0 = 240, 330, 60, 480; f = M.font(M.TAGFONT, 58, 800)
@@ -1891,7 +1901,7 @@ def make_nhip(th, out, D):
         return im
     cells = {(i, on, w_): cell(i, on, w_) for i in range(4) for on in (0, 1) for w_ in (0, 1)}
     tags = [pill(x, 46, c, '#FFFFFF') for x, c in (('MÀN 1 · NGHE MÈO ĐỌC', '#2F9E44'), ('MÀN 2 · ĐẾN LƯỢT BẠN', '#1C7ED6'), ('MÀN 3 · KHÔNG CÓ CHỮ', '#E8590C'), ('MÀN 4 · SIÊU TỐC', '#E03131'))]
-    endc = card('Nhà bạn ai đọc trọn 4 màn?', 'Who can finish all 4 rounds?', th[0], th[1], th[4], th[5], th[6], maxh=460)
+    endc = card(aq, aq_en, th[0], th[1], th[4], th[5], th[6], maxh=460)
 
     def draw(t):
         im = st.base(t)
@@ -1913,7 +1923,7 @@ def make_nhip(th, out, D):
 
     encode(draw, total, audio, out, shots=(0.1, R[0]['go'] + R[0]['b'] * 2.3, R[1]['go'] + 1, R[2]['go'] + 0.9, R[3]['go'] + 0.7, t_e + 0.8))
     return (f"🥁 Đọc to theo nhịp: {', '.join(a + ' ' + b for a, b in zip(ws, em))}\nBốn màn nhanh dần, từ màn 3 là mất chữ. Líu lưỡi là thua! 😂\nSay the word on the beat, Vietnamese edition!\n\n"
-            "👇 Nhà bạn ai đọc trọn 4 màn?\n\n#SongVuiMoiNgay"), 'nhip-' + st_[0]
+            f"👇 {aq}\n\n#SongVuiMoiNgay"), 'nhip-' + st_[0]
 
 
 # ------------------------------------------------------------------ Chuyên mục "Lớp học nhí nhố": nhiều tình huống, nhân vật cố định có chiêu lặp lại
