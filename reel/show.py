@@ -1111,7 +1111,7 @@ HOOKS = {
               'Cô giáo Ngữ văn nhìn thấy là mỉm cười ngay!', 'Thử xem bạn có làm Vua Tiếng Việt được không!', 'Hai câu thôi, nhưng không dễ đâu!', 'Đừng vội, nghĩ kỹ rồi hãy trả lời!'],
     'meo': ['Câu đố này làm Robot Tây vò đầu bứt tai!', 'Bạn nhanh hơn Robot Tây không?', 'Nghe thì dễ, nghĩ mới khó!', 'Đố bạn đấy, đừng nhìn đáp án nhé!',
             'Robot Tây đoán sai mất rồi, còn bạn thì sao?', 'Thử vận may đầu óc nào!', 'Mèo Vui đố, bạn dám thử không?', 'Đoán đúng thì bạn cực kỳ nhanh trí!'],
-    'cups': ['Mèo Vui vừa giấu một bí mật dưới cái ly. Bạn đoán ra không?', 'Ba, hai, một, xáo ly! Bạn có bắt kịp không?', 'Mèo Vui thách bạn: mắt bạn nhanh hơn tay mèo không?', 'Có một bạn nhỏ đang trốn. Ly nào giấu bạn ấy đây?', 'Chỉ cần nhìn thật kỹ là bạn thắng. Sẵn sàng chưa?', 'Robot Tây tự tin lắm, nhưng bạn thì sao nhỉ?', 'Ly chạy nhanh lắm đó, đừng rời mắt nhé!', 'Ai theo dõi giỏi, giơ tay lên! Thử nhé!', 'Năm màn chơi, càng lúc càng nhanh. Bạn trụ được mấy màn?', 'Bí mật nằm dưới một cái ly. Chọn đúng là thắng!', 'Thử xem trí nhớ mắt của bạn cỡ nào nào!', 'Mèo Vui xáo ly đây, nhìn kỹ nha!'],
+    'cups': ['Mèo Vui vừa giấu một bí mật dưới cái ly. Bạn đoán ra không?', 'Ba, hai, một, xáo ly! Bạn có bắt kịp không?', 'Mèo Vui thách bạn: mắt bạn nhanh hơn tay mèo không?', 'Có một bạn nhỏ đang trốn. Ly nào giấu bạn ấy đây?', 'Chỉ cần nhìn thật kỹ là bạn thắng. Sẵn sàng chưa?', 'Robot Tây tự tin lắm, nhưng bạn thì sao nhỉ?', 'Ly chạy nhanh lắm đó, đừng rời mắt nhé!', 'Ai theo dõi giỏi, giơ tay lên! Thử nhé!', 'Ba màn chơi, càng lúc càng nhanh. Bạn trụ được mấy màn?', 'Bí mật nằm dưới một cái ly. Chọn đúng là thắng!', 'Thử xem trí nhớ mắt của bạn cỡ nào nào!', 'Mèo Vui xáo ly đây, nhìn kỹ nha!'],
     'dungsai': ['Bạn có chắc mình biết điều này?', 'Nhiều người tin sai điều này đấy!', 'Đúng hay sai? Phải suy nghĩ nhanh nhé!', 'Kiến thức quen mà dễ nhầm!',
                 'Thử xem trực giác của bạn chuẩn không!', 'Đừng tin vội, hãy suy nghĩ!', 'Ai cũng tưởng biết, nhưng chưa chắc!', 'Một câu nhanh, đúng hay sai?'],
     'quyluat': ['Bạn nhìn ra quy luật trong mấy giây?', 'Dãy số này giấu một bí mật!', 'Thử thách IQ trong tích tắc!', 'Giỏi toán mới nhìn ra nhanh được!',
@@ -1415,13 +1415,13 @@ def _hammer(phi, alpha=1.0):
 
 def make_cups(th, out, D):
     rg = random.Random(KC * 53 + 7)
-    kinds_ = [x for x in range(len(_ITEMS))]; pick_ = rg.sample(kinds_, 5)
-    if not any(k < 12 for k in pick_[:3]): pick_[0] = rg.randrange(12)  # luôn có ít nhất một bạn thú trong ba màn đầu
-    if not any(k >= 12 for k in pick_): pick_[rg.randrange(1, 5)] = rg.randrange(12, len(_ITEMS))  # và ít nhất một báu vật
+    kinds_ = [x for x in range(len(_ITEMS))]; pick_ = rg.sample(kinds_, 3)
+    if not any(k < 12 for k in pick_): pick_[0] = rg.randrange(12)  # luôn có ít nhất một bạn thú
+    if not any(k >= 12 for k in pick_): pick_[rg.randrange(1, 3)] = rg.randrange(12, len(_ITEMS))  # và ít nhất một báu vật
     names = [_ITEMS[k] for k in pick_]
     extra = KC % 3
     pal = rg.sample(_CUPC, 6); sm = rg.sample(_CUPC, 3)  # màu ly đổi theo từng video
-    base = [dict(n=3, m=3, d0=0.70, think=3.0, same=False, gag=False), dict(n=4, m=5, d0=0.55, think=3.0, same=False, gag=False),
+    base = [  # ba màn, tất cả ly cùng màu (bỏ hai màn ly khác màu theo yêu cầu 1/1/2027)
             dict(n=4, m=7, d0=0.45, think=3.5, same=True, gag=True), dict(n=5, m=8, d0=0.36, think=3.5, same=True, gag=False),
             dict(n=6, m=11, d0=0.27, think=4.0, same=True, gag=True)]
     CR, CP = '+6%', '+22Hz'
@@ -1434,7 +1434,7 @@ def make_cups(th, out, D):
     e = tr.put(say(hook('cups'), CAT_VOICES, 'in', CR, CP), HOOK + 0.25, 'cat'); t = e + 0.2
     R = []
     for r, B in enumerate(base):
-        n, m, d0, think = B['n'], B['m'] + (extra if r else 0), B['d0'], B['think']; nm, em, up = names[r]
+        n, m, d0, think = B['n'], B['m'] + extra, B['d0'], B['think']; nm, em, up = names[r]
         while True:
             cat0 = rg.randrange(n); occ = list(range(n)); sw = []
             for k in range(m):
@@ -1442,8 +1442,7 @@ def make_cups(th, out, D):
                 j = rg.choice([x for x in range(n) if x != i]); sw.append((i, j)); occ[i], occ[j] = occ[j], occ[i]
             fs = occ.index(cat0)
             if fs != cat0: break
-        line = [f'Màn một. Tìm {nm} nào!', f'Màn hai. Tìm {nm}. Nhanh hơn nhé!', f'Màn ba. Các ly giờ giống hệt nhau. Tìm {nm} nào!',
-                f'Màn bốn. Tìm {nm}. Nhanh hơn nữa!', f'Màn cuối. Tìm {nm}. Siêu nhanh!'][r]
+        line = [f'Màn một. Các ly giống hệt nhau. Tìm {nm} nào!', f'Màn hai. Tìm {nm}. Nhanh hơn nữa!', f'Màn cuối. Tìm {nm}. Siêu nhanh!'][r]
         t0 = t; tr.put(sfx_whoosh(), t); e = tr.put(say(line, CAT_VOICES, f'r{r}', CR, CP), t + 0.1, 'cat'); t_lift = e + 0.2
         tr.put(sfx_pop(), t_lift); tr.put(sfx_pop(), t_lift + 1.3)
         tt = t_lift + 1.7; swl = []
@@ -1459,9 +1458,9 @@ def make_cups(th, out, D):
             t_rv = G['end'] + 0.1
         tr.put(sfx_ting(), t_rv); tr.put(sfx_win(), t_rv + 0.05)
         e = tr.put(say(f'Ly số {_NUMW[fs]}! Là {nm}!', CAT_VOICES, f'a{r}', CR, CP), t_rv + 0.1, 'cat')
-        if r == 4: e = tr.put(say('Beep boop, I lost track of everything!', BOT_VOICES, 'a5', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
+        if r == 2: e = tr.put(say('Beep boop, I lost track of everything!', BOT_VOICES, 'a5', '+0%', '-6Hz', robot=True), e + 0.1, 'bot')
         R.append(dict(n=n, cat0=cat0, fs=fs, sw=swl, t0=t0, t_lift=t_lift, t_th=t_th, t_rv=t_rv, think=think, t_end=e + 0.9, G=G, same=B['same'], nm=nm, em=em, up=up,
-                      col=sm[(r - 2) % 3] if B['same'] else None)); t = e + 0.9
+                      col=sm[r])); t = e + 0.9
     lg = get_laugh(C, 2.4); t_end = t; tr.put(lg * 0.9, t_end, 'cat'); total = t_end + 2.7
     R[-1]['t_end'] = total + 1
     tr.put(music.calm_bgm(total, tr.speak, seed=3), 0.0)
@@ -1470,13 +1469,13 @@ def make_cups(th, out, D):
     st = Stage(th, f'TÌM MÈO DƯỚI LY · #{KC + 1}', '🥤', total, env, tr.speak, char_y=850 if L else 1330, char_size=230 if L else 270)
     SPC = 1500 if L else 940; BANY = 165 if L else 330; CX0, BX0 = (200, 1720) if L else (250, 830); SPM, CWM = (380, 270) if L else (300, 210)
     labels = [pill(str(k + 1), 44, '#FFFFFF', th[5]) for k in range(6)]
-    tags = ['', ' · NHANH HƠN', ' · LY GIỐNG HỆT!', ' · NHANH NỮA!', ' · SIÊU NHANH!']
-    banners = [pill(f'MÀN {i + 1}/5 · TÌM {q["up"]}{tags[i]}', 34, th[6], '#FFFFFF', q['em']) for i, q in enumerate(R)]
+    tags = [' · LY GIỐNG HỆT!', ' · NHANH NỮA!', ' · SIÊU NHANH!']
+    banners = [pill(f'MÀN {i + 1}/3 · TÌM {q["up"]}{tags[i]}', 34, th[6], '#FFFFFF', q['em']) for i, q in enumerate(R)]
     revp = [pill(f'LY SỐ {q["fs"] + 1}!', 54, '#2BAE66', '#FFFFFF', q['em']) for q in R]
     cdl = pill('Bình luận số ly bạn chọn!', 32, '#FFFFFF', th[5]); bonk = pill('BỐP!', 92, '#F03E3E', '#FFFFFF').rotate(8, expand=True, resample=Image.BICUBIC); hookp = pill('ĐOÁN SAI LÀ BỊ GÕ!', 44, '#F03E3E', '#FFFFFF', '🔨')
     end_p = pill('Bạn tìm ra hết chưa?', 44, th[6], '#FFFFFF', '⏱️'); nxt = teaser(); end_e = pill(f'{nxt[0]} · {nxt[1]}', 32, '#FFFFFF', th[5], '⏰')
     YT = 700 if L else 850
-    QH = dict(n=4, cat0=3, fs=3, sw=[(-5.0, 0.1, 0, 0)], t0=0.0, t_lift=1e9, t_th=1e9, t_rv=1e9, think=3.0, t_end=1e9, G=HG, same=False, nm='', em='😺', up='', col=None)
+    QH = dict(n=4, cat0=3, fs=3, sw=[(-5.0, 0.1, 0, 0)], t0=0.0, t_lift=1e9, t_th=1e9, t_rv=1e9, think=3.0, t_end=1e9, G=HG, same=False, nm='', em='😺', up='', col=sm[0])
 
     def sx(n, s): sp = min(SPM, SPC / n); return W / 2 + (s - (n - 1) / 2) * sp
 
@@ -1563,11 +1562,11 @@ def make_cups(th, out, D):
         if shake: im = im.transform(im.size, Image.AFFINE, (1, 0, shake[0], 0, 1, shake[1]), resample=Image.BILINEAR)
         return im
 
-    g1, g3 = R[2]['G'], R[4]['G']
-    encode(draw, total, audio, out, shots=(HG['hs'] + 0.3, HG['hit'] + 0.04, HG['hit'] + 0.3, R[0]['t_lift'] + 0.7, R[1]['sw'][1][0] + 0.15, g1['open'] + 0.5, g1['hit'] + 0.3, R[2]['sw'][2][0] + 0.1, g3['hit'] + 0.3, R[4]['sw'][3][0] + 0.1, R[4]['t_rv'] + 0.6))
+    g1, g3 = R[0]['G'], R[2]['G']
+    encode(draw, total, audio, out, shots=(HG['hs'] + 0.3, HG['hit'] + 0.3, R[0]['t_lift'] + 0.7, R[0]['sw'][1][0] + 0.15, g1['hit'] + 0.3, R[1]['t_th'] + 1, R[2]['sw'][2][0] + 0.1, g3['hit'] + 0.3, R[2]['t_rv'] + 0.6, t_end + 1))
     cap = ("🥤 Tìm mèo dưới ly! Nhìn thật kỹ, theo dõi xem ly nào đang giấu báu vật, rồi bình luận số ly nhé.\n"
            "🥤 Cup Shuffle! Watch the cups and tell us which one hides the treasure.\n\n"
-           "⏱️ 5 màn, nhanh dần và khó dần! Mỗi màn bình luận số ly bạn chọn nhé.\n\n"
+           "⏱️ 3 màn, ly giống hệt nhau, nhanh dần! Mỗi màn bình luận số ly bạn chọn nhé.\n\n"
            "#SongVuiMoiNgay #TimMeoDuoiLy #CupShuffle #ThuThachMat #BrainTeaser")
     return cap, f'cups-{KC % 9}-' + ''.join(str(q['fs']) for q in R)
 
