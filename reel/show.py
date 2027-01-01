@@ -1848,7 +1848,19 @@ NHIP = [('dua', 'dưa 🍉 dừa 🥥 dứa 🍍 ngựa 🐴'), ('keo', 'kẹo �
         ('cua', 'cua 🦀 rùa 🐢 vua 👑 mưa 🌧️'), ('may', 'mây ☁️ cây 🌳 giày 👟 váy 👗'), ('bo', 'bò 🐄 bơ 🥑 nơ 🎀 cờ 🚩'), ('khi', 'khỉ 🐒 bí 🎃 ví 👛 chỉ 🧵'),
         ('tao', 'táo 🍎 áo 👕 pháo 🧨 sao ⭐'), ('den', 'đèn 💡 kèn 🎺 sen 🪷 kem 🍦'), ('voi', 'voi 🐘 vòi 🚰 môi 👄 nồi 🍲'), ('tho', 'thỏ 🐰 chó 🐶 nho 🍇 cỏ 🌿'),
         ('chuoi', 'chuối 🍌 muối 🧂 suối 🏞️ núi ⛰️'), ('rang', 'răng 🦷 trăng 🌙 rắn 🐍 trứng 🥚'), ('banh', 'bánh 🍰 chanh 🍋 tranh 🖼️ canh 🥣'), ('ho', 'hổ 🐯 ngô 🌽 tô 🍜 ô ☂️'),
-        ('tim', 'tim ❤️ kim 🪡 chim 🐦 phim 🎬'), ('song', 'sóng 🌊 bóng ⚽ hồng 🌹 trống 🥁')]
+        ('tim', 'tim ❤️ kim 🪡 chim 🐦 phim 🎬'), ('song', 'sóng 🌊 bóng ⚽ hồng 🌹 trống 🥁'),
+        # bổ sung 1/1/2027
+        ('ma', 'ma 👻 má 👩 mã 🐴 mạ 🌱'), ('boo', 'bò 🐄 bố 👨 bó 💐 bơ 🥑'), ('co', 'cò 🦩 cỏ 🌿 cọ 🌴 có ✅'),
+        ('nam', 'nấm 🍄 nằm 🛌 tắm 🛁 cắm 🔌'), ('cuoi', 'cười 😄 mười 🔟 lười 🦥 người 🧍'), ('khoc', 'khóc 😭 ốc 🐚 tóc 💇 cóc 🐸'),
+        ('cau', 'câu 🎣 trâu 🐃 sâu 🐛 dâu 🍓'), ('gau', 'gấu 🐻 cầu 🌉 lẩu 🍲 dầu 🛢️'), ('guong', 'giường 🛏️ đường 🛣️ gương 🪞 xương 🦴'),
+        ('kien', 'kiến 🐜 tiền 💵 điện ⚡ thuyền 🛶'), ('cua2', 'cửa 🚪 cưa 🪚 sữa 🥛 mưa ☔'), ('bua', 'búa 🔨 múa 💃 lúa 🌾 vua 👑'),
+        ('dua2', 'đũa 🥢 cua 🦀 chùa 🛕 rùa 🐢'), ('bay', 'bay ✈️ cày 🚜 váy 👗 chạy 🏃'), ('cao', 'cáo 🦊 báo 🐆 bão 🌀 pháo 🎆'),
+        ('hoa', 'hoa 🌸 khóa 🔒 loa 📢 tòa 🏢'), ('tuyet', 'tuyết ❄️ viết ✍️ tiệc 🎉 việc 💼'), ('nha', 'nhà 🏠 gà 🐔 trà 🍵 cà 🍆'),
+        ('kinh', 'kính 👓 lính 💂 bình 🏺 hình 🖼️'), ('xe', 'xe 🚗 tre 🎋 chè 🍧 bé 👶'), ('tai', 'tai 👂 tay ✋ chai 🍾 khoai 🍠'),
+        ('mat', 'mắt 👁️ mặt 😀 mật 🍯 đất 🌍'), ('ngu', 'ngủ 😴 cú 🦉 mũ 🎩 dù 🪂'), ('vit', 'vịt 🦆 thịt 🥩 quýt 🍊 xịt 🧴'),
+        ('nhan', 'nhẫn 💍 khăn 🧣 chân 🦶 sân 🏟️'), ('dep', 'dép 🩴 bếp 🍳 kẹp 📎 đẹp 💅'), ('com', 'cơm 🍚 cam 🍊 tôm 🦐 nấm 🍄'),
+        ('pin', 'pin 🔋 tin 📰 xin 🙏 nhìn 👀'), ('la', 'lá 🍃 đá 🪨 phà ⛴️ quà 🎁'), ('ong', 'ong 🐝 vòng 📿 rồng 🐉 chuông 🔔'),
+        ('ot', 'ớt 🌶️ vợt 🎾 ngọt 🍭 hót 🐦'), ('loc', 'lốc 🌪️ cốc ☕ sóc 🐿️ dốc ⛰️')]
 # Câu hỏi cuối riêng cho từng bộ từ (chữ Việt, phụ đề Anh): hỏi thật, vui, không xin bình luận
 NHIP_ASK = {'dua': ('Miệng bạn thế nào rồi, còn thẳng không?', 'How is your mouth doing?'), 'keo': ('Lưỡi bạn đã thắt nơ chưa?', 'Is your tongue tied in a bow yet?'),
             'ca': ('Bạn vừa gọi con gà là con gì thế?', 'What did you just call the chicken?'), 'de': ('Bạn có vừa mời con dê ngồi ghế không?', 'Did you just offer the goat a chair?'),
@@ -1858,7 +1870,39 @@ NHIP_ASK = {'dua': ('Miệng bạn thế nào rồi, còn thẳng không?', 'How
             'voi': ('Lưỡi bạn đang ở đâu, có còn trong miệng không?', 'Where is your tongue now?'), 'tho': ('Con chó vừa ăn nho hay ăn cỏ vậy?', 'Did the dog eat grapes or grass?'),
             'chuoi': ('Bạn vừa chấm chuối với muối à?', 'Did you just dip a banana in salt?'), 'rang': ('Răng với lưỡi bạn đã làm hòa chưa?', 'Have your teeth and tongue made up?'),
             'banh': ('Bạn vừa đọc hay vừa nhai thế?', 'Were you reading or chewing?'), 'ho': ('Hổ nghe bạn đọc xong có còn sợ bạn không?', 'Is the tiger scared of you now?'),
-            'tim': ('Tim bạn đập nhanh hơn hay lưỡi bạn nhanh hơn?', 'Which is faster, your heart or your tongue?'), 'song': ('Ai trong nhà vừa chạy ra xem bạn có sao không?', 'Did anyone come to check on you?')}
+            'tim': ('Tim bạn đập nhanh hơn hay lưỡi bạn nhanh hơn?', 'Which is faster, your heart or your tongue?'), 'song': ('Ai trong nhà vừa chạy ra xem bạn có sao không?', 'Did anyone come to check on you?'),
+            'ma': ('Bạn vừa gọi má hay gọi ma thế?', 'Did you call mom, or a ghost?'),
+            'boo': ('Bố bạn có nghe thấy bạn gọi bố là bò không?', 'Did you just call dad a cow?'),
+            'co': ('Lưỡi bạn còn nhận ra bạn không?', 'Does your tongue still know you?'),
+            'nam': ('Bạn đang nằm hay đang tắm đấy?', 'Are you in bed or in the bath?'),
+            'cuoi': ('Lưỡi bạn lười hay bạn lười?', 'Who is lazy, you or your tongue?'),
+            'khoc': ('Bạn đang cười hay khóc ròng rồi?', 'Laughing or crying now?'),
+            'cau': ('Bạn vừa câu được con trâu à?', 'Did you just fish up a buffalo?'),
+            'gau': ('Ai cho con gấu vào nồi lẩu thế?', 'Who put the bear in the hotpot?'),
+            'guong': ('Bạn có cần về giường nằm nghỉ không?', 'Need to go lie down?'),
+            'kien': ('Tiền điện tháng này bạn đọc có trôi chảy không?', 'Can you read your power bill this fast?'),
+            'cua2': ('Miệng bạn đóng cửa chưa?', 'Is your mouth closed for today?'),
+            'bua': ('Lưỡi bạn vừa múa bài gì vậy?', 'What dance did your tongue just do?'),
+            'dua2': ('Bạn đọc nhanh bằng rùa hay bằng cua?', 'Are you as fast as a turtle or a crab?'),
+            'bay': ('Lưỡi bạn bỏ chạy tới đâu rồi?', 'How far did your tongue run away?'),
+            'cao': ('Trong miệng bạn đang có bão cấp mấy?', 'How strong is the storm in your mouth?'),
+            'hoa': ('Hàng xóm có sang hỏi thăm chưa?', 'Have the neighbours come to ask yet?'),
+            'tuyet': ('Bạn có định xin nghỉ việc để luyện đọc không?', 'Quitting your job to practise this?'),
+            'nha': ('Uống ngụm trà cho lưỡi nghỉ không?', 'A sip of tea for your tongue?'),
+            'kinh': ('Bạn có bình tĩnh nổi không?', 'Can you stay calm?'),
+            'xe': ('Lưỡi bạn vừa tông xe vào đâu thế?', 'Where did your tongue crash?'),
+            'tai': ('Tai bạn có tin miệng bạn vừa nói gì không?', 'Can your ears believe your mouth?'),
+            'mat': ('Mặt bạn lúc đọc trông thế nào?', 'What did your face look like?'),
+            'ngu': ('Tối nay ngủ bạn có đọc mớ không?', 'Will you read this in your sleep?'),
+            'vit': ('Con vịt đọc còn tròn vành hơn bạn không?', 'Would a duck do better?'),
+            'nhan': ('Bạn kiên nhẫn đọc lại được mấy lần?', 'How many retries do you have left?'),
+            'dep': ('Có ai cầm dép đuổi bạn vì ồn chưa?', 'Anyone chasing you with a slipper yet?'),
+            'com': ('Bạn đói bụng hay líu lưỡi trước?', 'Hungry first or tongue-tied first?'),
+            'pin': ('Miệng bạn còn bao nhiêu phần trăm pin?', 'How much battery is left in your mouth?'),
+            'la': ('Lưỡi bạn hóa đá chưa?', 'Has your tongue turned to stone?'),
+            'ong': ('Có phải ong vừa chích lưỡi bạn không?', 'Did a bee sting your tongue?'),
+            'ot': ('Bạn đọc hay chim đang hót vậy?', 'Was that you or a bird singing?'),
+            'loc': ('Lưỡi bạn đang leo dốc hay tuột dốc?', 'Is your tongue going uphill or downhill?')}
 _NHIP_BPM = (104, 122, 142, 164)
 
 
@@ -1877,7 +1921,8 @@ def make_nhip(th, out, D):
     st_ = next((x for x in NHIP if x[0] == rid), None) or NHIP[fresh_idx('nhip', [(x[1],) for x in NHIP], KC, ['nhip-' + x[0] for x in NHIP], D)]
     tk = st_[1].split(); ws, em = tk[0::2], tk[1::2]; rounds = _nhip_rounds(random.Random(KC * 53 + sum(map(ord, st_[0]))))
     tr = Track(); vw = [say(w_ + '!', CAT_VOICES, f'w{i}', '+0%', '+22Hz') for i, w_ in enumerate(ws)]
-    intro = ['Đọc to đúng nhịp, líu lưỡi là thua!', 'Đến lượt bạn!', 'Mất chữ rồi! Nhanh hơn!', 'Siêu tốc!']
+    fool = (KC // 2) % 2 == 1  # xen kẽ: màn 3 mất chữ / màn 3 chữ lừa (chữ sai, phải đọc theo hình)
+    intro = ['Đọc to đúng nhịp, líu lưỡi là thua!', 'Đến lượt bạn!', 'Chữ lừa đấy! Đọc theo hình!' if fool else 'Mất chữ rồi! Nhanh hơn!', 'Siêu tốc!']
     aq, aq_en = NHIP_ASK[st_[0]]; t = 0.0; R = []
     for i, order in enumerate(rounds):
         b = 60.0 / _NHIP_BPM[i]; x = say(intro[i], CAT_VOICES, f'in{i}', '+12%', '+22Hz')
@@ -1897,16 +1942,16 @@ def make_nhip(th, out, D):
         im = Image.new('RGBA', (CW, CHH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         d.rounded_rectangle((8, 8, CW - 8, CHH - 8), 36, fill='#FFE066' if on else '#FFFFFF', outline='#E8590C' if on else th[6], width=12 if on else 5)
         M.paste_emoji(im, em[i], CW / 2, 128 if word else CHH / 2, 168 if word else 186)
-        if word: d.text((CW / 2, 268), ws[i], font=f, fill='#1B1B2F', anchor='mm')
+        if word: d.text((CW / 2, 268), ws[i] if word == 1 else ws[(i + 1) % 4], font=f, fill='#1B1B2F' if word == 1 else '#E03131', anchor='mm')
         return im
-    cells = {(i, on, w_): cell(i, on, w_) for i in range(4) for on in (0, 1) for w_ in (0, 1)}
-    tags = [pill(x, 46, c, '#FFFFFF') for x, c in (('MÀN 1 · NGHE MÈO ĐỌC', '#2F9E44'), ('MÀN 2 · ĐẾN LƯỢT BẠN', '#1C7ED6'), ('MÀN 3 · KHÔNG CÓ CHỮ', '#E8590C'), ('MÀN 4 · SIÊU TỐC', '#E03131'))]
+    cells = {(i, on, w_): cell(i, on, w_) for i in range(4) for on in (0, 1) for w_ in (0, 1, 2)}
+    tags = [pill(x, 46, c, '#FFFFFF') for x, c in (('MÀN 1 · NGHE MÈO ĐỌC', '#2F9E44'), ('MÀN 2 · ĐẾN LƯỢT BẠN', '#1C7ED6'), ('MÀN 3 · CHỮ LỪA, ĐỌC THEO HÌNH' if fool else 'MÀN 3 · KHÔNG CÓ CHỮ', '#E8590C'), ('MÀN 4 · SIÊU TỐC', '#E03131'))]
     endc = card(aq, aq_en, th[0], th[1], th[4], th[5], th[6], maxh=460)
 
     def draw(t):
         im = st.base(t)
         if t < t_e:
-            ri = max(i for i, r in enumerate(R) if t >= r['t0']); r = R[ri]; u = t - r['t0']; b = r['b']; wd = 1 if ri < 2 else 0
+            ri = max(i for i, r in enumerate(R) if t >= r['t0']); r = R[ri]; u = t - r['t0']; b = r['b']; wd = 1 if ri < 2 else 2 if (ri == 2 and fool) else 0
             k = int((t - r['go']) / b) if t >= r['go'] else -1; ph = ((t - r['t0']) % b) / b
             paste_c(im, tags[ri], W / 2, 395, 1 + 0.06 * (1 - ph))
             for q in range(8):
@@ -1922,7 +1967,7 @@ def make_nhip(th, out, D):
         return im
 
     encode(draw, total, audio, out, shots=(0.1, R[0]['go'] + R[0]['b'] * 2.3, R[1]['go'] + 1, R[2]['go'] + 0.9, R[3]['go'] + 0.7, t_e + 0.8))
-    return (f"🥁 Đọc to theo nhịp: {', '.join(a + ' ' + b for a, b in zip(ws, em))}\nBốn màn nhanh dần, từ màn 3 là mất chữ. Líu lưỡi là thua! 😂\nSay the word on the beat, Vietnamese edition!\n\n"
+    return (f"🥁 Đọc to theo nhịp: {', '.join(a + ' ' + b for a, b in zip(ws, em))}\n{'Bốn màn nhanh dần, màn 3 chữ lừa bạn đấy, phải đọc theo hình!' if fool else 'Bốn màn nhanh dần, từ màn 3 là mất chữ.'} Líu lưỡi là thua! 😂\nSay the word on the beat, Vietnamese edition!\n\n"
             f"👇 {aq}\n\n#SongVuiMoiNgay"), 'nhip-' + st_[0]
 
 
